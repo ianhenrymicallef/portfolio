@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = 'Ian Micallef — Principal Product Designer',
+  noindex = false,
+} = Astro.props;
+
+const fullTitle = title ? `${title} — Ian Micallef` : 'Ian Micallef';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  </head>
+  <body>
+    <header class="wrap site-header">
+      <a href="/" class="name">Ian Micallef</a>
+    </header>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style>
+  .site-header { padding-block: var(--space-6); }
+  .name { font-weight: 600; text-decoration: none; }
+</style>

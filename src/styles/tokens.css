@@ -1,0 +1,41 @@
+/*
+  Design tokens — PLACEHOLDERS.
+  Final values come from Ian's Figma file at handoff. Everything in the site
+  reads from these variables, so swapping values here restyles the whole site.
+*/
+:root {
+  /* Type */
+  --font-sans: 'Work Sans Variable', system-ui, -apple-system, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.5rem;
+  --text-3xl: clamp(2.5rem, 6vw, 4.5rem);
+  --leading-tight: 1.1;
+  --leading-body: 1.55;
+
+  /* Color */
+  --color-bg: #ffffff;
+  --color-fg: #111111;
+  --color-muted: #6b6b6b;
+  --color-line: #e5e5e5;
+  --color-accent: #111111;
+
+  /* Space (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* Layout */
+  --page-max: 1280px;
+  --page-gutter: clamp(1rem, 4vw, 3rem);
+  --radius: 8px;
+}

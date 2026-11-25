@@ -1,0 +1,20 @@
+---
+import Base from './Base.astro';
+import { render } from 'astro:content';
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base title={d.title} description={d.summary} noindex={d.unlisted || d.protected}>
+  <article class="wrap">
+    <p class="meta">{d.client}{d.year && ` · ${d.year}`}</p>
+    <h1>{d.title}</h1>
+    <Content />
+  </article>
+</Base>
+
+<style>
+  .meta { color: var(--color-muted); font-size: var(--text-sm); }
+  h1 { font-size: var(--text-2xl); line-height: var(--leading-tight); }
+</style>
