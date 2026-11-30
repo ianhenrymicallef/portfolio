@@ -1,0 +1,65 @@
+---
+import { site } from '../data/site';
+---
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <a href="/" class="name">{site.name}</a>
+    <nav aria-label="Primary">
+      <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+      <button type="button" data-open-contact aria-haspopup="dialog">Contact</button>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--color-bg);
+    transition: box-shadow 0.3s var(--ease);
+  }
+  .site-header.is-scrolled { box-shadow: 0 1px 0 var(--color-line); }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-h);
+  }
+  .name {
+    font-size: 1.625rem;          /* 26px */
+    font-weight: 500;
+    letter-spacing: -0.0225em;    /* -0.585px */
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  nav { display: flex; gap: 2.4rem; }
+  nav a, nav button {
+    font-size: 0.853rem;          /* 13.65px */
+    font-weight: 500;
+    letter-spacing: 0.12em;       /* 1.64px */
+    text-transform: uppercase;
+    color: var(--color-nav);
+    text-decoration: none;
+    background: none;
+    border: 0;
+    padding: 0.5rem 0;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  nav a:hover, nav button:hover { opacity: 0.55; }
+
+  @media (max-width: 640px) {
+    :root { --header-h: 4.25rem; }
+    .name { font-size: 1.25rem; }
+    nav { gap: 1.4rem; }
+    nav a, nav button { font-size: 0.75rem; }
+  }
+</style>
+
+<script>
+  const header = document.querySelector('[data-header]');
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 4);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>

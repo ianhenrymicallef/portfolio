@@ -1,9 +1,82 @@
 ---
-// TEMPORARY. The real homepage gets built from Ian's Figma design at handoff.
 import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import WorkTile from '../components/WorkTile.astro';
+import { tiles } from '../data/home';
 ---
+<!-- noindex until launch -->
 <Base noindex>
-  <section class="wrap">
-    <p>New site in progress.</p>
-  </section>
+  <div data-loop>
+    <div class="loop-content" data-loop-original>
+      <Hero />
+      <section class="wrap work" aria-label="Selected work">
+        {tiles.map((tile, i) => <WorkTile tile={tile} index={i} />)}
+      </section>
+    </div>
+    <!-- Seam: the page has no bottom. Past this line it loops back to the top. -->
+    <div class="wrap seam" data-loop-seam><hr /></div>
+  </div>
 </Base>
+
+<style>
+  .work { padding-bottom: 5rem; }
+  .seam hr { margin: 0; border: 0; border-top: 1px solid var(--color-line); }
+</style>
+
+<script>
+  /*
+    Endless page: a copy of the page is placed after the seam line. When the
+    copy's top reaches the spot where the original top sits, we jump back by
+    exactly one loop length, so the scroll never hits a bottom.
+  */
+  const loop = document.querySelector<HTMLElement>('[data-loop]')!;
+  const original = loop.querySelector<HTMLElement>('[data-loop-original]')!;
+  const seam = loop.querySelector<HTMLElement>('[data-loop-seam]')!;
+
+  const copy = original.cloneNode(true) as HTMLElement;
+  copy.removeAttribute('data-loop-original');
+  copy.setAttribute('aria-hidden', 'true');
+  copy.inert = true;
+  copy.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+  copy.querySelectorAll('[data-rotator]').forEach((n) => n.removeAttribute('data-rotator'));
+  loop.append(copy);
+
+  let loopLength = 0;
+  const measure = () => { loopLength = copy.offsetTop - original.offsetTop; };
+  measure();
+  new ResizeObserver(measure).observe(original);
+  window.addEventListener('resize', measure);
+
+  // Keep the copy's rotating word in sync with the original.
+  const word = original.querySelector('[data-rotator]');
+  const copyWord = copy.querySelector('.word');
+  if (word && copyWord) {
+    new MutationObserver(() => { copyWord.textContent = word.textContent; })
+      .observe(word, { childList: true, characterData: true, subtree: true });
+  }
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      if (loopLength > 0 && window.scrollY >= loopLength) {
+        window.scrollTo({ top: window.scrollY - loopLength, behavior: 'instant' as ScrollBehavior });
+      }
+    });
+  }, { passive: true });
+
+  // Play videos only while on screen (both copies).
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const v = e.target as HTMLVideoElement;
+      if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); }
+      else v.pause();
+    }
+  }, { rootMargin: '200px 0px' });
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((v) => io.observe(v));
+  }
+  void seam;
+</script>

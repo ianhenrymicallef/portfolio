@@ -1,41 +1,33 @@
 /*
-  Design tokens — PLACEHOLDERS.
-  Final values come from Ian's Figma file at handoff. Everything in the site
-  reads from these variables, so swapping values here restyles the whole site.
+  Design tokens, from Ian's Figma homepage (desktop frame 1400px wide)
+  and the case-study tile styling of the original Semplice site.
 */
 :root {
   /* Type */
-  --font-sans: 'Work Sans Variable', system-ui, -apple-system, sans-serif;
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.75rem;
-  --text-2xl: 2.5rem;
-  --text-3xl: clamp(2.5rem, 6vw, 4.5rem);
-  --leading-tight: 1.1;
-  --leading-body: 1.55;
+  --font-sans: 'Work Sans Variable', 'Work Sans', system-ui, -apple-system, sans-serif;
 
   /* Color */
   --color-bg: #ffffff;
-  --color-fg: #111111;
-  --color-muted: #6b6b6b;
-  --color-line: #e5e5e5;
-  --color-accent: #111111;
-
-  /* Space (4px base) */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-6: 1.5rem;
-  --space-8: 2rem;
-  --space-12: 3rem;
-  --space-16: 4rem;
-  --space-24: 6rem;
+  --color-ink: #272625;        /* name in header */
+  --color-hero: #333333;       /* hero sentence */
+  --color-sub: #434343;        /* hero subline */
+  --color-nav: #4a4642;        /* header links */
+  --color-body: #3a3a3a;       /* tile blurb */
+  --color-title: #020202;      /* tile title */
+  --color-number: #e2e2e2;     /* tile number */
+  --color-tag: #a5a5a5;        /* tile tags */
+  --color-line: #e2e2e2;       /* dividers */
+  --color-link: #4f8bde;       /* LinkedIn link in contact */
+  --color-field: #f6f6f6;      /* contact form card */
+  --color-muted: #6f6f6f;      /* form labels */
+  --color-placeholder: #d9d9d9;/* WF placeholder box */
 
   /* Layout */
-  --page-max: 1280px;
-  --page-gutter: clamp(1rem, 4vw, 3rem);
-  --radius: 8px;
+  --page-max: 1400px;
+  --page-gutter: clamp(1.25rem, 7.7vw, 6.75rem); /* 108px at 1400 */
+  --header-h: 5.5rem;
+  --radius: 4px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.45, 0, 0.55, 1);
 }
