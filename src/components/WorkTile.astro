@@ -12,6 +12,7 @@ const href = `/work/${tile.slug}`;
     <p class="num" aria-hidden="true">{num}</p>
     <h2 class="title"><a href={href}><span>{tile.title}</span></a></h2>
     <p class="blurb">{tile.blurb}</p>
+    <p class="cta-row"><a class="cta" href={href} tabindex="-1">View case study <span class="arrow" aria-hidden="true">→</span></a></p>
     <p class="tags">{tile.tags.map((t) => <span>{t}</span>)}</p>
   </div>
   <a class="media" href={href} tabindex="-1" aria-hidden="true" data-media>
@@ -34,7 +35,6 @@ const href = `/work/${tile.slug}`;
       )}
       <span class="sheen" />
     </div>
-    <span class="pill">View case study <span aria-hidden="true">→</span></span>
   </a>
 </article>
 
@@ -82,6 +82,21 @@ const href = `/work/${tile.slug}`;
     color: var(--color-body);
     text-wrap: pretty;          /* no widows */
   }
+  .cta-row { margin: 0 0 1.35rem; }
+  .cta {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    background: var(--cta-bg);
+    color: var(--cta-fg);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .cta:hover { background: var(--cta-bg-hover); }
+  .cta .arrow { display: inline-block; transition: transform 0.4s var(--ease-out); }
+  .cta:hover .arrow { transform: translateX(3px); }
   .tags {
     display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem;
     margin: 0;
@@ -103,7 +118,7 @@ const href = `/work/${tile.slug}`;
   .frame { position: relative; overflow: hidden; border-radius: var(--radius); }
   .frame video { width: 100%; height: auto; }
   .placeholder { aspect-ratio: 16 / 9; background: var(--color-placeholder); }
-  .pill, .sheen { display: none; }   /* mouse-only extras, switched on below */
+  .sheen { display: none; }   /* mouse-only, switched on below */
 
   /* Entrance: text lines fade up one after another (as on the original site). */
   :global(html.js) .tile:not(.in-view) .text > * { opacity: 0; transform: translateY(18px); }
@@ -111,20 +126,28 @@ const href = `/work/${tile.slug}`;
   .text > :nth-child(2) { transition-delay: 0.06s; }
   .text > :nth-child(3) { transition-delay: 0.12s; }
   .text > :nth-child(4) { transition-delay: 0.18s; }
+  .text > :nth-child(5) { transition-delay: 0.24s; }
 
   /*
     Hover (mouse only): text lines slide right one after another, the visual
     swells and tilts toward the cursor with a soft light sheen, and a
-    "View case study" pill follows the cursor.
+    "View case study" button eases in between the description and keywords.
   */
   @media (hover: hover) and (pointer: fine) {
     .tile:hover .text > * { transform: translateX(16px); transition-duration: 0.55s; transition-delay: 0s; }
     .tile:hover .text > :nth-child(2) { transition-delay: 0.04s; }
     .tile:hover .text > :nth-child(3) { transition-delay: 0.08s; }
     .tile:hover .text > :nth-child(4) { transition-delay: 0.12s; }
+    .tile:hover .text > :nth-child(5) { transition-delay: 0.16s; }
+
+    /* The button waits, invisible, in its slot (no layout shift) and eases in on hover. */
+    .cta { opacity: 0; transform: translateY(6px); pointer-events: none;
+      transition: opacity 0.35s var(--ease-out), transform 0.5s var(--ease-out), background 0.2s; }
+    .tile:hover .cta { opacity: 1; transform: none; pointer-events: auto; transition-delay: 0.1s; }
 
     .media { will-change: transform; }
     .tile:hover .media { --s: 1.05; box-shadow: var(--media-shadow-hover); }
+    .media { cursor: pointer; }
 
     .sheen {
       display: block;
@@ -134,21 +157,6 @@ const href = `/work/${tile.slug}`;
     }
     .media:hover .sheen { opacity: 1; }
 
-    .media { cursor: none; }
-    .pill {
-      display: block;
-      position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none;
-      padding: 0.7rem 1.1rem; border-radius: 999px;
-      background: rgba(20, 20, 20, 0.85); color: #fff; backdrop-filter: blur(6px);
-      font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap;
-      transform: translate(var(--px, 0px), var(--py, 0px)) translate(-50%, -50%) scale(0.6);
-      opacity: 0;
-      transition: opacity 0.3s var(--ease-out), transform 0.18s var(--ease-out);
-    }
-    .media:hover .pill {
-      opacity: 1;
-      transform: translate(var(--px, 0px), var(--py, 0px)) translate(-50%, -50%) scale(1);
-    }
   }
 
   @media (max-width: 900px) {

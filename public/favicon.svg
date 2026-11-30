@@ -1,11 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e2b28"/><stop offset="1" stop-color="#121110"/></linearGradient>
-<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".04"/><stop offset="1" stop-color="#ffffff" stop-opacity=".1"/></linearGradient>
-<linearGradient id="ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4ddd4"/></linearGradient>
-<linearGradient id="accent" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset="1" stop-color="#f2542d"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#34302c"/><stop offset=".55" stop-color="#1b1917"/><stop offset="1" stop-color="#0f0e0d"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".35" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
+<linearGradient id="ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6dfd6"/></linearGradient>
+<filter id="press" x="-10%" y="-10%" width="120%" height="130%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"/>
+  <feOffset in="b" dy="7" result="o"/>
+  <feFlood flood-color="#000" flood-opacity=".55"/><feComposite in2="o" operator="in" result="sh"/>
+  <feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
 </defs>
 <rect x="8" y="8" width="496" height="496" rx="116" fill="url(#bg)"/>
 <rect x="9.5" y="9.5" width="493" height="493" rx="114.5" fill="none" stroke="url(#edge)" stroke-width="3"/>
-<rect x="109.6" y="125.1" width="30" height="261.8" rx="15.0" fill="url(#accent)"/><path d="M803.7607421875 660V0H679.5001220703125V344.319091796875L686.2200927734375 536.559326171875H684.4600830078125L501.280517578125 0H388.43994140625L206.0203857421875 536.559326171875H203.88037109375L210.600341796875 344.319091796875V0H85.959716796875V660H286.1007080078125L404.88037109375 300.04052734375L446.9002685546875 151.000732421875H448.9002685546875L491.5401611328125 299.4205322265625L609.6998291015625 660Z" fill="url(#ink)" transform="translate(137.20 364.90) scale(0.3300 -0.3300)"/>
+<g fill="url(#ink)" filter="url(#press)"><path d="M22 0V10L42 18Q62 25 68.5 37.0Q75 49 75 69V591Q75 611 69.0 623.0Q63 635 42 642L22 650V660H279V650L259 642Q239 635 232.5 623.0Q226 611 226 591V69Q226 49 232.5 37.5Q239 26 259 18L279 10V0Z" transform="translate(78.56 359.00) scale(0.31212 -0.31212)"/><path d="M20 0V10L40 17Q74 28 74 74V586Q74 606 69.5 618.0Q65 630 46 638L20 650V660H213L398 176L572 660H769V650L753 644Q734 637 727.0 624.5Q720 612 720 592V69Q720 49 725.0 38.0Q730 27 749 19L769 10V0H520V10L541 19Q560 27 565.0 38.0Q570 49 570 69V294L572 580L363 0H313L95 573L98 324V72Q98 50 104.5 36.5Q111 23 130 17L152 10V0Z" transform="translate(186.55 359.00) scale(0.31212 -0.31212)"/></g>
 </svg>

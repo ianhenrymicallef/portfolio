@@ -1,7 +1,5 @@
 /*
   Design tokens, from Ian's Figma homepage and the original Semplice site.
-  Dark theme overrides live under [data-theme='dark'] (set automatically:
-  the visitor's system is dark, or it's 6pm–6am where they are).
 */
 :root {
   color-scheme: light;
@@ -56,44 +54,4 @@
   /* Motion */
   --ease: cubic-bezier(0.45, 0, 0.55, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);  /* quick start, soft landing */
-}
-
-:root[data-theme='dark'] {
-  color-scheme: dark;
-
-  --color-bg: #121211;
-  --color-ink: #efedea;
-  --color-hero: #e6e4e0;
-  --color-sub: #9b9893;
-  --color-body: #c4c1bc;
-  --color-title: #f6f4f1;
-  --color-number: #2b2a28;
-  --color-tag: #7f7c77;
-  --color-line: #2a2927;
-  --color-seam: #232220;
-  --color-placeholder: #2c2b29;
-  --color-muted: #9b9893;
-
-  --nav-link: #8f8b85;
-  --nav-hover: #f6f4f1;
-  --nav-underline: #6d6a65;
-  --header-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
-
-  --media-shadow: 0 1.6rem 2.6rem rgba(0, 0, 0, 0.45);
-  --media-shadow-hover: 0 2.6rem 4.4rem rgba(0, 0, 0, 0.6);
-
-  --surface: #1b1a19;
-  --strong: #f2f0ed;
-  --field: #242321;
-  --field-line: #33312e;
-  --field-line-focus: #4a4743;
-  --placeholder: #7a7772;
-  --chip-bg: #2c2a28;
-  --chip-line: #3e3b38;
-  --chip-hover: #383532;
-  --cta-bg: #f2f0ed;
-  --cta-bg-hover: #ffffff;
-  --cta-fg: #141312;
-  --link-underline: #5a5752;
-  --backdrop: rgba(0, 0, 0, 0.55);
 }

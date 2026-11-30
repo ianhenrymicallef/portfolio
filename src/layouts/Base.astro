@@ -29,18 +29,8 @@ const fullTitle = title ? `${title} — Ian Micallef` : 'Ian Micallef — Produc
         var d = document.documentElement;
         d.classList.add('js');
         if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-        // Dark when the visitor's system is dark, or it's 6pm–6am their time.
-        var mq = window.matchMedia('(prefers-color-scheme: dark)');
-        function apply() {
-          var h = new Date().getHours();
-          d.dataset.theme = mq.matches || h >= 18 || h < 6 ? 'dark' : 'light';
-        }
-        apply();
-        mq.addEventListener && mq.addEventListener('change', apply);
-        setInterval(apply, 5 * 60 * 1000);
       })();
     </script>
-    <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

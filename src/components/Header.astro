@@ -1,12 +1,9 @@
 ---
 import { site } from '../data/site';
-const letters = [...site.name];
 ---
 <header class="site-header is-top" data-header>
   <div class="wrap bar">
-    <a href="/" class="name" aria-label={site.name} data-name>
-      {letters.map((ch, i) => <span class="nl" aria-hidden="true" style={`--i:${i}`}>{ch === ' ' ? '\u00a0' : ch}</span>)}
-    </a>
+    <a href="/" class="name">{site.name}</a>
     <nav aria-label="Primary">
       <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
       <button type="button" data-open-contact aria-haspopup="dialog">Contact</button>
@@ -45,17 +42,6 @@ const letters = [...site.name];
     text-decoration: none;
     position: relative;
     top: 3px;                   /* sits a touch lower, centred in the bar */
-  }
-  /* Easter egg: hovering the name sends a small ripple through its letters. */
-  .nl { display: inline-block; }
-  @media (hover: hover) and (pointer: fine) {
-    .name:hover .nl { animation: ripple 0.7s var(--ease-out) calc(var(--i) * 28ms) both; }
-  }
-  @keyframes ripple {
-    0% { transform: translateY(0); }
-    35% { transform: translateY(-0.22em); }
-    70% { transform: translateY(0.04em); }
-    100% { transform: translateY(0); }
   }
   nav { display: flex; gap: 2.2rem; }
   nav a, nav button {
@@ -129,10 +115,6 @@ const letters = [...site.name];
     requestAnimationFrame(() => { ticking = false; update(); });
   }, { passive: true });
   update();
-  // Hovering the name also flips the headshot on the homepage (see Hero).
-  const name = header.querySelector('[data-name]')!;
-  name.addEventListener('pointerenter', () => window.dispatchEvent(new CustomEvent('name-hover', { detail: true })));
-  name.addEventListener('pointerleave', () => window.dispatchEvent(new CustomEvent('name-hover', { detail: false })));
   // Keyboard users: show the header when focus lands in it.
   header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
 </script>

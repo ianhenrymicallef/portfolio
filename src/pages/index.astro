@@ -26,8 +26,9 @@ import { tiles } from '../data/home';
   .seam hr { margin: 0; border: 0; border-top: 1px solid var(--color-seam); }
   @media (max-width: 760px) {
     /* Seam sits midway between the last tile's tags and the headshot below. */
-    .work { padding-bottom: calc(var(--header-h) + 1.5rem - 2.75rem); }
-    .seam { padding-block: calc(var(--header-h) + 0.5rem); }
+    /* Half the earlier spacing: ~78px above and below the line. */
+    .work { padding-bottom: 0; }
+    .seam { padding-top: 2.1rem; padding-bottom: 0; margin-bottom: -0.5rem; }
   }
 </style>
 
@@ -85,7 +86,7 @@ import { tiles } from '../data/home';
   const blocksOf = (root: HTMLElement) =>
     [root.querySelector<HTMLElement>('.hero')!, ...root.querySelectorAll<HTMLElement>('[data-tile]'), root.querySelector<HTMLElement>('.seam')!];
   const copies = [before, original, after];
-  let anchor = { index: 0, fraction: 0, screenY: 0 };
+  let anchor = { index: 0, offset: 0, screenY: 0 };
   let adjusting = false;
   const remember = () => {
     const probe = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) * 16 || 62;
@@ -94,7 +95,7 @@ import { tiles } from '../data/home';
       for (let b = 0; b < blocks.length; b++) {
         const r = blocks[b].getBoundingClientRect();
         if (r.top <= probe && r.bottom > probe) {
-          anchor = { index: b, fraction: (probe - r.top) / Math.max(r.height, 1), screenY: probe };
+          anchor = { index: b, offset: probe - r.top, screenY: probe };
           return;
         }
       }
@@ -103,14 +104,19 @@ import { tiles } from '../data/home';
   const restore = () => {
     const el = blocksOf(original)[anchor.index];
     const r = el.getBoundingClientRect();
-    const target = window.scrollY + r.top + anchor.fraction * r.height - anchor.screenY;
+    // Keep the same spot of that block exactly where it was on screen.
+    const target = window.scrollY + r.top + Math.min(anchor.offset, r.height) - anchor.screenY;
+    const delta = target - window.scrollY;
+    if (Math.abs(delta) < 0.5) return;
     adjusting = true;
     instant(target);
     requestAnimationFrame(() => { adjusting = false; });
-    window.dispatchEvent(new CustomEvent('loopjump', { detail: 0 }));
+    window.dispatchEvent(new CustomEvent('loopjump', { detail: delta }));
   };
   remember();
-  new ResizeObserver(() => { measure(); restore(); }).observe(original);
+  // Watch all three: the copy above changing height shifts everything below it.
+  const ro = new ResizeObserver(() => { measure(); restore(); });
+  copies.forEach((c) => ro.observe(c));
 
   // Until the visitor scrolls, keep the page parked at the top of the original,
   // even if the browser tries to restore an old position or fonts/images reflow.
@@ -122,7 +128,7 @@ import { tiles } from '../data/home';
     if (touched) return;
     measure();
     instant(original.offsetTop);
-    anchor = { index: 0, fraction: 0, screenY: anchor.screenY };
+    remember();
     window.dispatchEvent(new CustomEvent('loopjump', { detail: 0 }));
   };
   window.addEventListener('load', park);
@@ -166,7 +172,7 @@ import { tiles } from '../data/home';
   }, { rootMargin: '200px 0px' });
   if (!reduce) document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((v) => io.observe(v));
 
-  // Pointer-driven hover: tilt toward the cursor, sheen and "View case study" pill follow it.
+  // Pointer-driven hover: the visual tilts toward the cursor and the sheen follows it.
   if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     document.querySelectorAll<HTMLElement>('[data-media]').forEach((m) => {
       m.addEventListener('pointermove', (e) => {
@@ -177,9 +183,6 @@ import { tiles } from '../data/home';
         m.style.setProperty('--rx', `${-ny * 6}deg`);
         m.style.setProperty('--mx', `${x}px`);
         m.style.setProperty('--my', `${y}px`);
-        // The pill lives in the un-tilted box, so use layout coords.
-        m.style.setProperty('--px', `${(x / r.width) * m.offsetWidth}px`);
-        m.style.setProperty('--py', `${(y / r.height) * m.offsetHeight}px`);
       });
       m.addEventListener('pointerleave', () => {
         m.style.setProperty('--rx', '0deg');
