@@ -81,8 +81,15 @@ import { site } from '../data/site';
     line-height: 1.2;
   }
   .intro { margin: 0.75rem 0 1.75rem; font-size: 1rem; line-height: 1.6; }
-  .intro a { color: var(--color-link); font-weight: 600; text-decoration: none; }
-  .intro a:hover { text-decoration: underline; }
+  .intro a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: #c9c9c9;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s;
+  }
+  .intro a:hover { text-decoration-color: currentColor; }
 
   .card {
     text-align: left;
@@ -148,6 +155,7 @@ import { site } from '../data/site';
   .send[disabled] { opacity: 0.5; cursor: default; }
   .status { margin: 0; font-size: 0.8125rem; color: var(--color-muted); }
   .status.error { color: #b00020; }
+  .status a { color: inherit; text-underline-offset: 3px; }
 
   @media (max-width: 640px) {
     .contact { width: calc(100vw - 1.5rem); padding: 2.25rem 1rem 1rem; border-radius: 20px; }
@@ -214,30 +222,35 @@ import { site } from '../data/site';
     if (!/^\S+@\S+\.\S+$/.test(from)) return setStatus('Please add your email address.', true);
     if (!message) return setStatus('Please add a message.', true);
 
-    // Spam checks: the hidden field is filled, or the form was sent inhumanly fast.
-    const isBot = data.get('_gotcha') || Date.now() - openedAt < 3000;
+    // Sent suspiciously fast? Still delivered, just labelled, so a real person is never lost.
+    if (Date.now() - openedAt < 2500) data.set('_note', 'sent within 2.5s of opening (possible bot)');
+    const mailto = () => `mailto:${email}?subject=${encodeURIComponent(subject || 'Hello from your site')}&body=${encodeURIComponent(`${message}\n\n— ${from}`)}`;
 
     if (!endpoint) {
-      const body = `${message}\n\n— ${from}`;
-      window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject || 'Hello from your site')}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailto();
       return setStatus('Opening your email app…');
     }
 
     sendBtn.disabled = true;
     setStatus('Sending…');
     try {
-      if (!isBot) {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { Accept: 'application/json' },
-          body: data,
-        });
-        if (!res.ok) throw new Error(String(res.status));
-      }
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: data,
+      });
+      if (!res.ok) throw new Error(String(res.status));
       form.reset();
       setStatus('Thanks! Your message is on its way.');
     } catch {
-      setStatus(`Something went wrong. You can email ${email} directly.`, true);
+      // Keep what they typed and hand it to their email app instead.
+      status.classList.add('error');
+      status.innerHTML = '';
+      status.append('That didn’t send. ');
+      const a = document.createElement('a');
+      a.href = mailto();
+      a.textContent = 'Send it by email instead';
+      status.append(a, ` (${email}).`);
     } finally {
       sendBtn.disabled = false;
     }

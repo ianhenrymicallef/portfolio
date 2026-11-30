@@ -39,15 +39,17 @@ import { site } from '../data/site';
     letter-spacing: -0.0225em;
     color: var(--color-ink);
     text-decoration: none;
+    position: relative;
+    top: 3px;                   /* sits a touch lower, centred in the bar */
   }
   nav { display: flex; gap: 2.2rem; }
   nav a, nav button {
     position: relative;
     font-size: 0.853rem;        /* 13.65px */
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-nav);
+    color: #8a8580;
     text-decoration: none;
     background: none;
     border: 0;
@@ -60,7 +62,7 @@ import { site } from '../data/site';
     position: absolute;
     left: 0; right: 0.12em; bottom: -0.05rem;
     height: 1px;
-    background: #cfcfcf;
+    background: #9e9e9e;
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.35s var(--ease-out);
@@ -85,12 +87,16 @@ import { site } from '../data/site';
   let lastY = window.scrollY;
   let travel = 0;
 
-  window.addEventListener('loopjump', (e) => { lastY += (e as CustomEvent<number>).detail; });
+  window.addEventListener('loopjump', (e) => { lastY += (e as CustomEvent<number>).detail; requestAnimationFrame(update); });
 
   const update = () => {
     const y = window.scrollY;
-    const top = (window as any).__pageTop ?? 0;
-    const atTop = Math.abs(y - top) < 6 || y < 6;
+    const w = window as any;
+    const top = w.__pageTop ?? 0;
+    const len = w.__loopLength || 0;
+    // Distance to the nearest page "top" (the homepage repeats every loop length).
+    const d = len ? Math.abs((((y - top) % len) + len + len / 2) % len - len / 2) : Math.abs(y - top);
+    const atTop = d < 24 || y < 6;
     const dy = y - lastY;
     lastY = y;
     header.classList.toggle('is-top', atTop);
@@ -107,6 +113,7 @@ import { site } from '../data/site';
     ticking = true;
     requestAnimationFrame(() => { ticking = false; update(); });
   }, { passive: true });
+  update();
   // Keyboard users: show the header when focus lands in it.
   header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
 </script>

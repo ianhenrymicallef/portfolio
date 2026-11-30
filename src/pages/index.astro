@@ -23,10 +23,13 @@ const hovers: HoverVariant[] = ['cascade', 'lift', 'window', 'tilt', 'cursor'];
 
 <style>
   .work { padding-bottom: 3rem; }
+  /* Extra room around the seam: doubles the space above and below the line. */
+  .seam { padding-top: 8.75rem; padding-bottom: calc(var(--header-h) + 6.25rem); }
   .seam hr { margin: 0; border: 0; border-top: 1px solid var(--color-seam); }
   @media (max-width: 760px) {
     /* Seam sits midway between the last tile's tags and the headshot below. */
     .work { padding-bottom: calc(var(--header-h) + 1.5rem - 2.75rem); }
+    .seam { padding-block: calc(var(--header-h) + 1.5rem); }
   }
 </style>
 
@@ -44,15 +47,14 @@ const hovers: HoverVariant[] = ['cascade', 'lift', 'window', 'tilt', 'cursor'];
     const c = original.cloneNode(true) as HTMLElement;
     c.removeAttribute('data-loop-original');
     c.setAttribute('aria-hidden', 'true');
-    c.inert = true;
+    // Copies stay hoverable/clickable (you can be looking at one), but out of the tab order.
+    c.querySelectorAll<HTMLElement>('a, button').forEach((n) => (n.tabIndex = -1));
     c.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
     c.querySelectorAll('[data-rotator]').forEach((n) => n.removeAttribute('data-rotator'));
     // Keep the copy's rotating word in step with the original.
-    const w = c.querySelector('.word');
-    if (word && w) new MutationObserver(() => {
-      w.textContent = word.textContent;
-      w.className = word.className;
-    }).observe(word, { childList: true, characterData: true, subtree: true, attributes: true });
+    const r = c.querySelector('.rotator');
+    if (word && r) new MutationObserver(() => { r.innerHTML = word.innerHTML; })
+      .observe(word, { childList: true, characterData: true, subtree: true });
     return c;
   };
   const before = makeCopy();
@@ -60,31 +62,57 @@ const hovers: HoverVariant[] = ['cascade', 'lift', 'window', 'tilt', 'cursor'];
   loop.prepend(before);
   loop.append(after);
 
-  let L = 0;
   const w = window as any;
+  let L = 0;
   const measure = () => {
     L = original.offsetTop - before.offsetTop;
     w.__pageTop = original.offsetTop;
+    w.__loopLength = L;
   };
+  const instant = (top: number) => window.scrollTo({ top, behavior: 'instant' as ScrollBehavior });
   history.scrollRestoration = 'manual';
   measure();
-  window.scrollTo({ top: original.offsetTop, behavior: 'instant' as ScrollBehavior });
+  instant(original.offsetTop);
 
   const jump = (delta: number) => {
-    window.scrollTo({ top: window.scrollY + delta, behavior: 'instant' as ScrollBehavior });
+    instant(window.scrollY + delta);
     window.dispatchEvent(new CustomEvent('loopjump', { detail: delta }));
   };
 
-  let lastH = original.offsetHeight;
-  new ResizeObserver(() => {
-    // Keep the same spot in view if the page above it changes height.
-    const offset = window.scrollY - original.offsetTop;
-    measure();
-    if (original.offsetHeight !== lastH) {
-      lastH = original.offsetHeight;
-      window.scrollTo({ top: original.offsetTop + offset, behavior: 'instant' as ScrollBehavior });
+  /*
+    Resize anchoring: remember which block (hero, a tile, the seam) is at the
+    top of the screen and how far into it we are. When the layout reflows,
+    put that same spot back at the same place on screen.
+  */
+  const blocksOf = (root: HTMLElement) =>
+    [root.querySelector<HTMLElement>('.hero')!, ...root.querySelectorAll<HTMLElement>('[data-tile]'), root.querySelector<HTMLElement>('.seam')!];
+  const copies = [before, original, after];
+  let anchor = { index: 0, fraction: 0, screenY: 0 };
+  let adjusting = false;
+  const remember = () => {
+    const probe = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) * 16 || 62;
+    for (const root of copies) {
+      const blocks = blocksOf(root);
+      for (let b = 0; b < blocks.length; b++) {
+        const r = blocks[b].getBoundingClientRect();
+        if (r.top <= probe && r.bottom > probe) {
+          anchor = { index: b, fraction: (probe - r.top) / Math.max(r.height, 1), screenY: probe };
+          return;
+        }
+      }
     }
-  }).observe(original);
+  };
+  const restore = () => {
+    const el = blocksOf(original)[anchor.index];
+    const r = el.getBoundingClientRect();
+    const target = window.scrollY + r.top + anchor.fraction * r.height - anchor.screenY;
+    adjusting = true;
+    instant(target);
+    requestAnimationFrame(() => { adjusting = false; });
+    window.dispatchEvent(new CustomEvent('loopjump', { detail: 0 }));
+  };
+  remember();
+  new ResizeObserver(() => { measure(); restore(); }).observe(original);
 
   let ticking = false;
   window.addEventListener('scroll', () => {
@@ -96,6 +124,7 @@ const hovers: HoverVariant[] = ['cascade', 'lift', 'window', 'tilt', 'cursor'];
       const rel = window.scrollY - original.offsetTop;
       if (rel > L / 2) jump(-L);
       else if (rel < -L / 2) jump(L);
+      if (!adjusting) remember();
     });
   }, { passive: true });
 
