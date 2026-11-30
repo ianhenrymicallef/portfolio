@@ -3,84 +3,126 @@ import { heroWords } from '../data/home';
 const first = heroWords[0];
 ---
 <section class="hero wrap">
-  <div class="copy">
-    <h1>
-      <span class="visually-hidden">Ian is a hands-on {first} with 14 years across top global brands.</span>
-      <span aria-hidden="true">Ian is a hands-on <span class="rotator" data-rotator data-words={JSON.stringify(heroWords)}>{first}</span><br class="br-desk" /><span class="with-desk">with</span> 14&nbsp;years across top global brands.</span>
-    </h1>
-    <p class="sub">Explore a selection of projects and case studies below.</p>
+  <div class="grid">
+    <div class="copy">
+      <h1>
+        <span class="visually-hidden">Ian is a hands-on {first} with 14 years across top global brands.</span>
+        <span aria-hidden="true">Ian is a hands-on <span class="rotator" data-rotator data-words={JSON.stringify(heroWords)}>{first}</span><br class="br-desk" /><span class="with-desk">with</span> 14&nbsp;years across top global brands.</span>
+      </h1>
+      <p class="sub">Explore a selection of projects and case studies below.</p>
+    </div>
+    <!-- Easter egg: the headshot flips like a coin to the IM monogram (hover, tap, or hover the name). -->
+    <button class="face" type="button" data-face aria-label="Ian Micallef (flip)">
+      <span class="coin">
+        <img class="front" src="/media/headshot.webp" width="228" height="228" alt="" decoding="async" fetchpriority="high" />
+        <img class="back" src="/media/coin-back.svg" width="228" height="228" alt="" decoding="async" />
+      </span>
+    </button>
   </div>
-  <img
-    class="headshot"
-    src="/media/headshot.webp"
-    width="228"
-    height="228"
-    alt="Ian Micallef"
-    decoding="async"
-    fetchpriority="high"
-  />
 </section>
 
 <style>
   .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: clamp(1.5rem, 3.5vw, 4rem);
-    align-items: start;
+    container-type: inline-size;   /* the type sizes below scale with this width */
     padding-top: calc(var(--header-h) + 6.25rem);
     padding-bottom: 7rem;
   }
-  .copy { container-type: inline-size; }
+  .grid {
+    /*
+      Type size scales with the page. The text column is exactly as wide as the
+      second line ("with 14 years across top global brands." = 17.97× the type
+      size), and the headshot is centred in the space to its right.
+      The longest first line ("…evidence-led designer", 18.67×) still clears it.
+    */
+    --fs: clamp(2rem, 3.7cqi, 4rem);
+    display: grid;
+    grid-template-columns: calc(var(--fs) * 17.97) minmax(0, 1fr);
+    align-items: start;
+  }
   h1 {
     margin: 0;
-    /*
-      Sized so the longest line ("Ian is a hands-on design systems architect")
-      just fits on one line beside the headshot; grows on big screens.
-    */
-    font-size: clamp(2rem, 4.85cqi, 4rem);
+    font-size: var(--fs);
     line-height: 1.3125;      /* 63/48 */
     font-weight: 400;
     letter-spacing: -0.028em;
     color: var(--color-hero);
-  }
-  .rotator { font-weight: 600; }
-  /* Built by the script: words > letters, each word masks its letters. */
-  .rotator :global(.w) {
-    display: inline-block;
     white-space: nowrap;
-    overflow: clip;
-    overflow-clip-margin: 0.12em;
-    padding-block: 0.12em;
-    margin-block: -0.12em;
-    vertical-align: bottom;
-    perspective: 600px;
   }
-  .rotator :global(.l) { display: inline-block; will-change: transform, opacity, filter; }
-  .rotator :global(.glue) { white-space: nowrap; }
-  .rotator :global(.with-mob) { display: none; font-weight: 400; }
-
   .sub {
     margin: 2rem 0 0;
     font-size: 1.5rem;        /* 24px */
     letter-spacing: -0.0125em;
     color: var(--color-sub);
   }
-  .headshot {
-    width: clamp(180px, 16vw, 300px);
-    height: auto;
-    aspect-ratio: 1;
+
+  /* Rotating word (built by the script: set > words > letters) */
+  .rotator {
+    display: inline-block;
+    position: relative;
+    font-weight: 600;
+    white-space: nowrap;
+    vertical-align: top;
+    perspective: 700px;
+    clip-path: inset(0 -100vw 0 -0.3em);   /* words leave/enter through the line's top/bottom */
+  }
+  .rotator :global(.set) { display: inline-block; }
+  .rotator :global(.set.leaving) { position: absolute; left: 0; top: 0; }
+  .rotator :global(.w) { display: inline-block; }
+  .rotator :global(.l) { display: inline-block; transform-origin: 50% 50% -0.55em; backface-visibility: hidden; }
+  .rotator :global(.glue) { white-space: nowrap; }
+  .rotator :global(.with-mob) { display: none; font-weight: 400; }
+
+  /* Headshot coin */
+  .face {
+    justify-self: center;
     margin-top: -1.6rem;
+    width: clamp(180px, 16vw, 300px);
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    background: none;
+    border-radius: 50%;
+    cursor: pointer;
+    perspective: 1100px;
+  }
+  .coin {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.95s cubic-bezier(0.3, 1.35, 0.45, 1);
+  }
+  .coin img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .coin .back { transform: rotateY(180deg); }
+  .face.flipped .coin { transform: rotateY(180deg); }
+  @media (hover: hover) and (pointer: fine) {
+    .face:hover .coin { transform: rotateY(180deg); }
   }
 
-  @media (max-width: 760px) {
-    .hero {
-      grid-template-columns: 1fr;
-      padding-top: calc(var(--header-h) + 1.5rem);
-      padding-bottom: 1.25rem;
+  @media (max-width: 900px) {
+    .hero { padding-top: calc(var(--header-h) + 1.5rem); padding-bottom: 1.25rem; }
+    .grid { display: block; }
+    .face { display: block; width: 132px; margin: 0 0 1.75rem; }
+    h1 { font-size: clamp(2rem, 5.2vw, 2.6rem); line-height: 1.3; letter-spacing: -0.025em; white-space: normal; }
+    .rotator { display: inline; clip-path: none; vertical-align: baseline; }
+    .rotator :global(.set) { display: inline; }
+    /* Mobile: each word masks its own letters so long titles can wrap. */
+    .rotator :global(.w) {
+      overflow: clip;
+      overflow-clip-margin: 0.12em;
+      padding-block: 0.12em;
+      margin-block: -0.12em;
+      vertical-align: bottom;
     }
-    .headshot { order: -1; width: 132px; margin: 0 0 1.75rem; }
-    h1 { font-size: 2rem; line-height: 1.3; letter-spacing: -0.025em; }
-    /* Mobile: no forced break; "with" stays on the same line as the word before it. */
+    /* No forced break; "with" stays on the same line as the word before it. */
     .br-desk, .with-desk { display: none; }
     .rotator :global(.with-mob) { display: inline; }
     .sub { margin-top: 1.25rem; font-size: 1.125rem; }
@@ -89,24 +131,24 @@ const first = heroWords[0];
 
 <script>
   /*
-    Rotating word. Loops forever, pauses off screen or when the tab is hidden.
-    Four animation styles, each used for two words in a row:
-      slot   – letters roll up through the line like a slot-machine reel
-      flip   – letters flip over like a split-flap board
-      rise   – the word rises into focus from a soft blur
-      decode – letters settle from shuffling characters into the word
+    Rotating word: always rolls upward, loops forever, pauses off screen.
+    Four styles to choose from, each used for two words in a row:
+      reel   – letters roll up through the line like a slot-machine reel (with motion blur)
+      drum   – letters turn over the top of a drum, one after another
+      weight – letters roll up light and land bold (the variable font's weight animates)
+      lift   – the whole word lifts away as the next rises in, tightening into focus
   */
   const el = document.querySelector<HTMLElement>('[data-rotator]');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const narrow = window.matchMedia('(max-width: 900px)');
 
-  type Style = 'slot' | 'flip' | 'rise' | 'decode';
-  const STYLES: Style[] = ['slot', 'flip', 'rise', 'decode'];
-  const HOLD = 2600;               // time each word stays readable
-  const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
-  const EASE_IN = 'cubic-bezier(0.55, 0, 0.75, 0.2)';
+  type Style = 'reel' | 'drum' | 'weight' | 'lift';
+  const STYLES: Style[] = ['reel', 'drum', 'weight', 'lift'];
+  const HOLD = 2600;
 
-  const build = (text: string) => {
-    el!.innerHTML = '';
+  const makeSet = (text: string) => {
+    const set = document.createElement('span');
+    set.className = 'set';
     const words = text.split(' ');
     words.forEach((word, wi) => {
       const w = document.createElement('span');
@@ -118,97 +160,113 @@ const first = heroWords[0];
         w.append(l);
       }
       if (wi === words.length - 1) {
-        // Keep the last word and the mobile "with" together on one line.
         const glue = document.createElement('span');
         glue.className = 'glue';
         const mob = document.createElement('span');
         mob.className = 'with-mob';
         mob.textContent = ' with';
         glue.append(w, mob);
-        el!.append(glue);
+        set.append(glue);
       } else {
-        el!.append(w, document.createTextNode(' '));
+        set.append(w, document.createTextNode(' '));
       }
     });
-    return [...el!.querySelectorAll<HTMLElement>('.l')];
+    return set;
+  };
+  const lettersOf = (set: HTMLElement) => [...set.querySelectorAll<HTMLElement>('.l')];
+  const done = (a: Animation[]) => Promise.all(a.map((x) => x.finished));
+
+  /*
+    Old and new words move together, exactly one line apart (like one reel),
+    so they never overlap: same duration, easing and per-letter stagger.
+  */
+  const REEL = 'cubic-bezier(0.76, 0, 0.24, 1)';
+  const T = 900;
+
+  const leave: Record<Style, (set: HTMLElement) => Promise<unknown>> = {
+    reel: (set) => done(lettersOf(set).map((l, i) => l.animate(
+      [{ transform: 'translateY(0)', filter: 'blur(0)' },
+       { transform: 'translateY(-50%)', filter: 'blur(1.5px)', offset: 0.5 },
+       { transform: 'translateY(-100%)', filter: 'blur(0)' }],
+      { duration: T, delay: i * 18, easing: REEL, fill: 'forwards' }))),
+    drum: (set) => done(lettersOf(set).map((l, i) => l.animate(
+      [{ transform: 'rotateX(0deg)', opacity: 1 }, { transform: 'rotateX(90deg)', opacity: 0.35 }],
+      { duration: T, delay: i * 24, easing: REEL, fill: 'forwards' }))),
+    weight: (set) => done(lettersOf(set).map((l, i) => l.animate(
+      [{ transform: 'translateY(0)', fontWeight: 600, opacity: 1 }, { transform: 'translateY(-100%)', fontWeight: 200, opacity: 0.3 }],
+      { duration: T, delay: i * 26, easing: REEL, fill: 'forwards' }))),
+    lift: (set) => done([set.animate(
+      [{ transform: 'translateY(0)', opacity: 1, filter: 'blur(0)' }, { transform: 'translateY(-100%)', opacity: 0, filter: 'blur(4px)' }],
+      { duration: T, easing: REEL, fill: 'forwards' })]),
   };
 
-  const letters = () => [...el!.querySelectorAll<HTMLElement>('.l')];
-  const all = (anims: Animation[]) => Promise.all(anims.map((a) => a.finished));
-  const GLYPHS = 'abcdefghijklmnopqrstuvwxyz';
-
-  const out: Record<Style, (ls: HTMLElement[]) => Promise<unknown>> = {
-    slot: (ls) => all(ls.map((l, i) => l.animate(
-      [{ transform: 'translateY(0)', filter: 'blur(0)' }, { transform: 'translateY(-110%)', filter: 'blur(1.5px)' }],
-      { duration: 380, delay: i * 14, easing: EASE_IN, fill: 'forwards' }))),
-    flip: (ls) => all(ls.map((l, i) => l.animate(
-      [{ transform: 'rotateX(0deg)', opacity: 1 }, { transform: 'rotateX(90deg)', opacity: 0 }],
-      { duration: 320, delay: i * 18, easing: EASE_IN, fill: 'forwards' }))),
-    rise: (ls) => all(ls.map((l) => l.animate(
-      [{ transform: 'translateY(0)', opacity: 1, filter: 'blur(0)' }, { transform: 'translateY(-0.3em)', opacity: 0, filter: 'blur(6px)' }],
-      { duration: 420, easing: EASE_IN, fill: 'forwards' }))),
-    decode: (ls) => all(ls.map((l, i) => l.animate(
-      [{ opacity: 1 }, { opacity: 0 }],
-      { duration: 260, delay: (ls.length - i) * 10, easing: 'ease-in', fill: 'forwards' }))),
-  };
-
-  const into: Record<Style, (ls: HTMLElement[]) => Promise<unknown>> = {
-    slot: (ls) => all(ls.map((l, i) => l.animate(
-      [{ transform: 'translateY(110%)', filter: 'blur(1.5px)' }, { transform: 'translateY(-6%)', filter: 'blur(0)', offset: 0.75 }, { transform: 'translateY(0)' }],
-      { duration: 720, delay: i * 22, easing: EASE, fill: 'backwards' }))),
-    flip: (ls) => all(ls.map((l, i) => l.animate(
-      [{ transform: 'rotateX(-90deg)', opacity: 0 }, { transform: 'rotateX(8deg)', opacity: 1, offset: 0.7 }, { transform: 'rotateX(0deg)', opacity: 1 }],
-      { duration: 640, delay: i * 26, easing: EASE, fill: 'backwards' }))),
-    rise: (ls) => all(ls.map((l, i) => l.animate(
-      [{ transform: 'translateY(0.35em)', opacity: 0, filter: 'blur(8px)' }, { transform: 'translateY(0)', opacity: 1, filter: 'blur(0)' }],
-      { duration: 900, delay: i * 8, easing: EASE, fill: 'backwards' }))),
-    decode: (ls) => {
-      const finals = ls.map((l) => l.textContent || '');
-      return new Promise<void>((resolve) => {
-        const start = performance.now();
-        const settleAt = ls.map((_, i) => 180 + i * 38);
-        const tick = (now: number) => {
-          const t = now - start;
-          let done = true;
-          ls.forEach((l, i) => {
-            if (t >= settleAt[i]) { l.textContent = finals[i]; l.style.opacity = '1'; }
-            else {
-              done = false;
-              l.style.opacity = t < 40 ? '0' : '0.45';
-              if (Math.random() < 0.5) l.textContent = GLYPHS[(Math.random() * GLYPHS.length) | 0];
-            }
-          });
-          if (done) resolve(); else requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      });
-    },
+  const enter: Record<Style, (set: HTMLElement) => Promise<unknown>> = {
+    reel: (set) => done(lettersOf(set).map((l, i) => l.animate(
+      [{ transform: 'translateY(100%)', filter: 'blur(0)' },
+       { transform: 'translateY(50%)', filter: 'blur(1.5px)', offset: 0.5 },
+       { transform: 'translateY(0)', filter: 'blur(0)' }],
+      { duration: T, delay: i * 18, easing: REEL, fill: 'backwards' }))),
+    drum: (set) => done(lettersOf(set).map((l, i) => l.animate(
+      [{ transform: 'rotateX(-90deg)', opacity: 0.35 }, { transform: 'rotateX(0deg)', opacity: 1 }],
+      { duration: T, delay: i * 24, easing: REEL, fill: 'backwards' }))),
+    weight: (set) => done(lettersOf(set).map((l, i) => l.animate(
+      [{ transform: 'translateY(100%)', fontWeight: 200, opacity: 0.3 }, { transform: 'translateY(0)', fontWeight: 600, opacity: 1 }],
+      { duration: T, delay: i * 26, easing: REEL, fill: 'backwards' }))),
+    lift: (set) => done([set.animate(
+      [{ transform: 'translateY(100%)', opacity: 0, filter: 'blur(4px)', letterSpacing: '0.1em' },
+       { transform: 'translateY(0)', opacity: 1, filter: 'blur(0)', letterSpacing: '0em' }],
+      { duration: T + 150, easing: REEL, fill: 'backwards' })]),
   };
 
   if (el) {
     const words: string[] = JSON.parse(el.dataset.words || '[]');
-    build(words[0]);
+    el.textContent = '';
+    let current = makeSet(words[0]);
+    el.append(current);
     let i = 0, count = 0, visible = true;
     const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+    const swap = async (style: Style, text: string) => {
+      const next = makeSet(text);
+      if (reduceMotion) { current.replaceWith(next); current = next; return; }
+      if (narrow.matches) {
+        // Narrow screens wrap long titles, so swap in sequence.
+        await leave[style](current);
+        current.replaceWith(next);
+        current = next;
+        await enter[style](next);
+        return;
+      }
+      // Wide screens: old word rolls out the top while the new one rolls in from below.
+      const old = current;
+      old.classList.add('leaving');
+      el.append(next);
+      current = next;
+      await Promise.all([leave[style](old), enter[style](next)]);
+      old.remove();
+    };
 
     const run = async () => {
       await wait(HOLD);
       for (;;) {
         while (!visible || document.hidden) await wait(400);
-        const style: Style = STYLES[Math.floor(count / 2) % STYLES.length];
+        const style = STYLES[Math.floor(count / 2) % STYLES.length];
         count++;
         i = (i + 1) % words.length;
-        if (reduceMotion) {
-          build(words[i]);
-        } else {
-          await out[style](letters());
-          const ls = build(words[i]);
-          await into[style](ls);
-        }
+        await swap(style, words[i]);
         await wait(HOLD);
       }
     };
     run();
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(el.closest('.hero')!);
   }
+
+  // Coin flip: tap to flip on touch screens; hovering the name in the header flips it too.
+  const flipAll = (on: boolean) =>
+    document.querySelectorAll<HTMLElement>('[data-face]').forEach((f) => f.classList.toggle('flipped', on));
+  document.addEventListener('click', (e) => {
+    const face = (e.target as HTMLElement).closest('[data-face]');
+    if (face) flipAll(!face.classList.contains('flipped'));
+  });
+  window.addEventListener('name-hover', (e) => flipAll((e as CustomEvent<boolean>).detail));
 </script>

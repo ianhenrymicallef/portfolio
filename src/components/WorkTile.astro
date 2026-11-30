@@ -1,23 +1,13 @@
 ---
 import type { Tile } from '../data/home';
 
-/*
-  Hover variants (one per tile while Ian picks a favourite):
-    cascade – text lines slide right one after another, video swells
-    lift    – video rises toward you, title underline draws in
-    window  – frame opens up while the video inside settles back (parallax)
-    tilt    – video tilts toward the cursor with a soft light sheen
-    cursor  – a "View case study" pill follows the cursor over the video
-*/
-export type HoverVariant = 'cascade' | 'lift' | 'window' | 'tilt' | 'cursor';
-
-interface Props { tile: Tile; index: number; hover: HoverVariant; }
-const { tile, index, hover } = Astro.props;
+interface Props { tile: Tile; index: number; }
+const { tile, index } = Astro.props;
 const flip = index % 2 === 1;        // alternate sides, like the original site
 const num = String(index + 1).padStart(2, '0');
 const href = `/work/${tile.slug}`;
 ---
-<article class:list={['tile', `hv-${hover}`, { flip }]} data-tile data-hover={hover}>
+<article class:list={['tile', { flip }]} data-tile>
   <div class="text">
     <p class="num" aria-hidden="true">{num}</p>
     <h2 class="title"><a href={href}><span>{tile.title}</span></a></h2>
@@ -42,9 +32,9 @@ const href = `/work/${tile.slug}`;
       ) : (
         <div class="placeholder" />
       )}
-      {hover === 'tilt' && <span class="sheen" />}
+      <span class="sheen" />
     </div>
-    {hover === 'cursor' && <span class="pill">View case study <span aria-hidden="true">→</span></span>}
+    <span class="pill">View case study <span aria-hidden="true">→</span></span>
   </a>
 </article>
 
@@ -85,7 +75,6 @@ const href = `/work/${tile.slug}`;
     letter-spacing: -0.01em;
   }
   .title a { color: var(--color-title); text-decoration: none; }
-  .title span { position: relative; }
   .blurb {
     margin: 0 0 1.35rem;
     font-size: 1.125rem;        /* 18px */
@@ -107,73 +96,46 @@ const href = `/work/${tile.slug}`;
     display: block;
     cursor: pointer;
     border-radius: var(--radius);
-    box-shadow: 0 1.6rem 2.6rem rgba(0, 0, 0, 0.1);
-    transition: transform 0.7s var(--ease-out), box-shadow 0.7s var(--ease-out);
+    box-shadow: var(--media-shadow);
+    transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--s, 1));
+    transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
   }
   .frame { position: relative; overflow: hidden; border-radius: var(--radius); }
-  .frame video { width: 100%; height: auto; transition: transform 0.9s var(--ease-out); }
+  .frame video { width: 100%; height: auto; }
   .placeholder { aspect-ratio: 16 / 9; background: var(--color-placeholder); }
   .pill, .sheen { display: none; }   /* mouse-only extras, switched on below */
 
   /* Entrance: text lines fade up one after another (as on the original site). */
   :global(html.js) .tile:not(.in-view) .text > * { opacity: 0; transform: translateY(18px); }
-  .text > * { transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out), color 0.4s; }
+  .text > * { transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); }
   .text > :nth-child(2) { transition-delay: 0.06s; }
   .text > :nth-child(3) { transition-delay: 0.12s; }
   .text > :nth-child(4) { transition-delay: 0.18s; }
 
+  /*
+    Hover (mouse only): text lines slide right one after another, the visual
+    swells and tilts toward the cursor with a soft light sheen, and a
+    "View case study" pill follows the cursor.
+  */
   @media (hover: hover) and (pointer: fine) {
-    .tile:hover .text > * { transition-delay: 0s; }
+    .tile:hover .text > * { transform: translateX(16px); transition-duration: 0.55s; transition-delay: 0s; }
+    .tile:hover .text > :nth-child(2) { transition-delay: 0.04s; }
+    .tile:hover .text > :nth-child(3) { transition-delay: 0.08s; }
+    .tile:hover .text > :nth-child(4) { transition-delay: 0.12s; }
 
-    /* A · cascade */
-    .hv-cascade:hover .text > * { transform: translateX(16px); transition-duration: 0.55s; }
-    .hv-cascade:hover .text > :nth-child(2) { transition-delay: 0.04s; }
-    .hv-cascade:hover .text > :nth-child(3) { transition-delay: 0.08s; }
-    .hv-cascade:hover .text > :nth-child(4) { transition-delay: 0.12s; }
-    .hv-cascade:hover .media { transform: scale(1.06); box-shadow: 0 2.4rem 4rem rgba(0, 0, 0, 0.16); }
+    .media { will-change: transform; }
+    .tile:hover .media { --s: 1.05; box-shadow: var(--media-shadow-hover); }
 
-    /* B · lift */
-    .hv-lift .title span::after {
-      content: ''; position: absolute; left: 0; right: 0; bottom: -0.08em; height: 1px;
-      background: currentColor; transform: scaleX(0); transform-origin: left;
-      transition: transform 0.6s var(--ease-out);
-    }
-    .hv-lift:hover .title span::after { transform: scaleX(1); }
-    .hv-lift:hover .num { transform: translateY(-6px); color: #cfcfcf; }
-    .hv-lift:hover .media {
-      transform: translateY(-12px) scale(1.035);
-      box-shadow: 0 3.5rem 5rem rgba(0, 0, 0, 0.18);
-    }
-
-    /* C · window */
-    .hv-window .media { transform: scale(0.965); }
-    .hv-window .frame video, .hv-window .placeholder { transform: scale(1.1); transition: transform 0.9s var(--ease-out); }
-    .hv-window:hover .media { transform: scale(1.03); box-shadow: 0 2.6rem 4.4rem rgba(0, 0, 0, 0.16); }
-    .hv-window:hover .frame video, .hv-window:hover .placeholder { transform: scale(1); }
-    .hv-window:hover .title a { padding-left: 15px; }
-    .hv-window .title a { transition: padding-left 0.5s var(--ease-out); }
-
-    /* D · tilt */
-    .hv-tilt .media {
-      transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--s, 1));
-      transition: transform 0.5s var(--ease-out), box-shadow 0.6s var(--ease-out);
-      will-change: transform;
-    }
-    .hv-tilt:hover .media { --s: 1.04; box-shadow: 0 2.6rem 4.4rem rgba(0, 0, 0, 0.16); }
-    .hv-tilt .sheen {
+    .sheen {
       display: block;
       position: absolute; inset: 0; pointer-events: none; opacity: 0;
-      background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.22), transparent 45%);
+      background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.2), transparent 45%);
       transition: opacity 0.4s;
     }
-    .hv-tilt:hover .sheen { opacity: 1; }
-    .hv-tilt:hover .title span { transform: translateX(12px); }
-    .hv-tilt .title span { display: inline-block; transition: transform 0.5s var(--ease-out); }
+    .media:hover .sheen { opacity: 1; }
 
-    /* E · cursor */
-    .hv-cursor .media { cursor: none; }
-    .hv-cursor:hover .media { transform: scale(1.05); box-shadow: 0 2.4rem 4rem rgba(0, 0, 0, 0.16); }
-    .hv-cursor .pill {
+    .media { cursor: none; }
+    .pill {
       display: block;
       position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none;
       padding: 0.7rem 1.1rem; border-radius: 999px;
@@ -183,13 +145,10 @@ const href = `/work/${tile.slug}`;
       opacity: 0;
       transition: opacity 0.3s var(--ease-out), transform 0.18s var(--ease-out);
     }
-    .hv-cursor .media:hover .pill {
+    .media:hover .pill {
       opacity: 1;
       transform: translate(var(--px, 0px), var(--py, 0px)) translate(-50%, -50%) scale(1);
     }
-    .hv-cursor:hover .text > * { transform: translateX(10px); transition-duration: 0.5s; }
-    .hv-cursor:hover .text > :nth-child(3) { transition-delay: 0.05s; }
-    .hv-cursor:hover .text > :nth-child(4) { transition-delay: 0.1s; }
   }
 
   @media (max-width: 900px) {

@@ -50,8 +50,8 @@ import { site } from '../data/site';
     padding: 2.5rem 2rem 2rem;
     border: 0;
     border-radius: 24px;
-    background: var(--color-bg);
-    color: #000;
+    background: var(--surface);
+    color: var(--strong);
     font-family: var(--font-sans);
     letter-spacing: 0;
     box-shadow: 0 34px 60px rgba(0, 0, 0, 0.18);
@@ -59,7 +59,7 @@ import { site } from '../data/site';
   }
   .contact :where(*) { font-family: inherit; letter-spacing: 0; }
   .contact::backdrop {
-    background: rgba(20, 20, 20, 0.35);
+    background: var(--backdrop);
     backdrop-filter: blur(3px);
   }
   .contact[open] { animation: pop 0.35s var(--ease-out); }
@@ -70,9 +70,9 @@ import { site } from '../data/site';
     width: 2.25rem; height: 2.25rem;
     display: grid; place-items: center;
     background: none; border: 0; border-radius: 50%;
-    color: #777; cursor: pointer;
+    color: var(--color-muted); cursor: pointer;
   }
-  .close:hover { background: #f2f2f2; color: #000; }
+  .close:hover { background: var(--field); color: var(--strong); }
 
   h2 {
     margin: 0;
@@ -83,8 +83,9 @@ import { site } from '../data/site';
   .intro { margin: 0.75rem 0 1.75rem; font-size: 1rem; line-height: 1.6; }
   .intro a {
     color: inherit;
+    font-weight: 600;
     text-decoration: underline;
-    text-decoration-color: #c9c9c9;
+    text-decoration-color: var(--link-underline);
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
     transition: text-decoration-color 0.2s;
@@ -93,7 +94,7 @@ import { site } from '../data/site';
 
   .card {
     text-align: left;
-    background: var(--color-field);
+    background: var(--field);
     border-radius: 24px;
     padding: 0.5rem 1.75rem 1.75rem;
     font-size: 0.9375rem;
@@ -104,45 +105,45 @@ import { site } from '../data/site';
     align-items: center;
     gap: 0.5rem;
     min-height: 3.25rem;
-    border-bottom: 1px solid #e7e7e7;
+    border-bottom: 1px solid var(--field-line);
   }
   .row.message { align-items: start; border-bottom: 0; padding-top: 0.9rem; }
-  .label { font-weight: 500; color: #111; }
-  .value { color: #111; }
+  .label { font-weight: 500; color: var(--strong); }
+  .value { color: var(--strong); }
   input, textarea {
     grid-column: 2 / 4;
     width: 100%;
     font: inherit;
-    color: #111;
+    color: var(--strong);
     background: transparent;
     border: 0;
     padding: 0.4rem 0;
     resize: vertical;
   }
   textarea { min-height: 11rem; padding-top: 0; }   /* twice the original */
-  input::placeholder, textarea::placeholder { color: #9a9a9a; }
+  input::placeholder, textarea::placeholder { color: var(--placeholder); }
   input:focus, textarea:focus { outline: none; }
-  .row:focus-within { border-bottom-color: #cfcfcf; }
+  .row:focus-within { border-bottom-color: var(--field-line-focus); }
 
   .copy {
-    background: #fff;
-    border: 1px solid #dadada;
+    background: var(--chip-bg);
+    border: 1px solid var(--chip-line);
     border-radius: 8px;
     padding: 0.3rem 0.8rem;
     font-size: 0.875rem;
     font-weight: 500;
-    color: #555;
+    color: var(--color-muted);
     cursor: pointer;
     transition: background 0.2s, border-color 0.2s, color 0.2s;
   }
-  .copy:hover { background: #ececec; border-color: #c4c4c4; color: #111; }
+  .copy:hover { background: var(--chip-hover); color: var(--strong); }
 
   .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
   .actions { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; }
   .send {
-    background: #2b2b2b;
-    color: #fff;
+    background: var(--cta-bg);
+    color: var(--cta-fg);
     font-weight: 600;
     border: 0;
     border-radius: 999px;
@@ -150,7 +151,7 @@ import { site } from '../data/site';
     cursor: pointer;
     transition: background 0.2s var(--ease-out), transform 0.2s var(--ease-out);
   }
-  .send:hover { background: #111; }
+  .send:hover { background: var(--cta-bg-hover); }
   .send:active { transform: scale(0.98); }
   .send[disabled] { opacity: 0.5; cursor: default; }
   .status { margin: 0; font-size: 0.8125rem; color: var(--color-muted); }
@@ -222,8 +223,9 @@ import { site } from '../data/site';
     if (!/^\S+@\S+\.\S+$/.test(from)) return setStatus('Please add your email address.', true);
     if (!message) return setStatus('Please add a message.', true);
 
-    // Sent suspiciously fast? Still delivered, just labelled, so a real person is never lost.
-    if (Date.now() - openedAt < 2500) data.set('_note', 'sent within 2.5s of opening (possible bot)');
+    // Bots fill the hidden field (Formspree discards those) or submit instantly; no real
+    // person can write a message in under 2.5s, so those are quietly skipped.
+    const tooFast = Date.now() - openedAt < 2500;
     const mailto = () => `mailto:${email}?subject=${encodeURIComponent(subject || 'Hello from your site')}&body=${encodeURIComponent(`${message}\n\n— ${from}`)}`;
 
     if (!endpoint) {
@@ -234,6 +236,7 @@ import { site } from '../data/site';
     sendBtn.disabled = true;
     setStatus('Sending…');
     try {
+      if (tooFast) { form.reset(); setStatus('Thanks! Your message is on its way.'); return; }
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { Accept: 'application/json' },

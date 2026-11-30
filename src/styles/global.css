@@ -13,6 +13,7 @@ body {
   color: var(--color-body);
   background: var(--color-bg);
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.6s var(--ease), color 0.6s var(--ease);
 }
 
 img, video { max-width: 100%; height: auto; display: block; }

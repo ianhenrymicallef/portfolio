@@ -1,0 +1,10 @@
+# Old Semplice/WordPress links (bookmarks, LinkedIn shares, Google) -> new pages
+/project/samsung                  /work/samsung     301
+/project/marriott                 /work/marriott    301
+/project/marriott-global-platform /work/marriott    301
+/project/verizon                  /work/verizon     301
+/project/sunrun                   /work/sunrun      301
+/project/bbh                      /work/bbh         301
+/project/bbh-global-site          /work/bbh         301
+/project/trestique                /work/trestique   301
+/project/*                        /                 301

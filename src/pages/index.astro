@@ -1,11 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import WorkTile, { type HoverVariant } from '../components/WorkTile.astro';
+import WorkTile from '../components/WorkTile.astro';
 import { tiles } from '../data/home';
 
-// One hover treatment per tile for now, so Ian can compare and pick.
-const hovers: HoverVariant[] = ['cascade', 'lift', 'window', 'tilt', 'cursor'];
 ---
 <!-- noindex until launch -->
 <Base noindex bare>
@@ -13,7 +11,7 @@ const hovers: HoverVariant[] = ['cascade', 'lift', 'window', 'tilt', 'cursor'];
     <div class="loop-content" data-loop-original>
       <Hero />
       <section class="wrap work" aria-label="Selected work">
-        {tiles.map((tile, i) => <WorkTile tile={tile} index={i} hover={hovers[i % hovers.length]} />)}
+        {tiles.map((tile, i) => <WorkTile tile={tile} index={i} />)}
       </section>
       <!-- Seam: the page has no ends. Past this line it continues from the top. -->
       <div class="wrap seam"><hr /></div>
@@ -24,12 +22,12 @@ const hovers: HoverVariant[] = ['cascade', 'lift', 'window', 'tilt', 'cursor'];
 <style>
   .work { padding-bottom: 3rem; }
   /* Extra room around the seam: doubles the space above and below the line. */
-  .seam { padding-top: 8.75rem; padding-bottom: calc(var(--header-h) + 6.25rem); }
+  .seam { padding-top: 6.5rem; padding-bottom: calc(var(--header-h) + 4.5rem); }
   .seam hr { margin: 0; border: 0; border-top: 1px solid var(--color-seam); }
   @media (max-width: 760px) {
     /* Seam sits midway between the last tile's tags and the headshot below. */
     .work { padding-bottom: calc(var(--header-h) + 1.5rem - 2.75rem); }
-    .seam { padding-block: calc(var(--header-h) + 1.5rem); }
+    .seam { padding-block: calc(var(--header-h) + 0.5rem); }
   }
 </style>
 
@@ -114,6 +112,24 @@ const hovers: HoverVariant[] = ['cascade', 'lift', 'window', 'tilt', 'cursor'];
   remember();
   new ResizeObserver(() => { measure(); restore(); }).observe(original);
 
+  // Until the visitor scrolls, keep the page parked at the top of the original,
+  // even if the browser tries to restore an old position or fonts/images reflow.
+  let touched = false;
+  for (const ev of ['wheel', 'touchstart', 'keydown', 'pointerdown']) {
+    window.addEventListener(ev, () => { touched = true; }, { once: true, passive: true });
+  }
+  const park = () => {
+    if (touched) return;
+    measure();
+    instant(original.offsetTop);
+    anchor = { index: 0, fraction: 0, screenY: anchor.screenY };
+    window.dispatchEvent(new CustomEvent('loopjump', { detail: 0 }));
+  };
+  window.addEventListener('load', park);
+  window.addEventListener('pageshow', park);
+  document.fonts?.ready.then(park);
+  setTimeout(park, 600);
+
   let ticking = false;
   window.addEventListener('scroll', () => {
     if (ticking) return;
@@ -150,29 +166,25 @@ const hovers: HoverVariant[] = ['cascade', 'lift', 'window', 'tilt', 'cursor'];
   }, { rootMargin: '200px 0px' });
   if (!reduce) document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((v) => io.observe(v));
 
-  // Pointer-driven hovers (tilt + cursor pill).
+  // Pointer-driven hover: tilt toward the cursor, sheen and "View case study" pill follow it.
   if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.querySelectorAll<HTMLElement>('[data-hover="tilt"] [data-media], [data-hover="cursor"] [data-media]')
-      .forEach((m) => {
-        const tilt = m.closest('[data-hover]')!.getAttribute('data-hover') === 'tilt';
-        m.addEventListener('pointermove', (e) => {
-          const r = m.getBoundingClientRect();
-          const x = e.clientX - r.left, y = e.clientY - r.top;
-          if (tilt) {
-            const nx = x / r.width - 0.5, ny = y / r.height - 0.5;
-            m.style.setProperty('--ry', `${nx * 7}deg`);
-            m.style.setProperty('--rx', `${-ny * 7}deg`);
-            m.style.setProperty('--mx', `${x}px`);
-            m.style.setProperty('--my', `${y}px`);
-          } else {
-            m.style.setProperty('--px', `${x}px`);
-            m.style.setProperty('--py', `${y}px`);
-          }
-        });
-        m.addEventListener('pointerleave', () => {
-          m.style.setProperty('--rx', '0deg');
-          m.style.setProperty('--ry', '0deg');
-        });
+    document.querySelectorAll<HTMLElement>('[data-media]').forEach((m) => {
+      m.addEventListener('pointermove', (e) => {
+        const r = m.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        const nx = x / r.width - 0.5, ny = y / r.height - 0.5;
+        m.style.setProperty('--ry', `${nx * 6}deg`);
+        m.style.setProperty('--rx', `${-ny * 6}deg`);
+        m.style.setProperty('--mx', `${x}px`);
+        m.style.setProperty('--my', `${y}px`);
+        // The pill lives in the un-tilted box, so use layout coords.
+        m.style.setProperty('--px', `${(x / r.width) * m.offsetWidth}px`);
+        m.style.setProperty('--py', `${(y / r.height) * m.offsetHeight}px`);
       });
+      m.addEventListener('pointerleave', () => {
+        m.style.setProperty('--rx', '0deg');
+        m.style.setProperty('--ry', '0deg');
+      });
+    });
   }
 </script>

@@ -59,7 +59,7 @@ export const heroWords = [
   'product design leader',
   'AI prototyper',
   'conversion lifter',
-  'design systems architect',
+  'design systems lead',
   'team builder',
   'visual craft lead',
   'motion expert',

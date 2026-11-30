@@ -1,8 +1,11 @@
 /*
-  Design tokens, from Ian's Figma homepage (desktop frame 1400px wide)
-  and the case-study tile styling of the original Semplice site.
+  Design tokens, from Ian's Figma homepage and the original Semplice site.
+  Dark theme overrides live under [data-theme='dark'] (set automatically:
+  the visitor's system is dark, or it's 6pm–6am where they are).
 */
 :root {
+  color-scheme: light;
+
   /* Type */
   --font-sans: 'Work Sans Variable', 'Work Sans', system-ui, -apple-system, sans-serif;
 
@@ -11,17 +14,38 @@
   --color-ink: #272625;        /* name in header */
   --color-hero: #333333;       /* hero sentence */
   --color-sub: #676767;        /* hero subline */
-  --color-nav: #4a4642;        /* header links */
   --color-body: #3a3a3a;       /* tile blurb */
   --color-title: #020202;      /* tile title */
   --color-number: #e2e2e2;     /* tile number */
   --color-tag: #979797;        /* tile tags */
   --color-line: #e2e2e2;       /* dividers */
   --color-seam: #efefef;       /* loop seam line */
-  --color-link: #4f8bde;       /* LinkedIn link in contact */
-  --color-field: #f6f6f6;      /* contact form card */
-  --color-muted: #6f6f6f;      /* form labels */
   --color-placeholder: #d9d9d9;/* WF placeholder box */
+  --color-muted: #6f6f6f;      /* small helper text */
+
+  --nav-link: #8a8580;
+  --nav-hover: #111111;
+  --nav-underline: #9e9e9e;
+  --header-shadow: 0 6px 24px rgba(0, 0, 0, 0.07);
+
+  --media-shadow: 0 1.6rem 2.6rem rgba(0, 0, 0, 0.1);
+  --media-shadow-hover: 0 2.6rem 4.4rem rgba(0, 0, 0, 0.17);
+
+  /* Contact overlay */
+  --surface: #ffffff;
+  --strong: #111111;
+  --field: #f6f6f6;
+  --field-line: #e7e7e7;
+  --field-line-focus: #cfcfcf;
+  --placeholder: #9a9a9a;
+  --chip-bg: #ffffff;
+  --chip-line: #dadada;
+  --chip-hover: #ececec;
+  --cta-bg: #2b2b2b;
+  --cta-bg-hover: #111111;
+  --cta-fg: #ffffff;
+  --link-underline: #c9c9c9;
+  --backdrop: rgba(20, 20, 20, 0.35);
 
   /* Layout */
   --page-max: 1680px;
@@ -32,4 +56,44 @@
   /* Motion */
   --ease: cubic-bezier(0.45, 0, 0.55, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);  /* quick start, soft landing */
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #121211;
+  --color-ink: #efedea;
+  --color-hero: #e6e4e0;
+  --color-sub: #9b9893;
+  --color-body: #c4c1bc;
+  --color-title: #f6f4f1;
+  --color-number: #2b2a28;
+  --color-tag: #7f7c77;
+  --color-line: #2a2927;
+  --color-seam: #232220;
+  --color-placeholder: #2c2b29;
+  --color-muted: #9b9893;
+
+  --nav-link: #8f8b85;
+  --nav-hover: #f6f4f1;
+  --nav-underline: #6d6a65;
+  --header-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+
+  --media-shadow: 0 1.6rem 2.6rem rgba(0, 0, 0, 0.45);
+  --media-shadow-hover: 0 2.6rem 4.4rem rgba(0, 0, 0, 0.6);
+
+  --surface: #1b1a19;
+  --strong: #f2f0ed;
+  --field: #242321;
+  --field-line: #33312e;
+  --field-line-focus: #4a4743;
+  --placeholder: #7a7772;
+  --chip-bg: #2c2a28;
+  --chip-line: #3e3b38;
+  --chip-hover: #383532;
+  --cta-bg: #f2f0ed;
+  --cta-bg-hover: #ffffff;
+  --cta-fg: #141312;
+  --link-underline: #5a5752;
+  --backdrop: rgba(0, 0, 0, 0.55);
 }

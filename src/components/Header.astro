@@ -1,9 +1,12 @@
 ---
 import { site } from '../data/site';
+const letters = [...site.name];
 ---
 <header class="site-header is-top" data-header>
   <div class="wrap bar">
-    <a href="/" class="name">{site.name}</a>
+    <a href="/" class="name" aria-label={site.name} data-name>
+      {letters.map((ch, i) => <span class="nl" aria-hidden="true" style={`--i:${i}`}>{ch === ' ' ? '\u00a0' : ch}</span>)}
+    </a>
     <nav aria-label="Primary">
       <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
       <button type="button" data-open-contact aria-haspopup="dialog">Contact</button>
@@ -17,11 +20,12 @@ import { site } from '../data/site';
     inset: 0 0 auto 0;
     z-index: 20;
     background: var(--color-bg);
+    transition-property: transform, box-shadow, background-color;
     transform: translateY(0);
     transition:
       transform 0.45s var(--ease-out),
       box-shadow 0.45s var(--ease-out);
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.07);
+    box-shadow: var(--header-shadow);
   }
   .site-header.is-top { box-shadow: none; }
   .site-header.is-hidden { transform: translateY(-100%); box-shadow: none; }
@@ -42,6 +46,17 @@ import { site } from '../data/site';
     position: relative;
     top: 3px;                   /* sits a touch lower, centred in the bar */
   }
+  /* Easter egg: hovering the name sends a small ripple through its letters. */
+  .nl { display: inline-block; }
+  @media (hover: hover) and (pointer: fine) {
+    .name:hover .nl { animation: ripple 0.7s var(--ease-out) calc(var(--i) * 28ms) both; }
+  }
+  @keyframes ripple {
+    0% { transform: translateY(0); }
+    35% { transform: translateY(-0.22em); }
+    70% { transform: translateY(0.04em); }
+    100% { transform: translateY(0); }
+  }
   nav { display: flex; gap: 2.2rem; }
   nav a, nav button {
     position: relative;
@@ -49,7 +64,7 @@ import { site } from '../data/site';
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #8a8580;
+    color: var(--nav-link);
     text-decoration: none;
     background: none;
     border: 0;
@@ -62,12 +77,12 @@ import { site } from '../data/site';
     position: absolute;
     left: 0; right: 0.12em; bottom: -0.05rem;
     height: 1px;
-    background: #9e9e9e;
+    background: var(--nav-underline);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.35s var(--ease-out);
   }
-  nav a:hover, nav button:hover { color: #111; }
+  nav a:hover, nav button:hover { color: var(--nav-hover); }
   nav a:hover::after, nav button:hover::after { transform: scaleX(1); }
 
   @media (max-width: 640px) {
@@ -114,6 +129,10 @@ import { site } from '../data/site';
     requestAnimationFrame(() => { ticking = false; update(); });
   }, { passive: true });
   update();
+  // Hovering the name also flips the headshot on the homepage (see Hero).
+  const name = header.querySelector('[data-name]')!;
+  name.addEventListener('pointerenter', () => window.dispatchEvent(new CustomEvent('name-hover', { detail: true })));
+  name.addEventListener('pointerleave', () => window.dispatchEvent(new CustomEvent('name-hover', { detail: false })));
   // Keyboard users: show the header when focus lands in it.
   header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
 </script>
