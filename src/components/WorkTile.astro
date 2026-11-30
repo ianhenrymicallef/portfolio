@@ -12,8 +12,8 @@ const href = `/work/${tile.slug}`;
     <p class="num" aria-hidden="true">{num}</p>
     <h2 class="title"><a href={href}><span>{tile.title}</span></a></h2>
     <p class="blurb">{tile.blurb}</p>
-    <p class="cta-row"><a class="cta" href={href} tabindex="-1">View case study <span class="arrow" aria-hidden="true">→</span></a></p>
     <p class="tags">{tile.tags.map((t) => <span>{t}</span>)}</p>
+    <p class="cta-row"><a class="cta" href={href} tabindex="-1">View case study <span class="arrow" aria-hidden="true">→</span></a></p>
   </div>
   <a class="media" href={href} tabindex="-1" aria-hidden="true" data-media>
     <div class="frame">
@@ -82,7 +82,7 @@ const href = `/work/${tile.slug}`;
     color: var(--color-body);
     text-wrap: pretty;          /* no widows */
   }
-  .cta-row { margin: 0 0 1.35rem; }
+  .cta-row { margin: 1.5rem 0 0; }
   .cta {
     display: inline-flex; align-items: center; gap: 0.5rem;
     padding: 0.6rem 1.1rem;

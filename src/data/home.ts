@@ -58,11 +58,8 @@ export const tiles: Tile[] = [
 export const heroWords = [
   'product design leader',
   'AI prototyper',
-  'conversion lifter',
-  'design systems lead',
-  'team builder',
-  'visual craft lead',
+  'design systems architect',
   'motion expert',
-  'evidence-led designer',
-  'dev-fluent partner',
+  'team builder',
+  'research-led designer',
 ];

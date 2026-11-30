@@ -7,7 +7,7 @@ const first = heroWords[0];
     <div class="copy">
       <h1>
         <span class="visually-hidden">Ian is a hands-on {first} with 14 years across top global brands.</span>
-        <span aria-hidden="true">Ian is a hands-on <span class="rotator" data-rotator data-words={JSON.stringify(heroWords)}>{first}</span><br class="br-desk" /><span class="with-desk">with</span> 14&nbsp;years across top global brands.</span>
+        <span aria-hidden="true">Ian is a hands-on<br class="br-mob" /> <span class="rotator" data-rotator data-words={JSON.stringify(heroWords)}>{first}</span><br class="br-desk" /><span class="with-desk">with</span> 14&nbsp;years across top global brands.</span>
       </h1>
       <p class="sub">Explore a selection of projects and case studies below.</p>
     </div>
@@ -23,14 +23,13 @@ const first = heroWords[0];
   }
   .grid {
     /*
-      Type size scales with the page. The text column is exactly as wide as the
-      second line ("with 14 years across top global brands." = 17.97× the type
-      size), and the headshot is centred in the space to its right.
-      The longest first line ("…evidence-led designer", 18.67×) still clears it.
+      Type size scales with the page. The text column is as wide as the
+      longest line ("Ian is a hands-on design systems architect" = 20× the
+      type size), and the headshot is centred in the space to its right.
     */
     --fs: clamp(2rem, 3.7cqi, 4rem);
     display: grid;
-    grid-template-columns: calc(var(--fs) * 17.97) minmax(0, 1fr);
+    grid-template-columns: calc(var(--fs) * 20) minmax(0, 1fr);
     align-items: start;
   }
   h1 {
@@ -65,12 +64,13 @@ const first = heroWords[0];
   .rotator :global(.l) { display: inline-block; transform-origin: 50% 50% -0.55em; backface-visibility: hidden; }
   .rotator :global(.glue) { white-space: nowrap; }
   .rotator :global(.with-mob) { display: none; font-weight: 400; }
+  .br-mob { display: none; }
 
   /* Headshot */
   .face {
     justify-self: center;
     margin-top: -1.6rem;
-    width: clamp(180px, 16vw, 300px);
+    width: clamp(140px, 16vw, 300px);
     height: auto;
     aspect-ratio: 1;
   }
@@ -92,6 +92,7 @@ const first = heroWords[0];
     }
     /* No forced break; "with" stays on the same line as the word before it. */
     .br-desk, .with-desk { display: none; }
+    .br-mob { display: inline; }   /* the rotating word always starts line two */
     .rotator :global(.with-mob) { display: inline; }
     .sub { margin-top: 1.25rem; font-size: 1.125rem; }
   }
