@@ -22,7 +22,7 @@ import { tiles } from '../data/home';
 <style>
   .work { padding-bottom: 3rem; }
   /* Extra room around the seam: doubles the space above and below the line. */
-  .seam { padding-top: 6.5rem; padding-bottom: calc(var(--header-h) + 4.5rem); }
+  .seam { padding-top: 6.5rem; padding-bottom: calc(var(--header-h) + 4.5rem - 30px); }   /* offsets the hero's extra 30px so the gap below the line is unchanged */
   .seam hr { margin: 0; border: 0; border-top: 1px solid var(--color-seam); }
   @media (max-width: 760px) {
     /* Seam sits midway between the last tile's tags and the headshot below. */
