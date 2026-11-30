@@ -10,24 +10,26 @@
   --color-bg: #ffffff;
   --color-ink: #272625;        /* name in header */
   --color-hero: #333333;       /* hero sentence */
-  --color-sub: #434343;        /* hero subline */
+  --color-sub: #676767;        /* hero subline */
   --color-nav: #4a4642;        /* header links */
   --color-body: #3a3a3a;       /* tile blurb */
   --color-title: #020202;      /* tile title */
   --color-number: #e2e2e2;     /* tile number */
-  --color-tag: #a5a5a5;        /* tile tags */
+  --color-tag: #979797;        /* tile tags */
   --color-line: #e2e2e2;       /* dividers */
+  --color-seam: #efefef;       /* loop seam line */
   --color-link: #4f8bde;       /* LinkedIn link in contact */
   --color-field: #f6f6f6;      /* contact form card */
   --color-muted: #6f6f6f;      /* form labels */
   --color-placeholder: #d9d9d9;/* WF placeholder box */
 
   /* Layout */
-  --page-max: 1400px;
-  --page-gutter: clamp(1.25rem, 7.7vw, 6.75rem); /* 108px at 1400 */
-  --header-h: 5.5rem;
+  --page-max: 1680px;
+  --page-gutter: clamp(1.25rem, 4.5vw, 5rem);
+  --header-h: 3.875rem;   /* ~62px */
   --radius: 4px;
 
   /* Motion */
   --ease: cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);  /* quick start, soft landing */
 }

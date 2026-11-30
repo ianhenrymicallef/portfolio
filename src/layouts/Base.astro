@@ -7,12 +7,15 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  /* Page handles its own spacing under the fixed header (homepage). */
+  bare?: boolean;
 }
 
 const {
   title,
   description = 'Ian Micallef — hands-on product design leader with 14 years across top global brands.',
   noindex = false,
+  bare = false,
 } = Astro.props;
 
 const fullTitle = title ? `${title} — Ian Micallef` : 'Ian Micallef — Product Design Leader';
@@ -21,6 +24,7 @@ const fullTitle = title ? `${title} — Ian Micallef` : 'Ian Micallef — Produc
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -29,9 +33,13 @@ const fullTitle = title ? `${title} — Ian Micallef` : 'Ian Micallef — Produc
   </head>
   <body>
     <Header />
-    <main>
+    <main class:list={{ padded: !bare }}>
       <slot />
     </main>
     <ContactModal />
   </body>
 </html>
+
+<style>
+  .padded { padding-top: var(--header-h); }
+</style>

@@ -6,15 +6,15 @@ const first = heroWords[0];
   <div class="copy">
     <h1>
       <span class="visually-hidden">Ian is a hands-on {first} with 14 years across top global brands.</span>
-      <span aria-hidden="true">Ian is a hands-on <b class="word" data-rotator data-words={JSON.stringify(heroWords)}>{first}</b> with 14&nbsp;years across top global brands.</span>
+      <span aria-hidden="true">Ian is a hands-on <b class="word" data-rotator data-words={JSON.stringify(heroWords)}>{first}</b><br class="br-desk" /><span class="nb">&nbsp;</span>with 14&nbsp;years across top global brands.</span>
     </h1>
     <p class="sub">Explore a selection of projects and case studies below.</p>
   </div>
   <img
     class="headshot"
-    src="/media/headshot.png"
-    width="229"
-    height="229"
+    src="/media/headshot.webp"
+    width="228"
+    height="228"
     alt="Ian Micallef"
     decoding="async"
     fetchpriority="high"
@@ -25,27 +25,30 @@ const first = heroWords[0];
   .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 3rem;
+    column-gap: clamp(3rem, 7vw, 8rem);
     align-items: start;
-    padding-top: 6.75rem;    /* 196px from top of frame, under an 88px header */
-    padding-bottom: 7.5rem;
+    padding-top: calc(var(--header-h) + 6.25rem);
+    padding-bottom: 7rem;
   }
+  .copy { container-type: inline-size; }
   h1 {
     margin: 0;
-    max-width: 58rem;
-    font-size: 3rem;          /* 48px */
-    line-height: 1.3125;      /* 63px */
+    /*
+      Sized so the longest line ("Ian is a hands-on design systems architect")
+      always fits on one line next to the headshot. Caps at the Figma's 48px.
+    */
+    font-size: min(3rem, 4.85cqi);
+    line-height: 1.3125;      /* 63/48 */
     font-weight: 400;
-    letter-spacing: -0.028em; /* -1.35px */
+    letter-spacing: -0.028em;
     color: var(--color-hero);
   }
   .word {
-    display: inline-block;
     font-weight: 600;
-    transition: opacity 0.22s var(--ease), transform 0.22s var(--ease), filter 0.22s var(--ease);
+    transition: opacity 0.32s var(--ease-out), filter 0.32s var(--ease-out);
   }
-  .word.is-out { opacity: 0; transform: translateY(-0.25em); filter: blur(2px); }
-  .word.is-in-start { opacity: 0; transform: translateY(0.3em); filter: blur(2px); transition: none; }
+  .word.is-out { opacity: 0; filter: blur(3px); transition-duration: 0.22s; }
+  .nb { display: none; }
   .sub {
     margin: 2rem 0 0;
     font-size: 1.5rem;        /* 24px */
@@ -53,49 +56,50 @@ const first = heroWords[0];
     color: var(--color-sub);
   }
   .headshot {
-    width: 229px;
-    height: 229px;
+    width: 228px;
+    height: 228px;
     margin-top: -1.6rem;
-    margin-right: 0.9rem;
   }
 
   @media (max-width: 1100px) {
-    h1 { font-size: 2.5rem; line-height: 1.3; }
     .headshot { width: 180px; height: 180px; }
   }
   @media (max-width: 760px) {
     .hero {
       grid-template-columns: 1fr;
-      padding-top: 1.5rem;
-      padding-bottom: 4rem;
+      padding-top: calc(var(--header-h) + 1.5rem);
+      padding-bottom: 1.25rem;
     }
     .headshot { order: -1; width: 132px; height: 132px; margin: 0 0 1.75rem; }
     h1 { font-size: 2rem; line-height: 1.3; letter-spacing: -0.025em; }
+    /* Mobile: no forced break; keep "with" glued to the word before it. */
+    .br-desk { display: none; }
+    .nb { display: inline; }
     .sub { margin-top: 1.25rem; font-size: 1.125rem; }
   }
 </style>
 
 <script>
-  // Plays once: each word holds ~1.5s, then rests on the first word again.
+  // Loops forever, ~1.5s per word. Pauses when off screen or the tab is hidden.
   const el = document.querySelector<HTMLElement>('[data-rotator]');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (el && !reduce) {
     const words: string[] = JSON.parse(el.dataset.words || '[]');
-    const sequence = [...words.slice(1), words[0]];
     const HOLD = 1500, SWAP = 220;
-    let i = 0;
-    const next = () => {
-      if (i >= sequence.length) return;
+    let i = 0, timer = 0, visible = true;
+    const step = () => {
+      if (!visible || document.hidden) { timer = window.setTimeout(step, 400); return; }
       el.classList.add('is-out');
-      setTimeout(() => {
-        el.textContent = sequence[i++];
+      window.setTimeout(() => {
+        i = (i + 1) % words.length;
+        el.textContent = words[i];
         el.classList.remove('is-out');
-        el.classList.add('is-in-start');
-        void el.offsetWidth; // restart transition
-        el.classList.remove('is-in-start');
-        setTimeout(next, HOLD);
+        timer = window.setTimeout(step, HOLD);
       }, SWAP);
     };
-    setTimeout(next, HOLD + 400);
+    timer = window.setTimeout(step, HOLD + 300);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; })
+      .observe(el.closest('.hero')!);
+    void timer;
   }
 </script>

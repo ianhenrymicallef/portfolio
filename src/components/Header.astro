@@ -1,7 +1,7 @@
 ---
 import { site } from '../data/site';
 ---
-<header class="site-header" data-header>
+<header class="site-header is-top" data-header>
   <div class="wrap bar">
     <a href="/" class="name">{site.name}</a>
     <nav aria-label="Primary">
@@ -13,44 +13,62 @@ import { site } from '../data/site';
 
 <style>
   .site-header {
-    position: sticky;
-    top: 0;
+    position: fixed;
+    inset: 0 0 auto 0;
     z-index: 20;
     background: var(--color-bg);
-    transition: box-shadow 0.3s var(--ease);
+    transform: translateY(0);
+    transition:
+      transform 0.45s var(--ease-out),
+      box-shadow 0.45s var(--ease-out);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.07);
   }
-  .site-header.is-scrolled { box-shadow: 0 1px 0 var(--color-line); }
+  .site-header.is-top { box-shadow: none; }
+  .site-header.is-hidden { transform: translateY(-100%); box-shadow: none; }
+
   .bar {
     display: flex;
-    align-items: center;
+    align-items: baseline;      /* links sit on the name's baseline */
     justify-content: space-between;
-    height: var(--header-h);
+    padding-block: 0.95rem;     /* ~62px tall */
   }
   .name {
-    font-size: 1.625rem;          /* 26px */
+    font-size: 1.625rem;        /* 26px */
+    line-height: 1.15;
     font-weight: 500;
-    letter-spacing: -0.0225em;    /* -0.585px */
+    letter-spacing: -0.0225em;
     color: var(--color-ink);
     text-decoration: none;
   }
-  nav { display: flex; gap: 2.4rem; }
+  nav { display: flex; gap: 2.2rem; }
   nav a, nav button {
-    font-size: 0.853rem;          /* 13.65px */
+    position: relative;
+    font-size: 0.853rem;        /* 13.65px */
     font-weight: 500;
-    letter-spacing: 0.12em;       /* 1.64px */
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--color-nav);
     text-decoration: none;
     background: none;
     border: 0;
-    padding: 0.5rem 0;
+    padding: 0.25rem 0;
     cursor: pointer;
-    transition: opacity 0.2s;
+    transition: color 0.25s var(--ease-out);
   }
-  nav a:hover, nav button:hover { opacity: 0.55; }
+  nav a::after, nav button::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0.12em; bottom: -0.05rem;
+    height: 1px;
+    background: #cfcfcf;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease-out);
+  }
+  nav a:hover, nav button:hover { color: #111; }
+  nav a:hover::after, nav button:hover::after { transform: scaleX(1); }
 
   @media (max-width: 640px) {
-    :root { --header-h: 4.25rem; }
     .name { font-size: 1.25rem; }
     nav { gap: 1.4rem; }
     nav a, nav button { font-size: 0.75rem; }
@@ -58,8 +76,37 @@ import { site } from '../data/site';
 </style>
 
 <script>
-  const header = document.querySelector('[data-header]');
-  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 4);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  /*
+    Hides on the way down, returns on the way up.
+    The homepage loop sets window.__pageTop (where its "top" is) and fires
+    'loopjump' when it repositions the scroll, so that jump isn't read as scrolling.
+  */
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  let lastY = window.scrollY;
+  let travel = 0;
+
+  window.addEventListener('loopjump', (e) => { lastY += (e as CustomEvent<number>).detail; });
+
+  const update = () => {
+    const y = window.scrollY;
+    const top = (window as any).__pageTop ?? 0;
+    const atTop = Math.abs(y - top) < 6 || y < 6;
+    const dy = y - lastY;
+    lastY = y;
+    header.classList.toggle('is-top', atTop);
+    if (atTop) { header.classList.remove('is-hidden'); travel = 0; return; }
+    // Small threshold so tiny jitters don't flicker it.
+    travel = Math.sign(dy) === Math.sign(travel) ? travel + dy : dy;
+    if (travel > 12 && y > 80) header.classList.add('is-hidden');
+    else if (travel < -8) header.classList.remove('is-hidden');
+  };
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; update(); });
+  }, { passive: true });
+  // Keyboard users: show the header when focus lands in it.
+  header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
 </script>

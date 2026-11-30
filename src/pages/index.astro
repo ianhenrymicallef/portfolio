@@ -1,59 +1,90 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import WorkTile from '../components/WorkTile.astro';
+import WorkTile, { type HoverVariant } from '../components/WorkTile.astro';
 import { tiles } from '../data/home';
+
+// One hover treatment per tile for now, so Ian can compare and pick.
+const hovers: HoverVariant[] = ['cascade', 'lift', 'window', 'tilt', 'cursor'];
 ---
 <!-- noindex until launch -->
-<Base noindex>
-  <div data-loop>
+<Base noindex bare>
+  <div class="loop" data-loop>
     <div class="loop-content" data-loop-original>
       <Hero />
       <section class="wrap work" aria-label="Selected work">
-        {tiles.map((tile, i) => <WorkTile tile={tile} index={i} />)}
+        {tiles.map((tile, i) => <WorkTile tile={tile} index={i} hover={hovers[i % hovers.length]} />)}
       </section>
+      <!-- Seam: the page has no ends. Past this line it continues from the top. -->
+      <div class="wrap seam"><hr /></div>
     </div>
-    <!-- Seam: the page has no bottom. Past this line it loops back to the top. -->
-    <div class="wrap seam" data-loop-seam><hr /></div>
   </div>
 </Base>
 
 <style>
-  .work { padding-bottom: 5rem; }
-  .seam hr { margin: 0; border: 0; border-top: 1px solid var(--color-line); }
+  .work { padding-bottom: 3rem; }
+  .seam hr { margin: 0; border: 0; border-top: 1px solid var(--color-seam); }
+  @media (max-width: 760px) {
+    /* Seam sits midway between the last tile's tags and the headshot below. */
+    .work { padding-bottom: calc(var(--header-h) + 1.5rem - 2.75rem); }
+  }
 </style>
 
 <script>
   /*
-    Endless page: a copy of the page is placed after the seam line. When the
-    copy's top reaches the spot where the original top sits, we jump back by
-    exactly one loop length, so the scroll never hits a bottom.
+    Endless page in both directions: one copy of the page sits above the
+    original and one below. Whenever the view drifts half a loop away from
+    the original, it jumps by exactly one loop length, which looks identical.
   */
   const loop = document.querySelector<HTMLElement>('[data-loop]')!;
   const original = loop.querySelector<HTMLElement>('[data-loop-original]')!;
-  const seam = loop.querySelector<HTMLElement>('[data-loop-seam]')!;
+  const word = original.querySelector<HTMLElement>('[data-rotator]');
 
-  const copy = original.cloneNode(true) as HTMLElement;
-  copy.removeAttribute('data-loop-original');
-  copy.setAttribute('aria-hidden', 'true');
-  copy.inert = true;
-  copy.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
-  copy.querySelectorAll('[data-rotator]').forEach((n) => n.removeAttribute('data-rotator'));
-  loop.append(copy);
+  const makeCopy = () => {
+    const c = original.cloneNode(true) as HTMLElement;
+    c.removeAttribute('data-loop-original');
+    c.setAttribute('aria-hidden', 'true');
+    c.inert = true;
+    c.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+    c.querySelectorAll('[data-rotator]').forEach((n) => n.removeAttribute('data-rotator'));
+    // Keep the copy's rotating word in step with the original.
+    const w = c.querySelector('.word');
+    if (word && w) new MutationObserver(() => {
+      w.textContent = word.textContent;
+      w.className = word.className;
+    }).observe(word, { childList: true, characterData: true, subtree: true, attributes: true });
+    return c;
+  };
+  const before = makeCopy();
+  const after = makeCopy();
+  loop.prepend(before);
+  loop.append(after);
 
-  let loopLength = 0;
-  const measure = () => { loopLength = copy.offsetTop - original.offsetTop; };
+  let L = 0;
+  const w = window as any;
+  const measure = () => {
+    L = original.offsetTop - before.offsetTop;
+    w.__pageTop = original.offsetTop;
+  };
+  history.scrollRestoration = 'manual';
   measure();
-  new ResizeObserver(measure).observe(original);
-  window.addEventListener('resize', measure);
+  window.scrollTo({ top: original.offsetTop, behavior: 'instant' as ScrollBehavior });
 
-  // Keep the copy's rotating word in sync with the original.
-  const word = original.querySelector('[data-rotator]');
-  const copyWord = copy.querySelector('.word');
-  if (word && copyWord) {
-    new MutationObserver(() => { copyWord.textContent = word.textContent; })
-      .observe(word, { childList: true, characterData: true, subtree: true });
-  }
+  const jump = (delta: number) => {
+    window.scrollTo({ top: window.scrollY + delta, behavior: 'instant' as ScrollBehavior });
+    window.dispatchEvent(new CustomEvent('loopjump', { detail: delta }));
+  };
+
+  let lastH = original.offsetHeight;
+  new ResizeObserver(() => {
+    // Keep the same spot in view if the page above it changes height.
+    const offset = window.scrollY - original.offsetTop;
+    measure();
+    if (original.offsetHeight !== lastH) {
+      lastH = original.offsetHeight;
+      window.scrollTo({ top: original.offsetTop + offset, behavior: 'instant' as ScrollBehavior });
+    }
+  }).observe(original);
 
   let ticking = false;
   window.addEventListener('scroll', () => {
@@ -61,13 +92,26 @@ import { tiles } from '../data/home';
     ticking = true;
     requestAnimationFrame(() => {
       ticking = false;
-      if (loopLength > 0 && window.scrollY >= loopLength) {
-        window.scrollTo({ top: window.scrollY - loopLength, behavior: 'instant' as ScrollBehavior });
-      }
+      if (!L) return;
+      const rel = window.scrollY - original.offsetTop;
+      if (rel > L / 2) jump(-L);
+      else if (rel < -L / 2) jump(L);
     });
   }, { passive: true });
 
-  // Play videos only while on screen (both copies).
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Text entrance, as tiles come into view (all copies).
+  const tilesAll = document.querySelectorAll<HTMLElement>('[data-tile]');
+  if (reduce) tilesAll.forEach((t) => t.classList.add('in-view'));
+  else {
+    const reveal = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) e.target.classList.add('in-view');
+    }, { rootMargin: '0px 0px -12% 0px' });
+    tilesAll.forEach((t) => reveal.observe(t));
+  }
+
+  // Videos only play while on screen.
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
       const v = e.target as HTMLVideoElement;
@@ -75,8 +119,31 @@ import { tiles } from '../data/home';
       else v.pause();
     }
   }, { rootMargin: '200px 0px' });
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((v) => io.observe(v));
+  if (!reduce) document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((v) => io.observe(v));
+
+  // Pointer-driven hovers (tilt + cursor pill).
+  if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll<HTMLElement>('[data-hover="tilt"] [data-media], [data-hover="cursor"] [data-media]')
+      .forEach((m) => {
+        const tilt = m.closest('[data-hover]')!.getAttribute('data-hover') === 'tilt';
+        m.addEventListener('pointermove', (e) => {
+          const r = m.getBoundingClientRect();
+          const x = e.clientX - r.left, y = e.clientY - r.top;
+          if (tilt) {
+            const nx = x / r.width - 0.5, ny = y / r.height - 0.5;
+            m.style.setProperty('--ry', `${nx * 7}deg`);
+            m.style.setProperty('--rx', `${-ny * 7}deg`);
+            m.style.setProperty('--mx', `${x}px`);
+            m.style.setProperty('--my', `${y}px`);
+          } else {
+            m.style.setProperty('--px', `${x}px`);
+            m.style.setProperty('--py', `${y}px`);
+          }
+        });
+        m.addEventListener('pointerleave', () => {
+          m.style.setProperty('--rx', '0deg');
+          m.style.setProperty('--ry', '0deg');
+        });
+      });
   }
-  void seam;
 </script>
