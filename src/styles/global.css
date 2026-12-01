@@ -49,14 +49,14 @@ button { font: inherit; color: inherit; }
   case studies on screen. Elements with [data-load] animate once; the
   attribute is removed when done so hover transitions take over.
 */
-:root { --spring: cubic-bezier(0.34, 1.4, 0.64, 1); --spring: linear(0, 0.033, 0.120, 0.241, 0.381, 0.525, 0.665, 0.791, 0.900, 0.988, 1.056, 1.103, 1.132, 1.146, 1.147, 1.138, 1.123, 1.104, 1.082, 1.061, 1.041, 1.024, 1.009, 0.997, 0.988, 0.983, 0.979, 0.978, 0.979, 0.980, 0.983, 0.986, 0.989, 0.992, 0.995, 0.997, 0.999, 1.001, 1.002, 1.003, 1.003, 1.003, 1.003, 1.003, 1.002, 1.002, 1.001, 1.001, 1); }
+:root { --spring: cubic-bezier(0.34, 1.15, 0.64, 1); --spring: linear(0, 0.033, 0.113, 0.220, 0.337, 0.454, 0.563, 0.661, 0.745, 0.816, 0.873, 0.918, 0.953, 0.978, 0.996, 1.007, 1.015, 1.019, 1.020, 1.020, 1.018, 1.016, 1.014, 1.011, 1.009, 1.007, 1.005, 1.004, 1.003, 1.002, 1.001, 1.001, 1, 1, 1, 1, 1, 1, 1, 1, 1); }
 
 [data-load] { animation: load-up 0.75s var(--ease-out) var(--d, 0ms) both; }
-[data-load='down'] { animation-name: load-down; animation-duration: 0.6s; }
+[data-load='down'] { animation-name: load-down; animation-duration: 0.85s; }
 [data-load='media'] { animation: load-media 0.95s var(--ease-out) var(--d, 0ms) both; }
 
 @keyframes load-up { from { opacity: 0; transform: translateY(18px); } }
-@keyframes load-down { from { opacity: 0; transform: translateY(-10px); } }
+@keyframes load-down { from { opacity: 0; transform: translateY(-18px); filter: blur(3px); } }
 @keyframes load-media { from { opacity: 0; transform: translateY(32px) scale(0.97); } }
 
 /* Case studies stay hidden until the script decides which ones are on screen. */

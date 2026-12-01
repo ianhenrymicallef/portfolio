@@ -17,7 +17,7 @@ export const tiles: Tile[] = [
     title: 'Wells Fargo',
     blurb:
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    tags: ['AI Prototyping', 'Design Systems', 'Design Leadership'],
+    tags: ['AI Prototyping', 'Design Systems'],
     media: null,
   },
   {
@@ -25,7 +25,7 @@ export const tiles: Tile[] = [
     title: 'Sunrun',
     blurb:
       'Directed the next generation of product design for the largest solar panel company in the country.',
-    tags: ['Product Design', 'Concepting', 'Motion'],
+    tags: ['Design Leadership', 'Concepting', 'Motion'],
     media: { name: 'sunrun', width: 1280, height: 720 },
   },
   {

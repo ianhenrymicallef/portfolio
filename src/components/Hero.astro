@@ -11,7 +11,7 @@ const first = heroWords[0];
       </h1>
       <p class="sub" data-load style="--d:400ms">Explore a selection of projects and case studies below.</p>
     </div>
-    <span class="face" data-load="face" style="--d:120ms"><img src="/media/headshot.webp" width="380" height="380" alt="Ian Micallef" decoding="async" fetchpriority="high" /></span>
+    <span class="face" data-load="face" style="--d:200ms"><img src="/media/headshot.webp" width="380" height="380" alt="Ian Micallef" decoding="async" fetchpriority="high" /></span>
   </div>
 </section>
 
@@ -89,7 +89,7 @@ const first = heroWords[0];
   .face[data-load='face'] {
     animation:
       face-wipe 0.55s cubic-bezier(0.33, 1, 0.68, 1) var(--d) both,
-      face-pop 1.35s var(--spring) var(--d) both;
+      face-pop 1.2s var(--spring) var(--d) both;
   }
   .face[data-load='face'] img { animation: face-zoom 1.4s var(--ease-out) var(--d) both; }
   @keyframes face-wipe {
@@ -97,11 +97,11 @@ const first = heroWords[0];
     to { clip-path: inset(0 0 0 0 round 50%); }
   }
   @keyframes face-pop {
-    from { transform: translateY(36px) scale(0.86) rotate(-9deg); }
+    from { transform: translateY(26px) scale(0.9) rotate(-4deg); }
     to { transform: none; }
   }
   @keyframes face-zoom {
-    from { transform: scale(1.35) rotate(6deg); }
+    from { transform: scale(1.3) rotate(3deg); }
     to { transform: none; }
   }
 
