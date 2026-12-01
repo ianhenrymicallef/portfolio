@@ -1,0 +1,114 @@
+---
+/*
+  Option 5 · Editorial: Lora headlines (matching the case-study heroes),
+  a three-column spread, and a big typographic career index that reveals
+  the clients on hover.
+*/
+import '@fontsource-variable/lora';
+import { about } from '../../data/about';
+import { site } from '../../data/site';
+import Logo from './Logo.astro';
+---
+<section class="wrap about" id="about" data-about aria-label="About Ian">
+  <div class="head ab-r">
+    <span class="k">About</span>
+    <h2>Craft, clarity and the teams behind the work.</h2>
+  </div>
+
+  <div class="spread">
+    <div class="ab-r">
+      <p class="drop"><span class="dc">{about.intro[0]}</span>{about.intro.slice(1)}</p>
+      <p>{about.today}</p>
+    </div>
+    <div class="ab-r" style="--rd:100ms">
+      <span class="k">How I work</span>
+      <ol class="how">{about.principles.map((p, i) => <li><span class="n">{i + 1}</span><div><b>{p.t}</b><span>{p.d}</span></div></li>)}</ol>
+    </div>
+    <div class="ab-r side" style="--rd:200ms">
+      <span class="k">Now</span>
+      <p class="now"><span class="ab-dot"></span>{about.now}. {about.location}. {about.open}.</p>
+      <span class="k">Building</span>
+      <p>{about.building}</p>
+      <span class="k">Giving back</span>
+      <ul>{about.giving.map((g) => <li>{g.t}, {g.yrs}</li>)}</ul>
+      <span class="k">Education</span>
+      <p>{about.education}</p>
+    </div>
+  </div>
+
+  <div class="index ab-r">
+    <span class="k">Career index</span>
+    <ul>
+      {about.career.map((c) => (
+        <li>
+          <b>{c.co}</b>
+          <span class="role">{c.role}{c.note && <em> · {c.note}</em>}</span>
+          <span class="yrs">{c.yrs}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <ul class="logos ab-r">{about.brands.map((b) => <li><Logo k={b} size="2.6rem" /></li>)}</ul>
+
+  <div class="talk ab-r">
+    <button type="button" class="hello" data-open-contact>Say hello <span class="arr">→</span></button>
+    <a class="ab-btn" href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</section>
+
+<style>
+  .about { padding-top: clamp(6rem, 11vw, 10rem); }
+  .serif, h2, .index b, .hello { font-family: 'Lora Variable', Lora, Georgia, serif; }
+  .k { display: block; margin-bottom: 1.1rem; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8d8b86; }
+  h2 { margin: 0; max-width: 13em; font-size: clamp(2.8rem, 5.8vw, 6.25rem); line-height: 1.02; font-weight: 400; letter-spacing: -0.03em; color: #1f1f1d; }
+
+  .spread { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 0.8fr); gap: clamp(2rem, 4.5vw, 4.5rem); margin-top: clamp(3rem, 6vw, 5rem); padding-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid #1f1f1d; }
+  .spread p { margin: 0 0 1rem; font-size: 1.0625rem; line-height: 1.7; color: #4b4a47; }
+  .drop { font-size: 1.25rem !important; line-height: 1.6 !important; color: #2a2927 !important; }
+  .drop .dc { float: left; margin: 0.08em 0.12em 0 0; font-family: 'Lora Variable', Lora, Georgia, serif; font-size: 4.4em; line-height: 0.8; color: #1f1f1d; }
+  .how { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.25rem; }
+  .how li { display: grid; grid-template-columns: 2rem 1fr; }
+  .how .n { font-family: 'Lora Variable', Lora, Georgia, serif; font-size: 1.5rem; line-height: 1; color: #b0aea9; }
+  .how b { display: block; font-size: 1.0625rem; font-weight: 600; color: #1c1c1c; }
+  .how span:not(.n) { display: block; margin-top: 0.3rem; font-size: 0.9375rem; line-height: 1.55; color: #6b6964; }
+  .side .k:not(:first-child) { margin-top: 1.6rem; }
+  .side p, .side li { font-size: 0.9375rem !important; line-height: 1.6 !important; }
+  .side ul { margin: 0; padding: 0; list-style: none; color: #4b4a47; }
+  .now { display: block; }
+  .now .ab-dot { margin-right: 0.55rem; vertical-align: 0.1em; }
+
+  .index { margin-top: clamp(3.5rem, 6vw, 5rem); }
+  .index ul { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #e0dfdb; }
+  .index li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto; gap: 2rem; align-items: baseline; padding: clamp(0.6rem, 1.1vw, 0.95rem) 0; border-top: 1px solid #e0dfdb; transition: color 0.4s; }
+  .index b { font-size: clamp(1.8rem, 3.3vw, 3.4rem); line-height: 1.05; font-weight: 400; letter-spacing: -0.025em; color: #1f1f1d; transition: transform 0.6s var(--ease-out), color 0.4s; }
+  .index .role { font-size: 1.0625rem; color: #55534f; }
+  .index em { font-style: normal; color: #9b9994; opacity: 0; transition: opacity 0.4s; }
+  .index .yrs { font-size: 1rem; color: #9b9994; font-variant-numeric: tabular-nums; }
+  @media (hover: hover) {
+    .index ul:hover b { color: #c4c2bd; }
+    .index li:hover b { color: #1f1f1d; transform: translateX(0.6rem); }
+    .index li:hover em { opacity: 1; }
+  }
+
+  .logos { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem; align-items: center; margin: clamp(2.5rem, 4.5vw, 3.75rem) 0 0; padding: 0; list-style: none; }
+  .logos li { display: flex; justify-content: center; color: #a5a39e; transition: color 0.4s; }
+  .logos li:hover { color: #111; }
+
+  .talk { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: clamp(2.5rem, 4.5vw, 3.75rem); padding-top: clamp(1.8rem, 3vw, 2.5rem); border-top: 1px solid #1f1f1d; }
+  .hello { padding: 0; border: 0; background: none; cursor: pointer; font-size: clamp(2.4rem, 4.6vw, 4.75rem); line-height: 1; letter-spacing: -0.03em; color: #1f1f1d; }
+  .hello .arr { display: inline-block; transition: transform 0.5s var(--ease-out); }
+  .hello:hover .arr { transform: translateX(0.25em); }
+
+  @media (max-width: 1000px) {
+    .spread { grid-template-columns: 1fr 1fr; }
+    .side { grid-column: 1 / -1; }
+    .logos { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 2rem; }
+  }
+  @media (max-width: 700px) {
+    .spread { grid-template-columns: 1fr; }
+    .index li { grid-template-columns: 1fr auto; gap: 0.3rem 1rem; }
+    .index .role { grid-column: 1 / -1; grid-row: 2; }
+    .logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>

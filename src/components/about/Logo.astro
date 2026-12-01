@@ -1,0 +1,21 @@
+---
+/*
+  A brand mark (Simple Icons path, cropped to its own bounds) or, if none is
+  available, the brand name set as text. Marks are sized by optical area, so a
+  wide wordmark (Samsung) and a square icon (Google) read at a similar weight.
+*/
+import { logos } from '../../data/logos';
+interface Props { k: string; size?: string; class?: string; }
+const { k, size = '2.5rem', class: cls } = Astro.props;
+const l = logos[k];
+const [, , vw, vh] = l ? l.vb.split(' ').map(Number) : [0, 0, 1, 1];
+const a = vw / vh;
+const scale = Math.pow(a, -0.45);
+---
+{l
+  ? <svg class:list={['logo', cls]} viewBox={l.vb} style={`width:calc(${size} * ${(scale * a).toFixed(3)})`} role="img" aria-label={l.name}><path d={l.path} fill="currentColor" /></svg>
+  : <span class:list={['logo-text', cls]} style={`font-size:calc(${size} * 0.42)`}>{k}</span>}
+<style>
+  .logo { display: block; max-width: 100%; height: auto; }
+  .logo-text { display: block; max-width: 100%; overflow: hidden; text-overflow: clip; font-weight: 700; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }
+</style>

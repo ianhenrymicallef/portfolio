@@ -1,0 +1,98 @@
+---
+/* Option 2 · Big statement: huge type, numbers, a logo wall and a career timeline drawn to scale. */
+import { about } from '../../data/about';
+import { site } from '../../data/site';
+import Logo from './Logo.astro';
+const start = 2013.5, end = 2026.9;
+const pct = (y: number) => ((y - start) / (end - start)) * 100;
+const years = [2014, 2016, 2018, 2020, 2022, 2024, 2026];
+---
+<section class="wrap about" id="about" data-about aria-label="About Ian">
+  <span class="k ab-r">About</span>
+  <h2 class="statement ab-r" style="--rd:80ms">I design products <b>millions</b> of people use, and lead the <b>teams</b> who make them.</h2>
+
+  <div class="duo">
+    <div class="ab-r">
+      <p class="intro">{about.intro}</p>
+      <p class="status"><span class="ab-dot"></span>{about.location} · {about.now} · <b>{about.open}</b></p>
+      <div class="cta">
+        <button type="button" class="ab-btn solid" data-open-contact>Get in touch <span class="arr">→</span></button>
+        <a class="ab-btn" href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <dl class="stats">
+      {about.stats.map((x, i) => (
+        <div class="ab-r" style={`--rd:${i * 90}ms`}>
+          <dt>{x.prefix}<span data-ab-count={x.value} data-decimals={x.decimals ?? 0}>0</span>{x.suffix}</dt>
+          <dd>{x.label}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+
+  <div class="wall ab-r">
+    <span class="k">Brands I've designed for</span>
+    <ul>{about.brands.map((b) => <li><Logo k={b} size="2.75rem" /></li>)}</ul>
+  </div>
+
+  <div class="timeline ab-r">
+    <span class="k">Career</span>
+    <div class="track">
+      {about.career.map((c, i) => (
+        <div class="bar" style={`left:${pct(c.from)}%;width:${pct(c.to) - pct(c.from)}%;--i:${i};--top:${(i % 3) * 3.4}rem`}>
+          <b>{c.co}</b><span>{c.role}</span>
+        </div>
+      ))}
+    </div>
+    <div class="scale">{years.map((y) => <span style={`left:${pct(y)}%`}>{y === 2026 ? 'Now' : y}</span>)}</div>
+  </div>
+
+</section>
+
+<style>
+  .about { padding-top: clamp(6rem, 11vw, 10rem); }
+  .k { display: block; margin-bottom: 1.5rem; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8d8b86; }
+  .statement { margin: 0; max-width: 15em; font-size: clamp(2.6rem, 5.6vw, 6.25rem); line-height: 1.02; font-weight: 300; letter-spacing: -0.045em; color: #151515; }
+  .statement b { font-weight: 600; }
+
+  .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); margin-top: clamp(2.5rem, 5vw, 4rem); align-items: start; }
+  .intro { margin: 0; font-size: clamp(1.2rem, 1.6vw, 1.5rem); line-height: 1.55; color: #3d3c39; }
+  .status { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 1.8rem 0 0; font-size: 1rem; color: #6b6964; }
+  .status b { color: #1c1c1c; }
+  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem clamp(1.5rem, 3vw, 3rem); margin: 0; }
+  .stats div { padding-top: 1.2rem; border-top: 1px solid #e4e3df; }
+  .stats dt { font-size: clamp(3rem, 5.6vw, 5.5rem); line-height: 0.95; font-weight: 300; letter-spacing: -0.05em; color: #111; font-variant-numeric: tabular-nums; }
+  .stats dd { margin: 0.7rem 0 0; font-size: 1rem; color: #6b6964; }
+
+  .wall { margin-top: clamp(3.5rem, 6vw, 5rem); }
+  .wall ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px solid #e4e3df; border-left: 1px solid #e4e3df; }
+  .wall li { display: grid; place-items: center; height: clamp(5.5rem, 8vw, 7.5rem); border-right: 1px solid #e4e3df; border-bottom: 1px solid #e4e3df; color: #a19f9a; transition: color 0.4s, background 0.4s; }
+  .wall li:hover { color: #111; background: #f7f7f5; }
+
+  .timeline { margin-top: clamp(3.5rem, 6vw, 5rem); }
+  .track { position: relative; height: 12.5rem; }
+  .bar {
+    position: absolute; bottom: 0; top: var(--top);
+    padding: 0 0 0 0.9rem; border-left: 1px solid #cfcdc8;
+  }
+  .bar::after { content: ''; position: absolute; left: 0; right: 4px; bottom: 0; height: 10px; border-radius: 0 5px 5px 0; background: #1c1c1c; transform-origin: left; transform: scaleX(0); transition: transform 1.2s var(--ease-out) calc(300ms + var(--i) * 120ms); }
+  .timeline.in .bar::after { transform: scaleX(1); }
+  .bar:nth-child(n + 2)::after { background: #b9b7b2; }
+  .bar b { display: block; font-size: clamp(1rem, 1.5vw, 1.375rem); font-weight: 600; color: #151515; white-space: nowrap; }
+  .bar span, .bar em { display: block; margin-top: 0.25rem; font-size: 0.875rem; font-style: normal; color: #6b6964; white-space: nowrap; }
+  .bar em { color: #9b9994; }
+  .scale { position: relative; height: 2rem; margin-top: 0.8rem; border-top: 1px solid #e4e3df; }
+  .scale span { position: absolute; top: 0.6rem; transform: translateX(-50%); font-size: 0.8125rem; color: #9b9994; font-variant-numeric: tabular-nums; }
+
+  .cta { display: flex; gap: 0.75rem; margin-top: 1.8rem; }
+  .bar b, .bar span, .bar em { position: relative; z-index: 2; width: fit-content; padding-right: 0.6rem; background: #fff; }
+
+  @media (max-width: 900px) {
+    .duo { grid-template-columns: 1fr; }
+    .wall ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .track { height: auto; display: grid; gap: 1rem; }
+    .bar { position: static; width: auto !important; }
+    .bar::after { right: auto; width: 40%; }
+    .scale { display: none; }
+  }
+</style>

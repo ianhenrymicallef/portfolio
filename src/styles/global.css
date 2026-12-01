@@ -62,3 +62,19 @@ button { font: inherit; color: inherit; }
 /* Case studies stay hidden until the script decides which ones are on screen. */
 html.js.is-loading .tile .text > *,
 html.js.is-loading .tile .frame { opacity: 0; }
+
+/* ───────────── About section (homepage, after the work) ───────────── */
+html.js .ab-r { opacity: 0; transform: translateY(32px); transition: opacity 1s var(--ease-out) var(--rd, 0ms), transform 1.2s var(--ease-out) var(--rd, 0ms); }
+html.js .ab-r.in { opacity: 1; transform: none; }
+.ab-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.9rem 1.5rem; border-radius: 999px;
+  border: 1px solid #d6d5d1; background: transparent; color: inherit; font: inherit; font-size: 1rem; font-weight: 600;
+  text-decoration: none; cursor: pointer; transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+.ab-btn:hover { border-color: currentColor; }
+.ab-btn.solid { background: #2c2b2a; border-color: #2c2b2a; color: #fff; }
+.ab-btn.solid:hover { background: #000; border-color: #000; }
+.ab-btn .arr { transition: transform 0.4s var(--ease-out); }
+.ab-btn:hover .arr { transform: translateX(4px); }
+.ab-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #2fa866; box-shadow: 0 0 0 4px rgba(47, 168, 102, 0.16); animation: ab-pulse 2.4s ease-in-out infinite; }
+@keyframes ab-pulse { 50% { box-shadow: 0 0 0 7px rgba(47, 168, 102, 0.06); } }

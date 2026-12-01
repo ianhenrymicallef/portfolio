@@ -1,0 +1,102 @@
+---
+/*
+  Option 4 · Dark stage: a bold dark panel after the white work tiles.
+  The headshot moves here from the hero.
+*/
+import { about } from '../../data/about';
+import { site } from '../../data/site';
+import Logo from './Logo.astro';
+---
+<section class="wrap about" id="about" data-about aria-label="About Ian">
+  <div class="stage">
+    <div class="top ab-r">
+      <img class="face" src="/media/headshot.webp" width="380" height="380" alt="Ian Micallef" loading="lazy" decoding="async" />
+      <div>
+        <span class="k">About Ian</span>
+        <h2>{about.statement}</h2>
+        <ul class="chips">
+          <li><span class="ab-dot"></span>{about.open}</li>
+          <li>{about.location}</li>
+          <li>{about.now}</li>
+        </ul>
+      </div>
+    </div>
+
+    <dl class="nums ab-r">
+      {about.stats.map((x) => <div><dt>{x.prefix}<span data-ab-count={x.value} data-decimals={x.decimals ?? 0}>0</span>{x.suffix}</dt><dd>{x.label}</dd></div>)}
+    </dl>
+
+    <div class="mid">
+      <div class="ab-r">
+        <span class="k">How I work</span>
+        <ol class="how">{about.principles.map((p, i) => <li><span class="n">0{i + 1}</span><b>{p.t}</b></li>)}</ol>
+      </div>
+      <div class="ab-r" style="--rd:120ms">
+        <span class="k">Career</span>
+        <ul class="career">{about.career.map((c) => <li><b>{c.co}</b><em>{c.yrs}</em></li>)}</ul>
+      </div>
+    </div>
+
+    <div class="wall ab-r">
+      <span class="k">Brands I've designed for</span>
+      <ul>{about.brands.map((b) => <li><Logo k={b} size="2.5rem" /></li>)}</ul>
+    </div>
+
+    <div class="talk ab-r">
+      <p class="ai">{about.building}</p>
+      <div class="cta">
+        <button type="button" class="ab-btn solid" data-open-contact>Get in touch <span class="arr">→</span></button>
+        <a class="ab-btn" href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about { padding-top: clamp(6rem, 11vw, 10rem); }
+  .stage { padding: clamp(2rem, 5vw, 5rem); border-radius: clamp(20px, 3vw, 36px); background: #151514; color: #f1f0ec; }
+  .k { display: block; margin-bottom: 1.3rem; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8b8984; }
+
+  .top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+  .face { width: clamp(120px, 16vw, 240px); aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
+  h2 { margin: 0; font-size: clamp(2.2rem, 4.8vw, 5.25rem); line-height: 1.03; font-weight: 300; letter-spacing: -0.045em; color: #fff; text-wrap: balance; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+  .chips li { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.95rem; border-radius: 999px; border: 1px solid #3a3937; font-size: 0.9375rem; color: #d7d5d0; }
+
+  .nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin: clamp(3rem, 5vw, 4.5rem) 0 0; }
+  .nums div { padding-top: 1.3rem; border-top: 1px solid #343331; }
+  .nums dt { font-size: clamp(2.8rem, 5.4vw, 5.5rem); line-height: 0.92; font-weight: 300; letter-spacing: -0.05em; color: #fff; font-variant-numeric: tabular-nums; }
+  .nums dd { margin: 0.75rem 0 0; font-size: 0.9375rem; line-height: 1.45; color: #9d9b96; }
+
+  .mid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 6rem); margin-top: clamp(3rem, 5vw, 4.5rem); }
+  .how { margin: 0; padding: 0; list-style: none; }
+  .how li { display: grid; grid-template-columns: 2.6rem 1fr; align-items: baseline; padding: 0.9rem 0; border-top: 1px solid #343331; }
+  .how .n { font-size: 0.875rem; font-weight: 600; color: #75736e; padding-top: 0.25rem; }
+  .how b { display: block; font-size: clamp(1.2rem, 1.7vw, 1.5rem); line-height: 1.3; font-weight: 500; color: #fff; }
+  .how span:not(.n) { display: block; margin-top: 0.35rem; font-size: 0.9375rem; line-height: 1.55; color: #9d9b96; }
+  .career { margin: 0; padding: 0; list-style: none; }
+  .career li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; align-items: baseline; padding: 0.75rem 0; border-top: 1px solid #343331; transition: background 0.4s, padding 0.5s var(--ease-out); }
+  .career li:hover { padding-inline: 0.8rem; background: #1f1f1d; }
+  .career b { font-size: clamp(1.2rem, 1.7vw, 1.5rem); font-weight: 500; letter-spacing: -0.02em; color: #fff; }
+  .career .role { grid-column: 1; grid-row: 2; font-size: 0.9375rem; color: #9d9b96; }
+  .career em { font-style: normal; font-size: 0.9375rem; color: #75736e; font-variant-numeric: tabular-nums; }
+
+  .wall { margin-top: clamp(3rem, 5vw, 4.5rem); }
+  .wall ul { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem; align-items: center; margin: 0; padding: 0; list-style: none; }
+  .wall li { display: flex; justify-content: center; color: #7e7c77; transition: color 0.4s, transform 0.5s var(--ease-out); }
+  .wall li:hover { color: #fff; transform: scale(1.08); }
+
+  .talk { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; margin-top: clamp(3rem, 5vw, 4.5rem); padding-top: 2.5rem; border-top: 1px solid #343331; }
+  .ai { margin: 0; font-size: clamp(1.2rem, 1.8vw, 1.6rem); line-height: 1.35; color: #d7d5d0; }
+  .cta { display: flex; gap: 0.7rem; }
+  .ab-btn { border-color: #4a4946; }
+  .ab-btn.solid { background: #fff; color: #111; border-color: #fff; }
+  .ab-btn.solid:hover { background: #e6e5e1; border-color: #e6e5e1; }
+
+  @media (max-width: 900px) {
+    .top { grid-template-columns: 1fr; }
+    .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mid { grid-template-columns: 1fr; }
+    .wall ul { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2rem; }
+  }
+</style>

@@ -1,0 +1,107 @@
+---
+/*
+  Option 3 · Portrait + chapters: the headshot moves here from the hero.
+  A big portrait and the essentials stay pinned on the left while the
+  chapters scroll past on the right.
+*/
+import { about } from '../../data/about';
+import { site } from '../../data/site';
+import Logo from './Logo.astro';
+---
+<section class="wrap about" id="about" data-about aria-label="About Ian">
+  <div class="cols">
+    <aside class="pin">
+      <div class="ab-r">
+        <div class="portrait"><img src="/media/headshot.webp" width="760" height="760" alt="Ian Micallef" loading="lazy" decoding="async" /></div>
+        <p class="name">Ian Micallef</p>
+        <ul class="status">
+          <li>{about.now}</li>
+          <li>{about.location}</li>
+          <li class="open"><span class="ab-dot"></span>{about.open}</li>
+        </ul>
+        <ul class="logos">{about.brands.map((b) => <li><Logo k={b} size="1.9rem" /></li>)}</ul>
+        <div class="cta">
+          <button type="button" class="ab-btn solid" data-open-contact>Get in touch <span class="arr">→</span></button>
+          <a class="ab-btn" href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="chapters">
+      <div class="ch ab-r">
+        <span class="k">About</span>
+        <h2>Hi, I'm Ian.</h2>
+        <p class="lead">{about.intro}</p>
+      </div>
+
+      <div class="ch ab-r">
+        <span class="k">By the numbers</span>
+        <dl class="nums">
+          {about.stats.map((x) => <div><dt>{x.prefix}<span data-ab-count={x.value} data-decimals={x.decimals ?? 0}>0</span>{x.suffix}</dt><dd>{x.label}</dd></div>)}
+        </dl>
+      </div>
+
+      <div class="ch ab-r">
+        <span class="k">How I work</span>
+        <ol class="how">{about.principles.map((p, i) => <li><span class="n">0{i + 1}</span><b>{p.t}</b></li>)}</ol>
+      </div>
+
+      <div class="ch ab-r">
+        <span class="k">Career</span>
+        <ul class="career">{about.career.map((c) => <li><b>{c.co}</b><span>{c.role}</span><em>{c.yrs}</em></li>)}</ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .about { padding-top: clamp(6rem, 11vw, 10rem); }
+  .cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2.5rem, 7vw, 7rem); align-items: start; }
+  .pin { position: sticky; top: calc(var(--header-h) + 2.5rem); }
+  .portrait { overflow: hidden; aspect-ratio: 1; border-radius: 50%; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.04); transition: transform 1.6s var(--ease-out); }
+  .pin :global(.in) .portrait img { transform: scale(1); }
+  .name { margin: 1.6rem 0 0; font-size: clamp(1.6rem, 2.4vw, 2.2rem); font-weight: 600; letter-spacing: -0.03em; color: #151515; }
+  .status { margin: 0.6rem 0 0; padding: 0; list-style: none; font-size: 1rem; line-height: 1.7; color: #6b6964; }
+  .status .open { display: flex; align-items: center; gap: 0.7rem; color: #1c1c1c; font-weight: 600; }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.6rem; }
+
+  .ch + .ch { margin-top: clamp(3rem, 5vw, 4.25rem); }
+  .k { display: block; margin-bottom: 1.4rem; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8d8b86; }
+  h2 { margin: 0; font-size: clamp(3rem, 7vw, 7.5rem); line-height: 0.95; font-weight: 300; letter-spacing: -0.05em; color: #111; }
+  .lead { margin: 2rem 0 0; font-size: clamp(1.2rem, 1.7vw, 1.5rem); line-height: 1.55; color: #3d3c39; }
+  .lead.muted { margin-top: 1rem; color: #6b6964; }
+
+  .nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin: 0; }
+  .nums div { padding-top: 1.2rem; border-top: 1px solid #e4e3df; }
+  .nums dt { font-size: clamp(2.2rem, 3.5vw, 3.75rem); line-height: 0.92; font-weight: 300; letter-spacing: -0.05em; color: #111; font-variant-numeric: tabular-nums; }
+  .nums dd { margin: 0.7rem 0 0; font-size: 0.9375rem; line-height: 1.45; color: #6b6964; }
+  @media (max-width: 1300px) { .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .how { margin: 0; padding: 0; list-style: none; }
+  .how li { display: grid; grid-template-columns: 3.5rem 1fr; padding: 1rem 0; border-top: 1px solid #e4e3df; }
+  .how .n { font-size: 1rem; font-weight: 600; color: #a3a19c; padding-top: 0.45rem; }
+  .how b { display: block; font-size: clamp(1.35rem, 2vw, 1.85rem); line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; color: #151515; }
+  .how span:not(.n) { display: block; margin-top: 0.45rem; font-size: 1.0625rem; line-height: 1.55; color: #6b6964; }
+
+  .career { margin: 0; padding: 0; list-style: none; }
+  .career li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto; gap: 1.5rem; align-items: baseline; padding: 0.85rem 0; border-top: 1px solid #e4e3df; transition: padding 0.5s var(--ease-out); }
+  .career li:hover { padding-left: 0.6rem; }
+  .career b { font-size: clamp(1.3rem, 1.9vw, 1.75rem); font-weight: 500; letter-spacing: -0.02em; color: #151515; }
+  .career span { font-size: 1rem; color: #55534f; }
+  .career em { font-style: normal; font-size: 0.9375rem; color: #9b9994; font-variant-numeric: tabular-nums; }
+
+  .logos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem 1rem; margin: 1.6rem 0 0; padding-top: 1.4rem; border-top: 1px solid #e4e3df; padding: 0; list-style: none; }
+  .logos li { display: flex; align-items: center; height: 3rem; color: #a19f9a; transition: color 0.4s; }
+  .logos li:hover { color: #111; }
+
+  @media (max-width: 900px) {
+    .cols { grid-template-columns: 1fr; }
+    .pin { position: static; }
+    .portrait { aspect-ratio: 1; max-width: 22rem; }
+    .career li { grid-template-columns: 1fr auto; }
+    .career span { grid-column: 1 / -1; grid-row: 2; }
+    .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>
