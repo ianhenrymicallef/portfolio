@@ -18,7 +18,8 @@ const {
   bare = false,
 } = Astro.props;
 
-const fullTitle = title ? `${title} — Ian Micallef` : 'Ian Micallef — Product Design Leader';
+// Tabs truncate around 20-25 characters: name first, kept short. The role lives in the description.
+const fullTitle = title ? `${title} — Ian Micallef` : 'Ian Micallef Portfolio';
 ---
 <!doctype html>
 <html lang="en">
