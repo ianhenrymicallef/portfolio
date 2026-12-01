@@ -1,5 +1,8 @@
 ---
 import { heroWords } from '../data/home';
+import { about } from '../data/about';
+interface Props { status?: 'none' | 'line' | 'link'; }
+const { status = 'none' } = Astro.props;
 const first = heroWords[0];
 ---
 <section class="hero wrap">
@@ -10,6 +13,14 @@ const first = heroWords[0];
         <span aria-hidden="true">Ian is a hands-on<br class="br-mob" /> <span class="rotator" data-rotator data-words={JSON.stringify(heroWords)}>{first}</span><br class="br-desk" /><span class="with-desk">with</span> 14&nbsp;years across top global brands.</span>
       </h1>
       <p class="sub" data-load style="--d:400ms">Explore a selection of projects and case studies below.</p>
+      {status !== 'none' && (
+        <ul class="status" data-load style="--d:460ms">
+          <li>{about.location}</li>
+          <li>{about.now}</li>
+          <li class="open"><span class="dot" aria-hidden="true"></span>{about.open}</li>
+          {status === 'link' && <li><a href="#" data-open-about>More about me <span aria-hidden="true">→</span></a></li>}
+        </ul>
+      )}
     </div>
     <span class="face" data-load="face" style="--d:200ms"><img src="/media/headshot.webp" width="380" height="380" alt="Ian Micallef" decoding="async" fetchpriority="high" /></span>
   </div>
@@ -51,6 +62,14 @@ const first = heroWords[0];
     letter-spacing: -0.0125em;
     color: var(--color-sub);
   }
+
+  /* Optional status line (about-options branch) */
+  .status { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin: 1.4rem 0 0; padding: 0; list-style: none; font-size: 1rem; color: var(--color-sub); }
+  .status .open { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--color-ink); }
+  .status .dot { width: 7px; height: 7px; border-radius: 50%; background: #2fa866; box-shadow: 0 0 0 3px rgba(47, 168, 102, 0.16); }
+  .status a { color: var(--color-ink); font-weight: 600; text-decoration: none; }
+  .status a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 760px) { .status { gap: 0.4rem 1.1rem; font-size: 0.9375rem; } .status li:nth-child(2) { display: none; } }
 
   /* Rotating word (built by the script: set > words > letters) */
   .rotator {

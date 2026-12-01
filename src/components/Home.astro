@@ -1,0 +1,254 @@
+---
+/*
+  The homepage. Props exist only to preview About options (about-options branch).
+*/
+import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
+import WorkTile from './WorkTile.astro';
+import AboutClosing from './about/AboutClosing.astro';
+import { tiles } from '../data/home';
+interface Props { about?: 'none' | 'overlay' | 'page'; status?: 'none' | 'line' | 'link'; closing?: boolean; title?: string; }
+const { about = 'none', status = 'none', closing = false, title } = Astro.props;
+
+---
+<!-- noindex until launch -->
+<Base noindex bare about={about} title={title}>
+  <div class="loop" data-loop>
+    <div class="loop-content" data-loop-original>
+      <Hero status={status} />
+      <section class="wrap work" aria-label="Selected work">
+        {tiles.map((tile, i) => <WorkTile tile={tile} index={i} />)}
+      </section>
+      {closing && <AboutClosing />}
+      <!-- Seam: the page has no ends. Past this line it continues from the top. -->
+      <div class="wrap seam"><hr /></div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .work { padding-bottom: 0; }
+  /* Extra room around the seam: doubles the space above and below the line. */
+  /*
+    Desktop: the line sits exactly where the page "starts", so the page loads
+    with the line just above the hero and the gaps above and below it match.
+  */
+  .seam { padding-top: 6.25rem; padding-bottom: 0; }
+  .seam hr { margin: 0; border: 0; border-top: 1px solid var(--color-seam); }
+  @media (max-width: 760px) {
+    /* Seam sits midway between the last tile's tags and the headshot below. */
+    /* Half the earlier spacing: ~78px above and below the line. */
+    .work { padding-bottom: 0; }
+    .seam { padding-top: 2.1rem; padding-bottom: 0; margin-bottom: -0.5rem; }
+  }
+</style>
+
+<script>
+  /*
+    Endless page in both directions: one copy of the page sits above the
+    original and one below. Whenever the view drifts half a loop away from
+    the original, it jumps by exactly one loop length, which looks identical.
+  */
+  const loop = document.querySelector<HTMLElement>('[data-loop]')!;
+  const original = loop.querySelector<HTMLElement>('[data-loop-original]')!;
+  const word = original.querySelector<HTMLElement>('[data-rotator]');
+
+  const makeCopy = () => {
+    const c = original.cloneNode(true) as HTMLElement;
+    c.removeAttribute('data-loop-original');
+    c.setAttribute('aria-hidden', 'true');
+    // Copies stay hoverable/clickable (you can be looking at one), but out of the tab order.
+    c.querySelectorAll<HTMLElement>('a, button').forEach((n) => (n.tabIndex = -1));
+    c.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+    c.querySelectorAll('[data-rotator]').forEach((n) => n.removeAttribute('data-rotator'));
+    c.querySelectorAll('[data-load]').forEach((n) => n.removeAttribute('data-load'));
+    // Keep the copy's rotating word in step with the original.
+    const r = c.querySelector('.rotator');
+    if (word && r) new MutationObserver(() => { r.innerHTML = word.innerHTML; })
+      .observe(word, { childList: true, characterData: true, subtree: true });
+    return c;
+  };
+  const before = makeCopy();
+  const after = makeCopy();
+  loop.prepend(before);
+  loop.append(after);
+
+  const w = window as any;
+  let L = 0;
+  const measure = () => {
+    L = original.offsetTop - before.offsetTop;
+    w.__pageTop = original.offsetTop;
+    w.__loopLength = L;
+  };
+  const instant = (top: number) => window.scrollTo({ top, behavior: 'instant' as ScrollBehavior });
+  history.scrollRestoration = 'manual';
+  measure();
+  instant(original.offsetTop);
+
+  const jump = (delta: number) => {
+    instant(window.scrollY + delta);
+    window.dispatchEvent(new CustomEvent('loopjump', { detail: delta }));
+  };
+
+  /*
+    Resize anchoring: remember which block (hero, a tile, the seam) is at the
+    top of the screen and how far into it we are. When the layout reflows,
+    put that same spot back at the same place on screen.
+  */
+  const blocksOf = (root: HTMLElement) =>
+    [root.querySelector<HTMLElement>('.hero')!, ...root.querySelectorAll<HTMLElement>('[data-tile]'), root.querySelector<HTMLElement>('.closing'), root.querySelector<HTMLElement>('.seam')!].filter(Boolean) as HTMLElement[];
+  const copies = [before, original, after];
+  let anchor = { index: 0, offset: 0, screenY: 0 };
+  let adjusting = false;
+  const remember = () => {
+    const probe = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) * 16 || 62;
+    for (const root of copies) {
+      const blocks = blocksOf(root);
+      for (let b = 0; b < blocks.length; b++) {
+        const r = blocks[b].getBoundingClientRect();
+        if (r.top <= probe && r.bottom > probe) {
+          anchor = { index: b, offset: probe - r.top, screenY: probe };
+          return;
+        }
+      }
+    }
+  };
+  const restore = () => {
+    const el = blocksOf(original)[anchor.index];
+    const r = el.getBoundingClientRect();
+    // Keep the same spot of that block exactly where it was on screen.
+    const target = window.scrollY + r.top + Math.min(anchor.offset, r.height) - anchor.screenY;
+    const delta = target - window.scrollY;
+    if (Math.abs(delta) < 0.5) return;
+    adjusting = true;
+    instant(target);
+    requestAnimationFrame(() => { adjusting = false; });
+    window.dispatchEvent(new CustomEvent('loopjump', { detail: delta }));
+  };
+  remember();
+  // Watch all three: the copy above changing height shifts everything below it.
+  const ro = new ResizeObserver(() => { measure(); restore(); });
+  copies.forEach((c) => ro.observe(c));
+
+  // Until the visitor scrolls, keep the page parked at the top of the original,
+  // even if the browser tries to restore an old position or fonts/images reflow.
+  let touched = false;
+  for (const ev of ['wheel', 'touchstart', 'keydown', 'pointerdown']) {
+    window.addEventListener(ev, () => { touched = true; }, { once: true, passive: true });
+  }
+  const park = () => {
+    if (touched) return;
+    measure();
+    instant(original.offsetTop);
+    remember();
+    window.dispatchEvent(new CustomEvent('loopjump', { detail: 0 }));
+  };
+  window.addEventListener('load', park);
+  window.addEventListener('pageshow', park);
+  document.fonts?.ready.then(park);
+  setTimeout(park, 600);
+
+  /*
+    Load-in for the case studies visible on first view: each line of text,
+    then its visual, cascading after the hero (~1s total).
+  */
+  {
+    const vh = window.innerHeight;
+    let n = 0;
+    original.querySelectorAll<HTMLElement>('[data-tile]').forEach((t) => {
+      const r = t.getBoundingClientRect();
+      if (r.top >= vh || r.bottom <= 0) return;
+      const base = 480 + n * 160;
+      [...t.querySelectorAll<HTMLElement>('.text > *')].forEach((el, i) => {
+        el.setAttribute('data-load', '');
+        el.style.setProperty('--d', `${base + i * 60}ms`);
+      });
+      const f = t.querySelector<HTMLElement>('.frame');
+      if (f) { f.setAttribute('data-load', 'media'); f.style.setProperty('--d', `${base + 80}ms`); }
+      n++;
+    });
+    document.documentElement.classList.remove('is-loading');
+  }
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      if (!L) return;
+      const rel = window.scrollY - original.offsetTop;
+      if (rel > L / 2) jump(-L);
+      else if (rel < -L / 2) jump(L);
+      if (!adjusting) remember();
+    });
+  }, { passive: true });
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const tilesAll = document.querySelectorAll<HTMLElement>('[data-tile]');
+
+  /*
+    Scroll focus: a tile plays its wave only once its whole text block is on
+    screen (below the header) and the text sits near the middle of the
+    screen, and has stayed there ~250ms. One tile at a time.
+  */
+  if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let focused: HTMLElement | null = null;
+    let candidate: HTMLElement | null = null;
+    let dwell = 0;
+    const check = () => {
+      const vh = window.innerHeight;
+      const top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) * 16 || 62;
+      let pick: HTMLElement | null = null;
+      for (const t of tilesAll) {
+        const r = t.querySelector('.text')!.getBoundingClientRect();
+        const mid = (r.top + r.bottom) / 2;
+        if (r.top >= top && r.bottom <= vh && mid > vh * 0.3 && mid < vh * 0.7) { pick = t; break; }
+      }
+      if (pick !== candidate) {
+        candidate = pick;
+        clearTimeout(dwell);
+        if (focused && focused !== pick) { focused.classList.remove('is-focus'); focused = null; }
+        if (pick) dwell = window.setTimeout(() => { pick!.classList.add('is-focus'); focused = pick; }, 250);
+      }
+    };
+    let queued = false;
+    window.addEventListener('scroll', () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; check(); });
+    }, { passive: true });
+    window.addEventListener('resize', check);
+    check();
+  }
+
+  // Videos only play while on screen.
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const v = e.target as HTMLVideoElement;
+      if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); }
+      else v.pause();
+    }
+  }, { rootMargin: '200px 0px' });
+  if (!reduce) document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((v) => io.observe(v));
+
+  // Pointer-driven hover: the visual tilts toward the cursor and the sheen follows it.
+  if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll<HTMLElement>('[data-media]').forEach((m) => {
+      m.addEventListener('pointermove', (e) => {
+        const r = m.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        const nx = x / r.width - 0.5, ny = y / r.height - 0.5;
+        m.style.setProperty('--ry', `${nx * 6}deg`);
+        m.style.setProperty('--rx', `${-ny * 6}deg`);
+        m.style.setProperty('--mx', `${x}px`);
+        m.style.setProperty('--my', `${y}px`);
+      });
+      m.addEventListener('pointerleave', () => {
+        m.style.setProperty('--rx', '0deg');
+        m.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+</script>

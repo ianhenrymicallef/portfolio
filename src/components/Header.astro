@@ -1,10 +1,14 @@
 ---
 import { site } from '../data/site';
+interface Props { about?: 'none' | 'overlay' | 'page'; }
+const { about = 'none' } = Astro.props;
 ---
 <header class="site-header is-top" data-header>
   <div class="wrap bar">
     <a href="/" class="name" data-load="down" style="--d:0ms">{site.name}</a>
     <nav aria-label="Primary">
+      {about === 'overlay' && <button type="button" data-open-about aria-haspopup="dialog" data-load="down" style="--d:100ms">About</button>}
+      {about === 'page' && <a href="/about-options/about" data-load="down" style="--d:100ms">About</a>}
       <a href={site.linkedin} target="_blank" rel="noopener" data-load="down" style="--d:150ms">LinkedIn</a>
       <button type="button" data-open-contact aria-haspopup="dialog" data-load="down" style="--d:300ms">Contact</button>
     </nav>

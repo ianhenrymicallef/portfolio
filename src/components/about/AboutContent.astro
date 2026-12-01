@@ -1,0 +1,102 @@
+---
+/*
+  The About content, shared by the overlay panel and the About page.
+  Lays out in one column, or two when its container is wide (container query).
+*/
+import { about } from '../../data/about';
+import { site } from '../../data/site';
+interface Props { headingLevel?: 'h1' | 'h2'; }
+const { headingLevel = 'h2' } = Astro.props;
+const H = headingLevel;
+---
+<div class="ab">
+  <div class="ab-intro">
+    <img class="ab-face" src="/media/headshot.webp" width="120" height="120" alt="Ian Micallef" loading="lazy" />
+    <div>
+      <H class="ab-h">{about.headline}</H>
+      <ul class="ab-status">
+        <li>{about.location}</li>
+        <li>{about.now}</li>
+        <li class="open"><span class="dot" aria-hidden="true"></span>{about.open}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ab-grid">
+    <div class="ab-bio">{about.bio.map((p) => <p>{p}</p>)}</div>
+
+    <section class="ab-block">
+      <h3 class="ab-k">How I work</h3>
+      <ol class="ab-principles">
+        {about.principles.map((p, i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><div><b>{p.t}</b><span>{p.d}</span></div></li>)}
+      </ol>
+    </section>
+
+    <section class="ab-block">
+      <h3 class="ab-k">Career</h3>
+      <ul class="ab-career">
+        {about.career.map((r) => <li><b>{r.co}</b><span>{r.role}</span><span class="y">{r.yrs}</span></li>)}
+      </ul>
+    </section>
+
+    <section class="ab-block">
+      <h3 class="ab-k">Brands I've designed for</h3>
+      <p class="ab-clients">{about.clients.join(' · ')} and many more.</p>
+      <h3 class="ab-k">Giving back</h3>
+      <ul class="ab-career small">
+        {about.giving.map((g) => <li><b>{g.t}</b><span class="y">{g.yrs}</span></li>)}
+      </ul>
+      <h3 class="ab-k">Off the clock</h3>
+      <p class="ab-clients">{about.offClock}</p>
+    </section>
+  </div>
+
+  <div class="ab-cta">
+    <button type="button" class="btn dark" data-open-contact>Get in touch</button>
+    <a class="btn" href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</div>
+
+<style>
+  .ab { container-type: inline-size; color: #2d2c2a; }
+  .ab-intro { display: flex; gap: 1.25rem; align-items: center; }
+  .ab-face { width: 88px; height: 88px; flex: none; border-radius: 50%; object-fit: cover; }
+  .ab-h { margin: 0; font-size: clamp(1.5rem, 4cqi, 2.4rem); line-height: 1.15; font-weight: 400; letter-spacing: -0.025em; color: #111; text-wrap: balance; }
+  .ab-status { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin: 0.6rem 0 0; padding: 0; list-style: none; font-size: 0.9375rem; color: #6d6b67; }
+  .ab-status .open { color: #1c1c1c; display: inline-flex; align-items: center; gap: 0.45rem; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #2fa866; box-shadow: 0 0 0 3px rgba(47, 168, 102, 0.16); }
+  .ab-grid { display: grid; gap: 2.2rem; margin-top: 2rem; }
+  .ab-bio p { margin: 0 0 1rem; font-size: 1.0625rem; line-height: 1.7; color: #4b4a47; text-wrap: pretty; }
+  .ab-bio p:last-child { margin: 0; }
+  .ab-k { margin: 0 0 0.9rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #7a7874; }
+  .ab-k:not(:first-child) { margin-top: 1.8rem; }
+  .ab-principles { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .ab-principles li { display: grid; grid-template-columns: 2rem 1fr; }
+  .ab-principles .n { font-size: 0.75rem; font-weight: 600; color: #a3a19c; padding-top: 0.2rem; }
+  .ab-principles b { display: block; font-size: 1rem; font-weight: 600; color: #1c1c1c; }
+  .ab-principles span:not(.n) { display: block; margin-top: 0.2rem; font-size: 0.9375rem; line-height: 1.55; color: #6d6b67; }
+  .ab-career { margin: 0; padding: 0; list-style: none; }
+  .ab-career li { display: grid; grid-template-columns: 8.5rem 1fr auto; gap: 1rem; padding: 0.6rem 0; border-top: 1px solid #ecebe8; font-size: 0.9375rem; }
+  .ab-career.small li { grid-template-columns: 1fr auto; }
+  .ab-career b { font-weight: 600; color: #1c1c1c; }
+  .ab-career span { color: #55534f; }
+  .ab-career .y { color: #9a9893; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ab-clients { margin: 0; font-size: 0.9375rem; line-height: 1.6; color: #55534f; }
+  .ab-cta { display: flex; gap: 0.8rem; margin-top: 2.2rem; }
+  .btn { display: inline-flex; align-items: center; padding: 0.75rem 1.3rem; border-radius: 999px; border: 1px solid #d9d8d4; background: #fff; color: #1c1c1c; font: inherit; font-size: 0.9375rem; font-weight: 600; text-decoration: none; cursor: pointer; transition: background 0.25s, border-color 0.25s; }
+  .btn:hover { border-color: #1c1c1c; }
+  .btn.dark { background: #2c2b2a; border-color: #2c2b2a; color: #fff; }
+  .btn.dark:hover { background: #000; }
+
+  @container (min-width: 900px) {
+    .ab-face { width: 120px; height: 120px; }
+    .ab-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 4.5rem; row-gap: 3rem; }
+    .ab-bio { grid-column: 1; }
+    .ab-grid > .ab-block:nth-of-type(1) { grid-column: 2; grid-row: 1 / span 2; }
+  }
+  @media (max-width: 560px) {
+    .ab-career li { grid-template-columns: 1fr auto; }
+    .ab-career li span:not(.y) { grid-column: 1; grid-row: 2; }
+    .ab-career li .y { grid-row: 1; }
+  }
+</style>

@@ -1,0 +1,54 @@
+---
+/*
+  Option B: a compact About block after the last case study, before the seam
+  (so it comes round once per loop). Never in the way of the work.
+*/
+import { about } from '../../data/about';
+import { site } from '../../data/site';
+---
+<section class="wrap closing" aria-label="About Ian">
+  <div class="c-grid">
+    <div>
+      <span class="k">About</span>
+      <h2>{about.headline}</h2>
+      <ul class="status">
+        <li>{about.location}</li>
+        <li>{about.now}</li>
+        <li class="open"><span class="dot" aria-hidden="true"></span>{about.open}</li>
+      </ul>
+      <p class="bio">{about.bio[0]}</p>
+      <div class="cta">
+        <button type="button" class="btn dark" data-open-contact>Get in touch</button>
+        <a class="btn" href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div>
+      <span class="k">How I work</span>
+      <ol class="pr">
+        {about.principles.map((p, i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><div><b>{p.t}</b><span>{p.d}</span></div></li>)}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .closing { padding-top: 7rem; }
+  .c-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); padding-top: 3.5rem; border-top: 1px solid var(--color-seam); }
+  .k { display: block; margin-bottom: 1.1rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #7a7874; }
+  h2 { margin: 0; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.15; font-weight: 400; letter-spacing: -0.025em; color: #111; text-wrap: balance; }
+  .status { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin: 0.9rem 0 0; padding: 0; list-style: none; font-size: 0.9375rem; color: #6d6b67; }
+  .status .open { color: #1c1c1c; display: inline-flex; align-items: center; gap: 0.45rem; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #2fa866; box-shadow: 0 0 0 3px rgba(47, 168, 102, 0.16); }
+  .bio { margin: 1.6rem 0 0; font-size: 1.0625rem; line-height: 1.7; color: #4b4a47; max-width: 36rem; }
+  .cta { display: flex; gap: 0.8rem; margin-top: 1.8rem; }
+  .btn { display: inline-flex; padding: 0.75rem 1.3rem; border-radius: 999px; border: 1px solid #d9d8d4; background: #fff; color: #1c1c1c; font: inherit; font-size: 0.9375rem; font-weight: 600; text-decoration: none; cursor: pointer; }
+  .btn:hover { border-color: #1c1c1c; }
+  .btn.dark { background: #2c2b2a; border-color: #2c2b2a; color: #fff; }
+  .btn.dark:hover { background: #000; }
+  .pr { display: grid; gap: 1.1rem; margin: 0; padding: 0; list-style: none; }
+  .pr li { display: grid; grid-template-columns: 2rem 1fr; }
+  .pr .n { font-size: 0.75rem; font-weight: 600; color: #a3a19c; padding-top: 0.2rem; }
+  .pr b { display: block; font-size: 1.0625rem; font-weight: 600; color: #1c1c1c; }
+  .pr span:not(.n) { display: block; margin-top: 0.2rem; font-size: 0.9375rem; line-height: 1.55; color: #6d6b67; }
+  @media (max-width: 760px) { .closing { padding-top: 4rem; } .c-grid { grid-template-columns: 1fr; padding-top: 2.5rem; } }
+</style>

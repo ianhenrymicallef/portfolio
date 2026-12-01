@@ -1,0 +1,11 @@
+---
+/* Option D: a short, dedicated About page (linked from the header). */
+import Base from '../../layouts/Base.astro';
+import AboutContent from '../../components/about/AboutContent.astro';
+---
+<Base title="About" noindex about="page">
+  <div class="wrap page"><AboutContent headingLevel="h1" /></div>
+</Base>
+<style>
+  .page { max-width: 1240px; padding-top: clamp(3rem, 7vw, 6rem); padding-bottom: 6rem; }
+</style>

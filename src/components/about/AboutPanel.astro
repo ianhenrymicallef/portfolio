@@ -1,0 +1,39 @@
+---
+/* Option C: "About" in the header opens this side sheet. The work page never moves. */
+import AboutContent from './AboutContent.astro';
+---
+<dialog class="about-sheet" data-about aria-label="About Ian">
+  <button type="button" class="close" data-close-about aria-label="Close">
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.5" fill="none" /></svg>
+  </button>
+  <AboutContent />
+</dialog>
+
+<style>
+  .about-sheet {
+    position: fixed; inset: 0 0 0 auto; margin: 0; width: min(640px, 100vw); height: 100dvh; max-height: none;
+    padding: 4.5rem clamp(1.5rem, 4vw, 3rem) 3rem; border: 0; background: #fff; overflow-y: auto;
+    box-shadow: -30px 0 80px rgba(0, 0, 0, 0.14);
+    transform: translateX(100%); transition: transform 0.6s var(--ease-out), display 0.6s allow-discrete, overlay 0.6s allow-discrete;
+  }
+  .about-sheet[open] { transform: none; }
+  @starting-style { .about-sheet[open] { transform: translateX(100%); } }
+  .about-sheet::backdrop { background: rgba(20, 20, 20, 0); transition: background 0.5s, display 0.5s allow-discrete, overlay 0.5s allow-discrete; }
+  .about-sheet[open]::backdrop { background: rgba(20, 20, 20, 0.28); }
+  @starting-style { .about-sheet[open]::backdrop { background: rgba(20, 20, 20, 0); } }
+  .close { position: absolute; top: 1.25rem; right: 1.25rem; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #f3f2ef; color: #1c1c1c; cursor: pointer; }
+  .close:hover { background: #e9e8e4; }
+</style>
+
+<script>
+  const d = document.querySelector<HTMLDialogElement>('[data-about]')!;
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    if (t.closest('[data-open-about]')) { e.preventDefault(); d.showModal(); }
+  });
+  d.querySelector('[data-close-about]')!.addEventListener('click', () => d.close());
+  d.addEventListener('click', (e) => {
+    if (e.target === d) d.close();
+    if ((e.target as HTMLElement).closest('[data-open-contact]')) d.close();
+  });
+</script>

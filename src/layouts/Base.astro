@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import ContactModal from '../components/ContactModal.astro';
+import AboutPanel from '../components/about/AboutPanel.astro';
 
 interface Props {
   title?: string;
@@ -9,6 +10,7 @@ interface Props {
   noindex?: boolean;
   /* Page handles its own spacing under the fixed header (homepage). */
   bare?: boolean;
+  about?: 'none' | 'overlay' | 'page';
 }
 
 const {
@@ -16,6 +18,7 @@ const {
   description = 'Ian Micallef — hands-on product design leader with 14 years across top global brands.',
   noindex = false,
   bare = false,
+  about = 'none',
 } = Astro.props;
 
 // Tabs truncate around 20-25 characters: name first, kept short. The role lives in the description.
@@ -43,11 +46,12 @@ const fullTitle = title ? `${title} — Ian Micallef` : 'Ian Micallef Portfolio'
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   </head>
   <body>
-    <Header />
+    <Header about={about} />
     <main class:list={{ padded: !bare }}>
       <slot />
     </main>
     <ContactModal />
+    {about === 'overlay' && <AboutPanel />}
     <script>
       // Pages without their own load choreography just reveal.
       requestAnimationFrame(() => {
