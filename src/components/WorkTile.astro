@@ -87,17 +87,17 @@ const href = `/work/${tile.slug}`;
     display: inline-flex; align-items: center; gap: 0.5rem;
     padding: 0.6rem 1.1rem;
     border-radius: 999px;
-    background: var(--cta-bg);
+    background: #3d3c3a;
     color: var(--cta-fg);
     font-size: 0.875rem;
     font-weight: 600;
     text-decoration: none;
     transition: background 0.2s;
   }
-  .cta:hover { background: var(--cta-bg-hover); }
+  .cta:hover { background: #0c0c0c; }
   .cta { transition: background 0.25s, box-shadow 0.35s var(--ease-out), transform 0.35s var(--ease-out); }
-  .cta .arrow { display: inline-block; transition: transform 0.4s var(--ease-out); }
-  .cta:hover .arrow { transform: translateX(3px); }
+  .cta .arrow { display: inline-block; transition: transform 0.45s var(--ease-out); }
+  .cta:hover .arrow { transform: translateX(5px); }
   .tags {
     display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem;
     margin: 0;
@@ -151,11 +151,7 @@ const href = `/work/${tile.slug}`;
     .cta { opacity: 0; transform: translateY(8px); pointer-events: none;
       transition: opacity 0.5s var(--ease-out), transform 0.8s var(--ease-out), background 0.25s, box-shadow 0.35s var(--ease-out); }
     .tile:is(:hover, .is-focus) .cta { opacity: 1; transform: none; pointer-events: auto; transition-delay: 0.4s, 0.4s, 0s, 0s; }
-    .tile .cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.1);
-      transition-delay: 0s;
-    }
+    .tile .cta:hover { transition-delay: 0s; }
 
     .media { will-change: transform; }
     .tile:is(:hover, .is-focus) .media { --s: 1.05; box-shadow: var(--media-shadow-hover); }
