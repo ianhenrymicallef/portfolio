@@ -101,11 +101,13 @@ import { site } from '../data/site';
     const dy = y - lastY;
     lastY = y;
     header.classList.toggle('is-top', atTop);
+    document.documentElement.dataset.header = header.classList.contains('is-hidden') ? 'hidden' : 'shown';
     if (atTop) { header.classList.remove('is-hidden'); travel = 0; return; }
     // Small threshold so tiny jitters don't flicker it.
     travel = Math.sign(dy) === Math.sign(travel) ? travel + dy : dy;
     if (travel > 12 && y > 80) header.classList.add('is-hidden');
     else if (travel < -8) header.classList.remove('is-hidden');
+    document.documentElement.dataset.header = header.classList.contains('is-hidden') ? 'hidden' : 'shown';
   };
 
   let ticking = false;

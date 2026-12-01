@@ -1,0 +1,54 @@
+---
+import Archive from '../../components/cs/Archive.astro';
+import Media from '../../components/cs/Media.astro';
+const t = (n: string) => `/cs/trestique/${n}`;
+const setTool = ['02-05-01-01-desktop-essential8-start-1', '03-05-02-01-desktop-essential8-progress-1', '04-05-03-01-desktop-essential8-fullpage-1', '05-05-04-01-desktop-essential8-quickview', '06-05-05-01-desktop-essential8-lookhover', '07-05-06-01-desktop-essential8-lookpicked'];
+const nav = [
+  ['10-02-01-01-desktop-navigation-product-dropdown', 1280, 700], ['11-02-02-01-desktop-navigation-createyourset-dropdown', 2000, 1094],
+  ['12-02-04-01-desktop-navigation-predictive-search', 2000, 1094], ['13-02-05-01-desktop-navigation-account', 2000, 1094],
+  ['14-02-06-01-desktop-navigation-minicart', 2000, 1094], ['15-03-01-02-desktop-navigation-cart2-hover', 2000, 1094],
+  ['16-03-04-01-desktop-navigation-checkout', 2000, 1094], ['17-08-01-01-desktop-account-dashboard', 1280, 700],
+] as const;
+---
+<Archive slug="trestique" title="TrèStiQue" subtitle="A comprehensive redesign of a beauty brand's online platform and visual branding.">
+  <div class="full" data-reveal><Media src={t('00-artboardtres.webp')} w={2000} h={854} frame="plain" /></div>
+
+  <div class="block">
+    <span class="eyebrow">Homepage</span>
+    <Media src={t('01-tres2.mp4')} w={1280} h={716} />
+  </div>
+
+  <p class="statement" data-reveal>The initial UX and discovery phases were critical in determining a design which focused correctly on the key product differentiation, target audiences, and consumer journeys.</p>
+
+  <div class="block">
+    <span class="eyebrow">Create a product set tool</span>
+    <div class="rail" tabindex="0" aria-label="Create a product set tool screens">
+      {setTool.map((n) => <Media src={t(`${n}.webp`)} w={1280} h={700} />)}
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="eyebrow">Product listing page</span>
+    <div class="pair rev">
+      <Media src={t('08-06-01-02-mobile-plp-copy.webp')} w={375} h={904} />
+      <Media src={t('09-06-01-01-desktop-plp-copy.webp')} w={1280} h={1310} />
+    </div>
+  </div>
+
+  <p class="statement" data-reveal>The full design deliverables consisted of well over 100 desktop and mobile pages, visual guidelines, and comprehensive component states which crossed every possible path of the user journey.</p>
+
+  <div class="block">
+    <span class="eyebrow">Navigation, account, checkout…</span>
+    <div class="rail" tabindex="0" aria-label="Navigation, account and checkout screens">
+      {nav.map(([n, w, h]) => <Media src={t(`${n}.webp`)} w={w} h={h} crop={1280 / 700} />)}
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="eyebrow">Product detail page</span>
+    <div class="pair">
+      <Media src={t('18-04-01-01-desktop-pdp.webp')} w={1280} h={3707} crop={1.02} />
+      <Media src={t('19-04-01-02-desktop-pdp2.webp')} w={375} h={3204} crop={0.34} />
+    </div>
+  </div>
+</Archive>

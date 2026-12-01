@@ -1,0 +1,170 @@
+---
+/*
+  Template 5 · System
+  Faint dot-grid page, left-aligned editorial headings with a fact row,
+  swipeable screen galleries (scroll-snap), tall pages in scroll-on-hover
+  windows. Slim top bar: progress line + current section; opens a menu.
+*/
+import CaseLayout from '../../layouts/CaseLayout.astro';
+import Media from '../../components/cs/Media.astro';
+import Results from '../../components/cs/Results.astro';
+const m = (n: string) => `/cs/marriott/${n}`;
+const L = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
+const app = ['01-01-1', '02-1-5', '04-03-1', '05-04-1', '06-05-1', '07-06-2', '08-07', '09-08-1', '10-09', '11-10', '12-11'];
+const booking = [
+  ['19-1-1-1-search-list-view-desktop', 'Search · list'], ['20-1-2-1-search-map-view-desktop', 'Search · map'],
+  ['21-1-3-1-brand-inspiration-grid-desktop', 'Brand inspiration'], ['22-1-4-hotel-quick-view-desktop', 'Hotel quick view'],
+  ['23-1-5-1-room-selection-desktop', 'Room selection'], ['24-1-6-1-review-reservation-desktop', 'Review reservation'],
+  ['25-1-8-1-review-reservation-details-desktop', 'Reservation details'], ['26-1-9-1-homepage-standard-desktop', 'Homepage · standard'],
+  ['27-1-9-2-homepage-brand-desktop', 'Homepage · brand'], ['28-layer-0', 'Brand moment'],
+];
+---
+<CaseLayout slug="marriott" title="Marriott" nav="bar" surface="grid" template="Template 5 · System · Bar nav · Dot grid">
+  <header class="cs-wrap hero" data-section data-label="Overview" id="overview">
+    <div class="hero-grid" data-stagger>
+      <span class="eyebrow">Marriott · BBH · 2017 – 2019</span>
+      <h1 class="cs-h1">One digital ecosystem for 30 hotel brands.</h1>
+      <p class="cs-lede">Booking flows, a mobile app, third-party sites and hotel templates, built on a library of 100+ components so each brand could keep its own look.</p>
+    </div>
+    <dl class="facts row" data-reveal>
+      <div><dt>Role</dt><dd>Core designer</dd></div>
+      <div><dt>Team</dt><dd>BBH product + visual design</dd></div>
+      <div><dt>Timeline</dt><dd>2017 – 2019</dd></div>
+      <div><dt>Made</dt><dd>App, booking flow, 4 templates, 100+ components</dd></div>
+    </dl>
+    <div class="hero-media" data-reveal><Media src={m('00-7.mp4')} w={1440} h={800} /></div>
+  </header>
+
+  <section class="cs-wrap">
+    <Results items={[
+      { value: 30, label: 'brands on one system, each with its own look' },
+      { value: 100, suffix: '+', label: 'components in the shared library' },
+      { value: 4, label: 'flexible web templates replacing dozens of sites' },
+    ]} />
+  </section>
+
+  <section class="sec cs-wrap" data-section data-label="The system" id="system">
+    <div class="split">
+      <div class="prose" data-stagger>
+        <span class="sec-num">01 — The system</span>
+        <h2 class="cs-h2">30 brands, four templates.</h2>
+        <p>The core challenge: consolidate Marriott's 30 brands onto just four unique, yet very versatile, web templates without flattening what makes each brand distinct.</p>
+      </div>
+      <Media label="Needed: component library overview (tokens, components, brand themes)" w={4} h={3} frame="soft" />
+    </div>
+    <Media src={m('32-artboard.webp')} w={2000} h={854} class="gap" />
+  </section>
+
+  <section class="sec cs-wrap" data-section data-label="Mobile app" id="app">
+    <div class="prose narrow" data-stagger>
+      <span class="sec-num">02 — Mobile app</span>
+      <h2 class="cs-h2">Every brand's look, in real time, in one app.</h2>
+      <p>Beyond the booking journey: how each of the 30 brands brings its own visual style into the app in real time. Swipe through the screens.</p>
+    </div>
+    <div class="rail" data-reveal tabindex="0" aria-label="Mobile app screens">
+      {app.map((n) => <Media src={m(`${n}.webp`)} w={750} h={1700} frame="soft" />)}
+    </div>
+  </section>
+
+  <section class="sec cs-wrap" data-section data-label="A/B tests" id="tests">
+    <div class="prose narrow" data-stagger>
+      <span class="sec-num">03 — Testing</span>
+      <h2 class="cs-h2">Dozens of micro A/B tests on brand recognition.</h2>
+      <p>Small tests, like where a brand's logo sits, tuned brand identification and ease of use. Hundreds of visual solutions were tested across the booking flow and app.</p>
+    </div>
+    <div class="ab">
+      <div>
+        <span class="eyebrow">A/B test · logo placement</span>
+        <div class="grid-3" data-stagger>
+          <Media src={m('13-1-tlc-mobileapp-reservations.webp')} w={750} h={1700} frame="soft" caption="A" />
+          <Media src={m('14-1-tlc-mobileapp-reservations-v2.webp')} w={750} h={1700} frame="soft" caption="B" />
+          <Media src={m('15-1-tlc-mobileapp-reservations-v3-1.webp')} w={750} h={1700} frame="soft" caption="C" />
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">Brand styling · Moxy</span>
+        <div class="grid-3" data-stagger>
+          <Media src={m('16-moxy-mobileapp-in-stay-copy-2-1.webp')} w={375} h={850} frame="soft" />
+          <Media src={m('17-moxy-mobileapp-in-stay-copy.webp')} w={375} h={850} frame="soft" />
+          <Media src={m('18-moxy-mobileapp-in-stay.webp')} w={375} h={850} frame="soft" />
+        </div>
+      </div>
+    </div>
+    <Media label="Needed: test results (which variant won, by how much)" w={16} h={5} frame="soft" class="gap" />
+  </section>
+
+  <section class="sec cs-wrap" data-section data-label="Booking flow" id="booking">
+    <div class="prose narrow" data-stagger>
+      <span class="sec-num">04 — Booking flow</span>
+      <h2 class="cs-h2">Brand identity carried through the core booking flow.</h2>
+      <p>From search to reservation, each step makes room for the brand's identity and offers, without slowing the booking down.</p>
+    </div>
+    <div class="rail wide" data-reveal tabindex="0" aria-label="Booking flow screens">
+      {booking.map(([n, cap]) => <Media src={m(`${n}.webp`)} w={1400} h={800} caption={cap} />)}
+    </div>
+  </section>
+
+  <section class="sec cs-wrap" data-section data-label="Hotel template" id="template">
+    <div class="prose narrow" data-stagger>
+      <span class="sec-num">05 — Hotel template</span>
+      <h2 class="cs-h2">One template, now used by thousands of hotels.</h2>
+      <p>A fluid, adaptable site template that any brand's individual hotels can use. Hover a page to scroll it.</p>
+    </div>
+    <div class="grid-3" data-stagger>
+      <Media src={m('29-moxy-landing-desktop-1-scaled.webp')} w={512} h={2560} crop={0.62} caption="Moxy Hotels" />
+      <Media src={m('30-tlc-landing-desktop-1-scaled.webp')} w={442} h={2560} crop={0.62} caption="The Luxury Collection" />
+      <Media src={m('31-tps-landing-desktop-1-scaled.webp')} w={515} h={2560} crop={0.62} caption="TownePlace Suites" />
+    </div>
+  </section>
+
+  <section class="sec cs-wrap" data-section data-label="Fairfield" id="fairfield">
+    <div class="prose narrow" data-stagger>
+      <span class="sec-num">06 — Fairfield</span>
+      <h2 class="cs-h2">Fitting a brand onto the shared system.</h2>
+      <p>I led Fairfield's visual redesign: aligning its brand visual system to one of the four templates.</p>
+    </div>
+    <div class="ff" data-stagger>
+      <Media src={m('33-0-0-homepage-desktop.webp')} w={1440} h={4424} crop={1.3} caption="Homepage · desktop" />
+      <Media src={m('34-0-1-homepage-mobile23.webp')} w={375} h={3279} crop={0.42} caption="Homepage · mobile" />
+    </div>
+    <div class="grid-2 gap" data-stagger>
+      <Media src={m('35-interactive.mp4')} w={1280} h={720} caption="Interactive moments" />
+      <Media src={m('39-map.mp4')} w={1280} h={720} caption="Locations map" />
+    </div>
+    <div class="grid-3 gap" data-stagger>
+      <Media src={m('36-2-0-amenities-desktop-1x.webp')} w={1440} h={5134} crop={0.8} caption="Amenities" />
+      <Media src={m('37-3-0-about-us-desktop-1x.webp')} w={1440} h={3234} crop={0.8} caption="About Fairfield" />
+      <Media src={m('38-4-0-offers-desktop-1x.webp')} w={1440} h={2213} crop={0.8} caption="Offers" />
+    </div>
+  </section>
+
+  <section class="sec cs-wrap" data-section data-label="Learnings" id="learnings">
+    <div class="prose narrow" data-stagger>
+      <span class="sec-num">07 — Learnings</span>
+      <h2 class="cs-h2">Lorem ipsum dolor sit amet.</h2>
+      <p>{L}</p>
+    </div>
+  </section>
+</CaseLayout>
+
+<style>
+  .hero { padding-top: clamp(4rem, 9vw, 7rem); }
+  .hero-grid { max-width: 58rem; }
+  .facts.row { margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-block: 1.6rem; border-block: 1px solid var(--cs-line); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hero-media { margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .hero + .cs-wrap { padding-top: clamp(3.5rem, 7vw, 5rem); }
+  .narrow { max-width: 46rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  :global(.gap) { margin-top: clamp(2rem, 4vw, 3rem); }
+  .rail {
+    display: grid; grid-auto-flow: column; grid-auto-columns: clamp(9.5rem, 17vw, 14rem); gap: clamp(0.8rem, 2vw, 1.4rem);
+    overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; scrollbar-width: thin;
+  }
+  .rail.wide { grid-auto-columns: clamp(18rem, 48vw, 42rem); }
+  .rail > :global(*) { scroll-snap-align: start; }
+  .ab { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); }
+  .ff { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); align-items: start; }
+  @media (max-width: 900px) {
+    .facts.row { grid-template-columns: 1fr 1fr; }
+    .ab { grid-template-columns: 1fr; }
+  }
+</style>

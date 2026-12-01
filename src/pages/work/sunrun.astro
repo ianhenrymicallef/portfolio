@@ -1,0 +1,174 @@
+---
+/*
+  Template 2 · Showcase
+  Full-bleed hero video, a summary card that overlaps it, then alternating
+  split sections. Sticky chip bar: each chip fills as you read its section.
+*/
+import CaseLayout from '../../layouts/CaseLayout.astro';
+import Media from '../../components/cs/Media.astro';
+import Results from '../../components/cs/Results.astro';
+const v = (n: string) => `/cs/sunrun/${n}.mp4`;
+const L = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
+const j1 = ['04-screen-recording-2022-12-30-at-3-28-08-pm', '05-screen-recording-2022-12-30-at-3-47-06-pm', '06-screen-recording-2022-12-30-at-3-45-07-pm', '07-screen-recording-2022-12-30-at-3-46-15-pm', '08-screen-recording-2022-12-30-at-3-44-08-pm', '09-screen-recording-2022-12-30-at-3-48-11-pm'];
+const j2 = ['10-i1', '11-i4', '12-i2', '13-i5', '14-i3', '15-i6'];
+const j3 = ['16-e1', '18-e5', '19-e4', '20-e2', '21-e6'];
+---
+<CaseLayout slug="sunrun" title="Sunrun" nav="chips" surface="white" template="Template 2 · Showcase · Chip nav · White">
+  <header class="cs-wrap intro" data-section data-label="Overview" id="overview">
+    <div data-stagger>
+      <span class="eyebrow">Sunrun · AKQA · 2022 – 2023</span>
+      <h1 class="cs-h1">Designing what's next for America's largest home solar company.</h1>
+      <p class="cs-lede">A nine-week vision sprint to grow beyond Sunrun's ~1M customers, then a six-month redesign of the app Sunrun's sales reps use every day.</p>
+    </div>
+  </header>
+
+  <div class="stage" data-reveal>
+    <Media src={v('02-sr-nextgen-sizzle-1')} w={1600} h={900} frame="plain" />
+  </div>
+
+  <section class="cs-wrap">
+    <div class="card-summary" data-reveal>
+      <ul class="tldr">
+        <li><b>Problem</b><span>Sunrun needed a vision for growth beyond its core customers, and a sales app that slowed reps down.</span></li>
+        <li><b>What I did</b><span>Led creative across both: eighteen 0-to-1 concepts across three journeys, then 12 shipped Sales App features with product and engineering.</span></li>
+        <li><b>Outcome</b><span>A tested launch: reps completed tasks 30% faster and 95% rated the new app good or better.</span></li>
+      </ul>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Creative Director, XD</dd></div>
+        <div><dt>Team</dt><dd>9 designers, Strategy + UX leads</dd></div>
+        <div><dt>Timeline</dt><dd>9-week sprint + 6 months</dd></div>
+        <div><dt>Made</dt><dd>18 concepts, 12 features</dd></div>
+      </dl>
+      <Results items={[
+        { value: 30, suffix: '%', label: 'faster task completion for sales reps' },
+        { value: 81, suffix: '%', label: 'rated the redesigned app excellent' },
+        { value: 95, suffix: '%', label: 'rated it good or better (80+ reps tested)' },
+      ]} />
+    </div>
+  </section>
+
+  <section class="sec cs-wrap" data-section data-label="Challenge" id="challenge">
+    <div class="split">
+      <div class="prose" data-stagger>
+        <span class="sec-num">01 — Challenge</span>
+        <h2 class="cs-h2">Grow from 1M customers toward a 100M-homeowner market.</h2>
+        <p>As the Creative Lead, I had nine weeks to work with partnered Strategy and UX Leads, concepting what the next generation of Sunrun could look like.</p>
+        <p>Our goal was to define a future vision that created expanded value, grew the business, and connected with customers in new ways.</p>
+      </div>
+      <Media src="/cs/sunrun/03-screen-shot-2022-12-30-at-3-17-04-pm.webp" w={2000} h={1124} />
+    </div>
+  </section>
+
+  <section class="sec cs-wrap" data-section data-label="Approach" id="approach">
+    <div class="prose narrow" data-stagger>
+      <span class="sec-num">02 — Approach</span>
+      <h2 class="cs-h2">Three journeys, one for each audience we could grow into.</h2>
+      <p>The work was divided into three user journeys, each dedicated to a potential user base: existing customers, the larger homeowner community, and the (even larger) clean energy community.</p>
+    </div>
+    <div class="cards journeys" data-stagger>
+      <div class="card"><span class="k">Journey 1 · Customers</span><p>Home IoT and a single ecosystem and marketplace that rewards a greener lifestyle.</p></div>
+      <div class="card"><span class="k">Journey 2 · Homeowners</span><p>A partner-led SUN Score that ties clean-energy choices to home value.</p></div>
+      <div class="card"><span class="k">Journey 3 · Community</span><p>Shared energy, currency and investment, plus events that engage younger generations.</p></div>
+    </div>
+    <div class="grid-2 explore">
+      <Media label="Needed: sprint process (workshop board, concept sorting)" w={4} h={3} frame="soft" />
+      <Media label="Needed: early sketches or wireframes" w={4} h={3} frame="soft" />
+    </div>
+  </section>
+
+  <section class="sec cs-wrap" data-section data-label="Home IoT" id="journey-1">
+    <div class="split flip head">
+      <div class="prose" data-stagger>
+        <span class="sec-num">03 — Journey 1</span>
+        <h2 class="cs-h2">An ecosystem that rewards a greener lifestyle.</h2>
+        <p>Themed around Home IoT, with a single ecosystem and marketplace across devices, from the phone to the fridge to the smart display.</p>
+      </div>
+      <div></div>
+    </div>
+    <div class="grid-3" data-stagger>{j1.map((n) => <Media src={v(n)} w={570} h={516} frame="soft" />)}</div>
+  </section>
+
+  <section class="sec cs-wrap" data-section data-label="SUN Score" id="journey-2">
+    <div class="prose narrow" data-stagger>
+      <span class="sec-num">04 — Journey 2</span>
+      <h2 class="cs-h2">A SUN Score that links clean energy to home value.</h2>
+      <p>Guiding homeowners by correlating clean energy choices with the impact on their home value, through a partner-led "Sustainability Utilization Number": a new standard for measuring clean energy.</p>
+    </div>
+    <div class="grid-3" data-stagger>{j2.map((n) => <Media src={v(n)} w={582} h={526} frame="soft" />)}</div>
+  </section>
+
+  <section class="sec cs-wrap" data-section data-label="Community" id="journey-3">
+    <div class="prose narrow" data-stagger>
+      <span class="sec-num">05 — Journey 3</span>
+      <h2 class="cs-h2">Leading the wider clean energy community.</h2>
+      <p>Engaging more active, younger generations through shared energy, currency and investment platforms, plus a communal system of events, experiences and activations.</p>
+    </div>
+    <div class="grid-3" data-stagger>
+      {j3.slice(0, 1).map((n) => <Media src={v(n)} w={582} h={526} frame="soft" />)}
+      <Media src="/cs/sunrun/17-screen-shot-2022-12-30-at-4-30-02-pm.webp" w={582} h={525} frame="soft" />
+      {j3.slice(1).map((n) => <Media src={v(n)} w={582} h={526} frame="soft" />)}
+    </div>
+  </section>
+
+  <section class="sec cs-wrap" data-section data-label="Sales App" id="sales-app">
+    <div class="split">
+      <div class="prose" data-stagger>
+        <span class="sec-num">06 — Sales App</span>
+        <h2 class="cs-h2">Then we shipped: a faster app for the reps who sell solar.</h2>
+        <p>A six-month redesign with product and engineering, from requirements gathering through a tested launch. 12 features, five of them net new, tested with 80+ sales reps.</p>
+        <p>{L}</p>
+      </div>
+      <Media label="Needed: Sales App hero screens" w={4} h={5} />
+    </div>
+    <div class="grid-3 trio">
+      <Media label="Needed: rep research / ride-along notes" w={4} h={3} frame="soft" />
+      <Media label="Needed: wireframes" w={4} h={3} frame="soft" />
+      <Media label="Needed: usability test findings" w={4} h={3} frame="soft" />
+    </div>
+  </section>
+
+  <section class="sec cs-wrap" data-section data-label="Leadership" id="leadership">
+    <div class="split">
+      <div class="prose" data-stagger>
+        <span class="sec-num">07 — Leadership</span>
+        <h2 class="cs-h2">Directing nine designers across both tracks.</h2>
+        <p>Directed a team of nine while closely collaborating with cross-discipline leads. Formally managed five reports and built hiring, mentorship and design ops frameworks.</p>
+      </div>
+      <blockquote class="pullquote" data-reveal>“Lorem ipsum dolor sit amet, consectetur adipiscing elit.” <br /><span class="who">— Partner quote placeholder</span></blockquote>
+    </div>
+  </section>
+
+  <section class="sec cs-wrap" data-section data-label="Learnings" id="learnings">
+    <div class="prose narrow" data-stagger>
+      <span class="sec-num">08 — Learnings</span>
+      <h2 class="cs-h2">Lorem ipsum dolor sit amet.</h2>
+      <p>{L}</p>
+    </div>
+  </section>
+</CaseLayout>
+
+<style>
+  .intro { padding-top: clamp(4rem, 9vw, 7rem); max-width: var(--cs-max); }
+  .intro > div { max-width: 52rem; }
+  .stage { max-width: 1600px; margin: clamp(2.5rem, 5vw, 4rem) auto 0; padding-inline: clamp(0rem, 2vw, 1.5rem); }
+  .stage :global(.box) { border-radius: clamp(0px, 1vw, 14px); }
+  .card-summary {
+    position: relative; z-index: 2; margin-top: clamp(-7rem, -8vw, -3rem);
+    padding: clamp(1.6rem, 4vw, 3rem); border-radius: 16px; background: #fff;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.04);
+    display: grid; gap: 2.5rem;
+  }
+  .card-summary .tldr { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  .card-summary .tldr li { grid-template-columns: 1fr; gap: 0.5rem; }
+  .card-summary .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: 2rem; border-top: 1px solid var(--cs-line); }
+  .narrow { max-width: 46rem; }
+  .journeys { margin-top: 2.5rem; }
+  .explore, .trio { margin-top: clamp(2rem, 4vw, 3rem); }
+  .head { margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .grid-3 { margin-top: clamp(2rem, 4vw, 3rem); }
+  .who { display: block; margin-top: 0.8rem; font-size: 0.9375rem; color: var(--cs-muted); }
+  @media (max-width: 900px) {
+    .card-summary .tldr, .card-summary .facts { grid-template-columns: 1fr 1fr; }
+    .card-summary .tldr { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,72 @@
+---
+/*
+  One visual in a case study: an image, a looping muted video, or a grey
+  placeholder (for visuals that don't exist yet; its label says what's needed).
+
+  crop: show tall screenshots in a fixed-ratio window (w/h). Hover slowly
+        scrolls the window down the full page.
+*/
+interface Props {
+  src?: string;
+  kind?: 'image' | 'video' | 'placeholder';
+  w?: number;
+  h?: number;
+  alt?: string;
+  caption?: string;
+  label?: string;
+  crop?: number;
+  frame?: 'plain' | 'shadow' | 'soft';
+  class?: string;
+}
+const {
+  src,
+  kind = src ? (src.endsWith('.mp4') ? 'video' : 'image') : 'placeholder',
+  w = 16,
+  h = 9,
+  alt = '',
+  caption,
+  label,
+  crop,
+  frame = 'shadow',
+  class: cls,
+} = Astro.props;
+const ratio = crop ? crop : w / h;
+const poster = kind === 'video' && src ? src.replace(/\.mp4$/, '.jpg') : undefined;
+const tall = crop && h / w > 1 / crop;
+---
+<figure class:list={['m', `f-${frame}`, cls, { tall }]} data-reveal>
+  <div class="box" style={`aspect-ratio:${ratio}`}>
+    {kind === 'image' && <img src={src} alt={alt} width={w} height={h} loading="lazy" decoding="async" style={tall ? `--scroll:${(1 - (w / h) / ratio) * -100}%` : undefined} />}
+    {kind === 'video' && (
+      <video data-autoplay muted loop playsinline preload="none" poster={poster} width={w} height={h}>
+        <source src={src} type="video/mp4" />
+      </video>
+    )}
+    {kind === 'placeholder' && (
+      <div class="ph"><span>{label ?? 'Visual placeholder'}</span></div>
+    )}
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .m { margin: 0; }
+  .box { position: relative; overflow: hidden; border-radius: var(--cs-radius, 6px); background: var(--cs-ph, #e8e8e5); }
+  .f-shadow .box { box-shadow: 0 1.4rem 2.6rem rgba(0, 0, 0, 0.09); }
+  .f-soft .box { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06); }
+  img, video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .tall img { height: auto; transition: transform 6s cubic-bezier(0.45, 0, 0.55, 1); }
+  @media (hover: hover) { .tall .box:hover img { transform: translateY(var(--scroll)); } }
+  .ph {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    background:
+      repeating-linear-gradient(135deg, transparent 0 14px, rgba(0, 0, 0, 0.025) 14px 15px),
+      var(--cs-ph, #e8e8e5);
+  }
+  .ph span {
+    max-width: 80%; text-align: center;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    color: #9a9893;
+  }
+  figcaption { margin-top: 0.8rem; font-size: 0.875rem; line-height: 1.5; color: var(--cs-muted, #7a7a7a); }
+</style>

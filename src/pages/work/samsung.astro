@@ -1,0 +1,161 @@
+---
+/*
+  Template 4 · Results-first
+  Paper-texture page. Hero video, then the headline numbers immediately, then
+  each launch as a compact "project card" (desktop + mobile side by side).
+  Floating chapter pill at the bottom with a progress ring; tap for the menu.
+*/
+import CaseLayout from '../../layouts/CaseLayout.astro';
+import Media from '../../components/cs/Media.astro';
+import Results from '../../components/cs/Results.astro';
+const s = (n: string) => `/cs/samsung/${n}`;
+const L = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
+const cats = [
+  ['02-1212-1.webp', 1440, 10569, 'Smartphones'],
+  ['03-11212-3-scaled.webp', 552, 2560, 'Wearables'],
+  ['04-sdfsdfs-2-1-scaled.webp', 401, 2560, 'Tablets'],
+  ['05-3-2-scaled.webp', 509, 2560, 'Audio'],
+  ['06-2-2-scaled.webp', 723, 2560, 'Home theater'],
+  ['07-1-1.webp', 1440, 4245, 'Chromebooks'],
+] as const;
+---
+<CaseLayout slug="samsung" title="Samsung" nav="pill" surface="paper" template="Template 4 · Results-first · Pill nav · Paper">
+  <header class="cs-wrap hero" data-section data-label="Overview" id="overview">
+    <div class="hero-text" data-stagger>
+      <span class="eyebrow">Samsung.com · Razorfish · 2019 – 2021</span>
+      <h1 class="cs-h1">A homepage redesign that lifted conversion 20.5%.</h1>
+      <p class="cs-lede">Product design lead on Samsung.com: the Global Homepage, a 50+ page .com revamp, and flagship launches from the Galaxy S10 5G to a Star Wars collaboration.</p>
+    </div>
+    <div class="device-pair" data-reveal>
+      <Media src={s('08-hp-redesign-1.mp4')} w={1000} h={600} class="desk" />
+      <Media src={s('09-hp-redesign-m-1.mp4')} w={300} h={600} class="mob" />
+    </div>
+  </header>
+
+  <section class="cs-wrap numbers">
+    <Results items={[
+      { value: 20.5, prefix: '+', suffix: '%', decimals: 1, label: 'conversion rate on the redesigned Global Homepage' },
+      { value: 10.8, prefix: '+', suffix: '%', decimals: 1, label: 'average order value' },
+      { value: 87, prefix: '+', suffix: '%', label: 'click-through rate' },
+    ]} />
+    <dl class="facts meta" data-reveal>
+      <div><dt>Role</dt><dd>Senior Art Director, product design lead</dd></div>
+      <div><dt>Team</dt><dd>Two cross-disciplinary teams</dd></div>
+      <div><dt>Scope</dt><dd>B2C + B2B Samsung.com</dd></div>
+      <div><dt>Shipped</dt><dd>Homepage, 50+ category pages, 4 launches</dd></div>
+    </dl>
+  </section>
+
+  <section class="cs-wrap project" data-section data-label="Homepage" id="homepage">
+    <div class="proj-head" data-stagger>
+      <span class="sec-num">01</span>
+      <h2 class="cs-h2">Global Homepage: a one-week exercise that kept winning.</h2>
+      <p class="prose-p">What started as a quick, one-week creative exercise kept performing across KPIs despite tight deadlines. The page was soon fed ~10% of global traffic.</p>
+    </div>
+    <Media label="Needed: before / after of the homepage" w={16} h={7} frame="soft" />
+  </section>
+
+  <section class="cs-wrap project" data-section data-label=".com revamp" id="revamp">
+    <div class="proj-head" data-stagger>
+      <span class="sec-num">02</span>
+      <h2 class="cs-h2">Rethinking 50+ product family and category pages in two months.</h2>
+      <p class="prose-p">Design lead on the 2020 Samsung.com revamp: rethinking each page's structure and narrative, plus a full visual redesign to elevate how products are shown.</p>
+    </div>
+    <Media src={s('01-screen-shot-2021-01-05-at-10-59-27-am-copy.webp')} w={2000} h={594} />
+    <div class="strip" data-stagger>
+      {cats.map(([f, w, h, label]) => <Media src={s(f)} w={w} h={h} crop={0.42} caption={label} frame="soft" />)}
+    </div>
+  </section>
+
+  <section class="cs-wrap project" data-section data-label="Galaxy S10 5G" id="s10">
+    <div class="proj-head" data-stagger>
+      <span class="sec-num">03</span>
+      <h2 class="cs-h2">Galaxy S10 5G: taking a flagship page to launch.</h2>
+      <p class="prose-p">Came in to clean up the design, fix what wasn't working, add animation, optimize for KPIs and performance, and QA the page to launch.</p>
+    </div>
+    <div class="device-pair">
+      <Media src={s('10-s105g-1.mp4')} w={1000} h={600} class="desk" />
+      <Media src={s('11-s105g-m-1.mp4')} w={300} h={600} class="mob" />
+    </div>
+    <ul class="mini" data-stagger>
+      <li><b>1M+</b> phones sold in two months</li>
+      <li><b>+16%</b> sales year over year</li>
+    </ul>
+  </section>
+
+  <section class="cs-wrap project" data-section data-label="Star Wars" id="star-wars">
+    <div class="proj-head" data-stagger>
+      <span class="sec-num">04</span>
+      <h2 class="cs-h2">Disney × Samsung: a Star Wars bundle that sold out in a week.</h2>
+      <p class="prose-p">Designed and animated a site for the limited-edition Rise of Skywalker bundle, showcasing the exclusive products, skins and UI.</p>
+    </div>
+    <div class="device-pair">
+      <Media src={s('13-starwars-d-1.mp4')} w={1000} h={600} class="desk" />
+      <Media src={s('12-star-wars-m-1.mp4')} w={300} h={600} class="mob" />
+    </div>
+  </section>
+
+  <section class="cs-wrap project" data-section data-label="Compare + Switch" id="compare">
+    <div class="proj-head" data-stagger>
+      <span class="sec-num">05</span>
+      <h2 class="cs-h2">Comparison and Switch to Galaxy: pages built to convert.</h2>
+      <p class="prose-p">Comparison pages redesigned to show features side by side, and Switch to Galaxy rebuilt as an approachable listicle, personalized for visitors coming from Apple or Google devices.</p>
+    </div>
+    <div class="grid-2">
+      <div class="device-pair small">
+        <Media src={s('14-compare-1.mp4')} w={1000} h={600} class="desk" caption="Comparison pages" />
+        <Media src={s('15-compare-m-1.mp4')} w={300} h={600} class="mob" />
+      </div>
+      <div class="device-pair small">
+        <Media src={s('17-switcher-1.mp4')} w={1000} h={600} class="desk" caption="Switch to Galaxy" />
+        <Media src={s('16-switcher-m-1.mp4')} w={300} h={600} class="mob" />
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-wrap project" data-section data-label="Process" id="process">
+    <div class="proj-head" data-stagger>
+      <span class="sec-num">06</span>
+      <h2 class="cs-h2">How the work got made.</h2>
+      <p class="prose-p">{L}</p>
+    </div>
+    <div class="grid-3">
+      <Media label="Needed: KPI / analytics input" w={4} h={3} frame="soft" />
+      <Media label="Needed: wireframe or page structure" w={4} h={3} frame="soft" />
+      <Media label="Needed: A/B test variants" w={4} h={3} frame="soft" />
+    </div>
+  </section>
+
+  <section class="cs-wrap project" data-section data-label="Learnings" id="learnings">
+    <div class="proj-head" data-stagger>
+      <span class="sec-num">07</span>
+      <h2 class="cs-h2">Lorem ipsum dolor sit amet.</h2>
+      <p class="prose-p">{L}</p>
+    </div>
+  </section>
+</CaseLayout>
+
+<style>
+  .hero { padding-top: clamp(4rem, 9vw, 7rem); }
+  .hero-text { max-width: 54rem; }
+  .device-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.3fr); gap: clamp(0.8rem, 2vw, 1.6rem); align-items: end; margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .device-pair.small { margin-top: 0; }
+  .numbers { padding-block: clamp(4rem, 8vw, 6rem) clamp(2rem, 4vw, 3rem); }
+  .numbers .results .num { font-size: clamp(3.2rem, 7vw, 6rem); }
+  .meta { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--cs-line); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .project { padding-block: clamp(3.5rem, 7vw, 6rem); border-top: 1px solid var(--cs-line); }
+  .proj-head { display: grid; grid-template-columns: 4rem minmax(0, 1fr); column-gap: 1rem; max-width: 52rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .proj-head .sec-num { grid-row: span 2; padding-top: 0.6rem; }
+  .proj-head .cs-h2 { margin-bottom: 0.8rem; }
+  .prose-p { grid-column: 2; margin: 0; font-size: 1.125rem; line-height: 1.7; color: #4b4a47; text-wrap: pretty; }
+  .strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(0.6rem, 1.5vw, 1.2rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+  .mini { display: flex; gap: 2.5rem; margin: 2rem 0 0; padding: 0; list-style: none; color: var(--cs-muted); }
+  .mini b { display: block; font-size: 2rem; font-weight: 300; letter-spacing: -0.03em; color: #111; }
+  @media (max-width: 900px) {
+    .meta { grid-template-columns: 1fr 1fr; }
+    .strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .proj-head { grid-template-columns: 1fr; }
+    .proj-head .sec-num { grid-row: auto; }
+    .prose-p { grid-column: 1; }
+  }
+</style>
