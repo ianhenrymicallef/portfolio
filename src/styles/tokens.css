@@ -17,7 +17,7 @@
   --color-number: #e2e2e2;     /* tile number */
   --color-tag: #979797;        /* tile tags */
   --color-line: #e2e2e2;       /* dividers */
-  --color-seam: #efefef;       /* loop seam line */
+  --color-seam: #e2e2e2;       /* loop seam line */
   --color-placeholder: #d9d9d9;/* WF placeholder box */
   --color-muted: #6f6f6f;      /* small helper text */
 
