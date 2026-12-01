@@ -1,179 +1,111 @@
 ---
-/*
-  Template 3 · Chapters
-  Alternating white / grey bands, each a chapter with a large ghost number.
-  Right-edge dot nav; labels slide out on hover.
-*/
 import CaseLayout from '../../layouts/CaseLayout.astro';
+import CaseHero from '../../components/cs/CaseHero.astro';
+import Sec from '../../components/cs/Sec.astro';
 import Media from '../../components/cs/Media.astro';
 import Results from '../../components/cs/Results.astro';
 const c = (n: string) => `/cs/verizon/${n}`;
 const L = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
+const results = [
+  { value: 11, prefix: '+', suffix: '%', label: 'app engagement (sessions and time in app), year over year' },
+  { value: 45, suffix: '%', label: 'account growth in a year, keeping the #1 agency-partner rating' },
+  { value: 7, label: 'designers led across three UX/UI teams' },
+];
 ---
-<CaseLayout slug="verizon" title="Verizon" nav="dots" surface="bands" template="Template 3 · Chapters · Dot nav · Bands">
-  <header class="band hero" data-section data-label="Overview" id="overview">
-    <div class="cs-wrap split">
-      <div data-stagger>
-        <span class="eyebrow">Verizon · AKQA · 2021 – 2022</span>
-        <h1 class="cs-h1">Loyalty features that kept people coming back.</h1>
-        <p class="cs-lede">18 months leading UX/UI tracks across Verizon's Loyalty, Visa Card and Fios programs, on .com and the mobile app.</p>
-        <dl class="facts">
-          <div><dt>Role</dt><dd>Associate Design Director</dd></div>
-          <div><dt>Team</dt><dd>7 designers, 3 UX/UI teams</dd></div>
-          <div><dt>Timeline</dt><dd>18 months</dd></div>
-          <div><dt>Made</dt><dd>Card dashboard, gamified features</dd></div>
-        </dl>
-      </div>
-      <Media src={c('00-scsdfreen-recording-2022-12-28-at-12-44-52-pm-1.mp4')} w={1600} h={904} />
-    </div>
-  </header>
+<CaseLayout slug="verizon" title="Verizon">
+  <CaseHero
+    brand="Verizon"
+    title="Loyalty that kept people coming back."
+    lede="Leading UX/UI tracks across Verizon's Loyalty, Visa Card and Fios programs, on Verizon.com and the mobile app."
+    media={{ src: c('00-scsdfreen-recording-2022-12-28-at-12-44-52-pm-1.mp4'), w: 1600, h: 904 }}
+    results={results}
+    facts={[
+      { k: 'Role', v: 'Associate Design Director · AKQA' },
+      { k: 'Team', v: '7 designers across 3 UX/UI teams' },
+      { k: 'Shipped', v: 'Card dashboard, loyalty features' },
+    ]}
+  />
 
-  <section class="band">
-    <div class="cs-wrap glance">
-      <ul class="tldr" data-stagger>
-        <li><b>Problem</b><span>Lorem ipsum: the problem in one line, to write together.</span></li>
-        <li><b>What I did</b><span>Led seven designers through gamified loyalty features and a full redesign of the Visa Card dashboard, validated with user feedback sessions.</span></li>
-        <li><b>Outcome</b><span>App engagement up 11% year over year, and a key driver of the account growing 45%.</span></li>
-      </ul>
-      <Results items={[
-        { value: 11, prefix: '+', suffix: '%', label: 'app engagement (sessions + time in app), year over year' },
-        { value: 45, suffix: '%', label: 'account growth in a year, keeping the #1 agency-partner rating' },
-        { value: 7, label: 'designers led across three UX/UI teams' },
-      ]} />
+  <Sec id="challenge" label="Challenge" title="Three programs, one goal: give people a reason to come back.">
+    <p slot="text">Lorem ipsum: the problem in a sentence or two, to write together.</p>
+    <div class="cards" data-stagger>
+      <div class="card"><span class="k">Loyalty</span><p>Rewards and gamified features in the Verizon app.</p></div>
+      <div class="card"><span class="k">Visa Card</span><p>The card dashboard: activity, rewards, offers and support.</p></div>
+      <div class="card"><span class="k">Fios</span><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
     </div>
-  </section>
+  </Sec>
 
-  <section class="band chapter" data-section data-label="Engagement" id="engagement">
-    <div class="cs-wrap">
-      <div class="ch-head" data-stagger>
-        <span class="ghost" aria-hidden="true">01</span>
-        <div class="prose">
-          <h2 class="cs-h2">Milestones, achievements and an earnings calculator.</h2>
-          <p>Features aimed at driving engagement with the Verizon Visa Card, tested first through qualitative user feedback sessions.</p>
-        </div>
-      </div>
-      <div class="grid-3 phones" data-stagger>
-        <Media src={c('01-coasdfmp-1.mp4')} w={750} h={1340} caption="Milestones" />
-        <Media src={c('02-mobilecalc.mp4')} w={750} h={1340} caption="Earnings calculator" />
-        <Media src={c('03-comp-1.mp4')} w={750} h={1340} caption="Achievements" />
-      </div>
+  <Sec id="engagement" label="Engagement" title="Milestones, achievements and an earnings calculator.">
+    <p slot="text">Loyalty and gamification features to drive engagement with the Verizon Visa Card, tested first through qualitative user feedback sessions.</p>
+    <div class="grid-3 phones" data-stagger>
+      <Media src={c('01-coasdfmp-1.mp4')} w={750} h={1340} caption="Milestones" />
+      <Media src={c('02-mobilecalc.mp4')} w={750} h={1340} caption="Earnings calculator" />
+      <Media src={c('03-comp-1.mp4')} w={750} h={1340} caption="Achievements" />
     </div>
-  </section>
+  </Sec>
 
-  <section class="band chapter" data-section data-label="Dashboard" id="dashboard">
-    <div class="cs-wrap">
-      <div class="ch-head" data-stagger>
-        <span class="ghost" aria-hidden="true">02</span>
-        <div class="prose">
-          <h2 class="cs-h2">One hub for activity, rewards, offers and support.</h2>
-          <p>A fully redesigned Credit Card Dashboard in three tabs, each with testing, annotations, prototyping and alternate states.</p>
-        </div>
-      </div>
-      <div class="pairs">
-        <div class="pair"><Media src={c('04-mvod-mycard-nofios-25mo.webp')} w={1440} h={2604} crop={1.25} caption="Rewards · desktop (hover to scroll)" /><Media src={c('05-mvom-mycard-nofios-25mo-e1672253166573.webp')} w={371} h={1506} crop={0.5} caption="Rewards · mobile" /></div>
-        <div class="pair"><Media src={c('07-mvo-offers-opened.webp')} w={1441} h={1890} crop={1.25} caption="Offers · desktop" /><Media src={c('06-mvom-offers-opened-e1672253561296.webp')} w={375} h={1094} crop={0.5} caption="Offers · mobile" /></div>
-        <div class="pair"><Media src={c('08-mvod-support-closed.webp')} w={1440} h={3039} crop={1.25} caption="Support · desktop" /><Media src={c('09-mvom-support-closed-e1672253772606.webp')} w={375} h={1734} crop={0.5} caption="Support · mobile" /></div>
-      </div>
-    </div>
-  </section>
+  <Sec id="dashboard" label="Dashboard" title="One hub for activity, rewards, offers and support.">
+    <p slot="text">A fully redesigned Credit Card Dashboard in three tabs, each with testing, annotations, prototyping and alternate states.</p>
+    <div class="pair"><Media src={c('04-mvod-mycard-nofios-25mo.webp')} w={1440} h={2604} crop={1.25} caption="Rewards · desktop" /><Media src={c('05-mvom-mycard-nofios-25mo-e1672253166573.webp')} w={371} h={1506} crop={0.39} caption="Rewards · mobile" /></div>
+    <div class="pair"><Media src={c('07-mvo-offers-opened.webp')} w={1441} h={1890} crop={1.25} caption="Offers · desktop" /><Media src={c('06-mvom-offers-opened-e1672253561296.webp')} w={375} h={1094} crop={0.39} caption="Offers · mobile" /></div>
+    <div class="pair"><Media src={c('08-mvod-support-closed.webp')} w={1440} h={3039} crop={1.25} caption="Support · desktop" /><Media src={c('09-mvom-support-closed-e1672253772606.webp')} w={375} h={1734} crop={0.39} caption="Support · mobile" /></div>
+  </Sec>
 
-  <section class="band chapter" data-section data-label="Process" id="process">
-    <div class="cs-wrap">
-      <div class="ch-head" data-stagger>
-        <span class="ghost" aria-hidden="true">03</span>
-        <div class="prose">
-          <h2 class="cs-h2">Even an onboarding modal went through the full process.</h2>
-          <p>Requirements gathering, product strategy and UX/UI sprints, with creative briefs, OKR definition, competitive research and FigJam/Miro brainstorms.</p>
-        </div>
-      </div>
-      <div class="cards steps" data-stagger>
-        <div class="card"><span class="k">1 · Brief</span><p>Requirements, OKRs, creative brief.</p></div>
-        <div class="card"><span class="k">2 · Research</span><p>Landscape and competitive analysis.</p></div>
-        <div class="card"><span class="k">3 · Ideate</span><p>FigJam and Miro brainstorms.</p></div>
-        <div class="card"><span class="k">4 · Sprint</span><p>UX/UI sprints to a tested execution.</p></div>
-      </div>
-      <div class="grid-3 onboard" data-stagger>
-        <Media src={c('10-image9.mp4')} w={760} h={514} frame="soft" />
-        <Media src={c('12-image10.mp4')} w={760} h={514} frame="soft" />
-        <Media src={c('14-image13.mp4')} w={760} h={514} frame="soft" />
-        <Media src={c('11-image5-e1672255081209.webp')} w={750} h={827} frame="soft" />
-        <Media src={c('13-image8-e1672255222268.webp')} w={750} h={813} frame="soft" />
-        <Media src={c('15-image3-e1672255242609.webp')} w={750} h={827} frame="soft" />
-      </div>
-      <Media label="Needed: brainstorm board or brief excerpt" w={16} h={6} frame="soft" class="gap-top" />
+  <Sec id="process" label="Process" title="Even an onboarding modal went through the full process.">
+    <p slot="text">Requirements gathering, product strategy and UX/UI sprints, with creative briefs, OKR definition, competitive research and FigJam/Miro brainstorms.</p>
+    <div class="cards" data-stagger>
+      <div class="card"><span class="k">1 · Brief</span><p>Requirements, OKRs and the creative brief.</p></div>
+      <div class="card"><span class="k">2 · Research</span><p>Landscape and competitive analysis.</p></div>
+      <div class="card"><span class="k">3 · Ideate</span><p>FigJam and Miro brainstorms.</p></div>
+      <div class="card"><span class="k">4 · Sprint</span><p>UX/UI sprints to a tested execution.</p></div>
     </div>
-  </section>
+    <div class="grid-3" data-stagger>
+      <Media src={c('10-image9.mp4')} w={760} h={514} frame="soft" />
+      <Media src={c('12-image10.mp4')} w={760} h={514} frame="soft" />
+      <Media src={c('14-image13.mp4')} w={760} h={514} frame="soft" />
+      <Media src={c('11-image5-e1672255081209.webp')} w={750} h={827} frame="soft" />
+      <Media src={c('13-image8-e1672255222268.webp')} w={750} h={813} frame="soft" />
+      <Media src={c('15-image3-e1672255242609.webp')} w={750} h={827} frame="soft" />
+    </div>
+    <Media label="Needed: brainstorm board or brief excerpt" w={16} h={6} frame="soft" />
+  </Sec>
 
-  <section class="band chapter" data-section data-label="Motion" id="motion">
-    <div class="cs-wrap">
-      <div class="ch-head" data-stagger>
-        <span class="ghost" aria-hidden="true">04</span>
-        <div class="prose">
-          <h2 class="cs-h2">Animation to explain interactions, and to win alignment.</h2>
-          <p>Breaking down core interactions and atomic design for a Survey/Poll Feedback System, and using motion to engage the design team and client partners in the work.</p>
-        </div>
-      </div>
-      <div class="motion-grid" data-stagger>
-        <Media src={c('16-image2.mp4')} w={750} h={588} frame="soft" />
-        <Media src={c('17-image12.mp4')} w={750} h={588} frame="soft" />
-        <Media src={c('18-image10-1.mp4')} w={750} h={700} frame="soft" />
-        <Media src={c('19-image14.mp4')} w={750} h={600} frame="soft" />
-        <Media src={c('20-image15-1.mp4')} w={750} h={1014} frame="soft" />
-      </div>
+  <Sec id="motion" label="Motion" title="Animation to explain interactions, and to win alignment.">
+    <p slot="text">Breaking down core interactions and atomic design for a Survey/Poll Feedback System, and using motion to bring the design team and client partners into the work.</p>
+    <div class="motion-grid" data-stagger>
+      <Media src={c('16-image2.mp4')} w={750} h={588} frame="soft" />
+      <Media src={c('17-image12.mp4')} w={750} h={588} frame="soft" />
+      <Media src={c('18-image10-1.mp4')} w={750} h={700} frame="soft" />
+      <Media src={c('19-image14.mp4')} w={750} h={600} frame="soft" />
+      <Media src={c('20-image15-1.mp4')} w={750} h={1014} frame="soft" />
     </div>
-  </section>
+  </Sec>
 
-  <section class="band chapter" data-section data-label="System" id="system">
-    <div class="cs-wrap">
-      <div class="ch-head" data-stagger>
-        <span class="ghost" aria-hidden="true">05</span>
-        <div class="prose">
-          <h2 class="cs-h2">Fundamentals first, so the system held together.</h2>
-          <p>Establishing these fundamentals early let the team reach a tighter system design that all parties felt confident and aligned in.</p>
-        </div>
-      </div>
-      <div class="grid-3 phones" data-stagger>
-        <Media src={c('21-image21.mp4')} w={750} h={1334} frame="soft" />
-        <Media src={c('22-ezgif-com-gif-maker-6.mp4')} w={500} h={890} frame="soft" />
-        <Media src={c('23-image20.mp4')} w={500} h={890} frame="soft" />
-      </div>
+  <Sec id="system" label="System" title="Fundamentals first, so the system held together.">
+    <p slot="text">Establishing these fundamentals early let the team reach a tighter system design that all parties felt confident and aligned in.</p>
+    <div class="grid-3 phones" data-stagger>
+      <Media src={c('21-image21.mp4')} w={750} h={1334} frame="soft" />
+      <Media src={c('22-ezgif-com-gif-maker-6.mp4')} w={500} h={890} frame="soft" />
+      <Media src={c('23-image20.mp4')} w={500} h={890} frame="soft" />
     </div>
-  </section>
+  </Sec>
 
-  <section class="band chapter" data-section data-label="Learnings" id="learnings">
-    <div class="cs-wrap">
-      <div class="ch-head" data-stagger>
-        <span class="ghost" aria-hidden="true">06</span>
-        <div class="prose">
-          <h2 class="cs-h2">Lorem ipsum dolor sit amet.</h2>
-          <p>{L}</p>
-        </div>
-      </div>
+  <Sec id="results" label="Results" title="More engagement, and a bigger account.">
+    <p slot="text">Engagement lifted year over year, and the work was a key driver in growing the account.</p>
+    <Results items={results} />
+  </Sec>
+
+  <Sec id="learnings" label="Learnings" title="What I'd carry forward.">
+    <div class="cards" data-stagger>
+      <div class="card"><h3>Lorem ipsum dolor</h3><p>{L}</p></div>
+      <div class="card"><h3>Consectetur adipiscing</h3><p>{L}</p></div>
+      <div class="card"><h3>Sed do eiusmod</h3><p>{L}</p></div>
     </div>
-  </section>
+  </Sec>
 </CaseLayout>
 
 <style>
-  .band { padding-block: clamp(4.5rem, 9vw, 7.5rem); }
-  .hero { padding-top: clamp(4rem, 9vw, 7rem); }
-  .hero .split { align-items: center; }
-  .hero .facts { margin-top: 2.2rem; grid-template-columns: 1fr 1fr; }
-  .glance { display: grid; gap: 3rem; }
-  .ch-head { display: grid; grid-template-columns: auto minmax(0, 46rem); gap: clamp(1.2rem, 4vw, 3.5rem); align-items: start; }
-  .ghost {
-    font-size: clamp(5rem, 12vw, 10rem); line-height: 0.8; font-weight: 600; letter-spacing: -0.05em;
-    color: transparent; -webkit-text-stroke: 1.5px #d7d5cf;
-  }
-  .phones, .onboard, .pairs, .steps, .motion-grid { margin-top: clamp(2.5rem, 5vw, 4rem); }
-  .phones { max-width: 1000px; margin-inline: auto; }
-  .pairs { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
-  .pair { display: grid; grid-template-columns: minmax(0, 3.2fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); align-items: start; }
-  .motion-grid { columns: 3 260px; column-gap: clamp(1rem, 2.5vw, 2rem); }
-  .motion-grid > :global(*) { break-inside: avoid; margin-bottom: clamp(1rem, 2.5vw, 2rem); }
-  :global(.gap-top) { margin-top: clamp(2rem, 4vw, 3rem); }
-  @media (max-width: 900px) {
-    .ch-head { grid-template-columns: 1fr; }
-    .pair { grid-template-columns: 1fr; }
-    .hero .facts { grid-template-columns: 1fr 1fr; }
-  }
+  .phones { max-width: 1000px; }
+  .motion-grid { columns: 3 240px; column-gap: clamp(1rem, 2.2vw, 1.75rem); }
+  .motion-grid > :global(*) { break-inside: avoid; margin-bottom: clamp(1rem, 2.2vw, 1.75rem); }
 </style>

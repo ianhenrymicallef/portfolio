@@ -1,0 +1,38 @@
+---
+/*
+  Case-study hero: brand, one-line headline, two-line max lede (all full
+  width), then the hero visual, then the summary tile overlapping it:
+  three count-up results over three key facts, in the same columns.
+*/
+import Media from './Media.astro';
+import Results from './Results.astro';
+
+interface Result { value: number; prefix?: string; suffix?: string; decimals?: number; label: string; }
+interface Props {
+  brand: string;
+  title: string;
+  lede: string;
+  media: { src?: string; label?: string; w?: number; h?: number };
+  results?: Result[];
+  facts: { k: string; v: string }[];
+}
+const { brand, title, lede, media, results, facts } = Astro.props;
+---
+<header class="cs-hero" id="overview" data-section data-label="Overview">
+  <div class="cs-wrap">
+    <div data-stagger>
+      <p class="cs-brand">{brand}</p>
+      <h1 class="cs-h1">{title}</h1>
+      <p class="cs-lede">{lede}</p>
+    </div>
+    <div class="cs-hero-media">
+      <Media src={media.src} label={media.label} w={media.w ?? 16} h={media.h ?? 9} frame="plain" />
+    </div>
+    <div class="cs-summary" data-reveal>
+      {results && <Results items={results} />}
+      <dl class="facts">
+        {facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
+      </dl>
+    </div>
+  </div>
+</header>

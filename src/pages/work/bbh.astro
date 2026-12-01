@@ -1,45 +1,57 @@
 ---
-import Archive from '../../components/cs/Archive.astro';
+/* BBH Global: unlisted (noindex, not on the homepage). Old-site content in the case-study template. */
+import CaseLayout from '../../layouts/CaseLayout.astro';
+import CaseHero from '../../components/cs/CaseHero.astro';
+import Sec from '../../components/cs/Sec.astro';
 import Media from '../../components/cs/Media.astro';
 const b = (n: string) => `/cs/bbh/${n}`;
 ---
-<Archive slug="bbh" title="BBH Global" subtitle="Building a global website and visual design system for the ad agency Bartle Bogle Hegarty (BBH).">
-  <div class="full" data-reveal><Media src={b('00-bbh.webp')} w={2000} h={854} frame="plain" /></div>
+<CaseLayout slug="bbh" title="BBH Global">
+  <CaseHero
+    brand="BBH Global"
+    title="A website and design system for BBH."
+    lede="Building a global website and visual design system for the ad agency Bartle Bogle Hegarty (BBH)."
+    media={{ src: b('00-bbh.webp'), w: 2000, h: 854 }}
+    facts={[
+      { k: 'Role', v: 'Senior Interactive Designer · BBH' },
+      { k: 'Scope', v: 'Global website, desktop and mobile' },
+      { k: 'Shipped', v: 'Site, style guide, modular system' },
+    ]}
+  />
 
-  <div class="block">
-    <span class="eyebrow">Homepage</span>
-    <div class="pair">
-      <Media src={b('01-02-01-01-desktop-home-1asdfasdf.mp4')} w={1280} h={3008} crop={1.02} />
-      <Media src={b('02-02-01-01-mobile-homewe4-1asfasdf.mp4')} w={300} h={1874} crop={0.34} />
+  <Sec id="homepage" label="Homepage" title="A homepage that puts the work first.">
+    <div class="pair" data-stagger>
+      <Media src={b('01-02-01-01-desktop-home-1asdfasdf.mp4')} w={1280} h={3008} crop={1.25} caption="Homepage · desktop" />
+      <Media src={b('02-02-01-01-mobile-homewe4-1asfasdf.mp4')} w={300} h={1874} crop={0.39} caption="Homepage · mobile" />
     </div>
-  </div>
+  </Sec>
 
-  <p class="statement" data-reveal>By defining a clear, visual style guide and versatile modular system, we were able to efficiently cut down on the development timeline.</p>
-
-  <div class="block grid-3" data-stagger>
-    <div><span class="eyebrow">Featured work</span><Media src={b('03-03-01-01-desktop-work.webp')} w={1280} h={4105} crop={0.55} /></div>
-    <div><span class="eyebrow">Expertise page</span><Media src={b('04-03-02-01-desktop-work-expertise-large.webp')} w={1280} h={5346} crop={0.55} /></div>
-    <div><span class="eyebrow">Case study</span><Media src={b('05-03-03-01-desktop-work-case-study-large-scaled.webp')} w={553} h={2560} crop={0.55} /></div>
-  </div>
-
-  <p class="statement" data-reveal>Subtle animations and interactions throughout the site were important for strengthening the user experience and elevating the work.</p>
-
-  <div class="block">
-    <span class="eyebrow">Careers section</span>
-    <Media src={b('06-asfadsfsadadsf.mp4')} w={1600} h={900} />
-  </div>
-
-  <div class="block">
-    <span class="eyebrow">About page</span>
-    <div class="pair rev">
-      <Media src={b('07-mobile-about.jpg')} w={1200} h={18819} crop={0.34} />
-      <Media src={b('08-f-1.webp')} w={1280} h={7521} crop={1.02} />
+  <Sec id="system" label="System" title="A style guide and modular system that cut build time.">
+    <p slot="text">By defining a clear, visual style guide and versatile modular system, we were able to efficiently cut down on the development timeline.</p>
+    <div class="grid-3" data-stagger>
+      <Media src={b('03-03-01-01-desktop-work.webp')} w={1280} h={4105} crop={0.55} caption="Featured work" />
+      <Media src={b('04-03-02-01-desktop-work-expertise-large.webp')} w={1280} h={5346} crop={0.55} caption="Expertise page" />
+      <Media src={b('05-03-03-01-desktop-work-case-study-large-scaled.webp')} w={553} h={2560} crop={0.55} caption="Case study" />
     </div>
-  </div>
+  </Sec>
 
-  <div class="block grid-3" data-stagger>
-    <div><span class="eyebrow">Blog</span><Media src={b('09-05-01-01-desktop-bbh-opinions-scaled.webp')} w={588} h={2560} crop={0.55} /></div>
-    <div><span class="eyebrow">Blog article</span><Media src={b('10-05-02-01-desktop-bbh-opinions-article.webp')} w={1280} h={5482} crop={0.55} /></div>
-    <div><span class="eyebrow">Our services</span><Media src={b('11-06-01-01-desktop-services.webp')} w={1280} h={4691} crop={0.55} /></div>
-  </div>
-</Archive>
+  <Sec id="motion" label="Motion" title="Subtle motion that lets the work lead." layout="split">
+    <p slot="text">Subtle animations and interactions throughout the site were important for strengthening the user experience and elevating the work.</p>
+    <Media src={b('06-asfadsfsadadsf.mp4')} w={1600} h={900} caption="Careers section" />
+  </Sec>
+
+  <Sec id="about" label="About" title="The agency's story, on every screen.">
+    <div class="pair rev" data-stagger>
+      <Media src={b('07-mobile-about.jpg')} w={1200} h={18819} crop={0.39} caption="About · mobile" />
+      <Media src={b('08-f-1.webp')} w={1280} h={7521} crop={1.25} caption="About · desktop" />
+    </div>
+  </Sec>
+
+  <Sec id="editorial" label="Blog + services" title="Editorial and services pages on the same system.">
+    <div class="grid-3" data-stagger>
+      <Media src={b('09-05-01-01-desktop-bbh-opinions-scaled.webp')} w={588} h={2560} crop={0.55} caption="Blog" />
+      <Media src={b('10-05-02-01-desktop-bbh-opinions-article.webp')} w={1280} h={5482} crop={0.55} caption="Blog article" />
+      <Media src={b('11-06-01-01-desktop-services.webp')} w={1280} h={4691} crop={0.55} caption="Our services" />
+    </div>
+  </Sec>
+</CaseLayout>

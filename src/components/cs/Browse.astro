@@ -1,0 +1,24 @@
+---
+/* Browse projects: all five homepage case studies, the current one marked. */
+import { tiles } from '../../data/home';
+interface Props { current?: string; }
+const { current } = Astro.props;
+---
+<section class="cs-browse cs-wrap" aria-labelledby="browse-label">
+  <span class="label" id="browse-label">Browse projects</span>
+  <ul class="browse-grid" data-stagger>
+    {tiles.map((t) => (
+      <li>
+        <a href={`/work/${t.slug}`} aria-current={t.slug === current ? 'page' : undefined}>
+          <span class="browse-img">
+            {t.media
+              ? <img src={`/cs/thumbs/${t.slug}.webp`} alt="" width="800" height="576" loading="lazy" decoding="async" />
+              : <span class="ph">{t.title}</span>}
+          </span>
+          <span class="browse-title">{t.title} <span class="arrow" aria-hidden="true">→</span></span>
+          <span class="browse-tags">{t.slug === current ? 'You’re viewing this' : t.tags.slice(0, 2).join(', ')}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

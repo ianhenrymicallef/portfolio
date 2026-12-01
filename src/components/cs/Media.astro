@@ -3,8 +3,9 @@
   One visual in a case study: an image, a looping muted video, or a grey
   placeholder (for visuals that don't exist yet; its label says what's needed).
 
-  crop: show tall screenshots in a fixed-ratio window (w/h). Hover slowly
-        scrolls the window down the full page.
+  crop: show tall screenshots in a fixed-ratio window (w/h). The page inside
+        pans from top to bottom as the window moves up through the viewport,
+        so the whole screenshot is seen without anyone having to interact.
 */
 interface Props {
   src?: string;
@@ -34,7 +35,7 @@ const ratio = crop ? crop : w / h;
 const poster = kind === 'video' && src ? src.replace(/\.mp4$/, '.jpg') : undefined;
 const tall = crop && h / w > 1 / crop;
 ---
-<figure class:list={['m', `f-${frame}`, cls, { tall }]} data-reveal>
+<figure class:list={['m', `f-${frame}`, cls, { tall }]} data-reveal data-pan={tall ? '' : undefined}>
   <div class="box" style={`aspect-ratio:${ratio}`}>
     {kind === 'image' && <img src={src} alt={alt} width={w} height={h} loading="lazy" decoding="async" style={tall ? `--scroll:${(1 - (w / h) / ratio) * -100}%` : undefined} />}
     {kind === 'video' && (
@@ -55,8 +56,7 @@ const tall = crop && h / w > 1 / crop;
   .f-shadow .box { box-shadow: 0 1.4rem 2.6rem rgba(0, 0, 0, 0.09); }
   .f-soft .box { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06); }
   img, video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-  .tall img { height: auto; transition: transform 6s cubic-bezier(0.45, 0, 0.55, 1); }
-  @media (hover: hover) { .tall .box:hover img { transform: translateY(var(--scroll)); } }
+  .tall img { height: auto; transform: translateY(calc(var(--scroll) * var(--k, 0))); will-change: transform; }
   .ph {
     position: absolute; inset: 0; display: grid; place-items: center;
     background:

@@ -1,0 +1,24 @@
+---
+/*
+  One story section. Numbered automatically (CSS counter) and listed in the
+  rail nav by its label.
+  layout="split": text left, visual right (default slot).
+  layout="stack": text, then visuals full width below (default slot).
+  slot="text": the section copy. slot="after": a full-width row below a split.
+*/
+interface Props { id: string; label: string; kicker?: string; title: string; layout?: 'split' | 'stack'; }
+const { id, label, kicker = label, title, layout = 'stack' } = Astro.props;
+---
+<section class:list={['sec', `sec-${layout}`]} id={id} data-section data-label={label}>
+  <div class="cs-wrap">
+    <div class="sec-grid">
+      <div class="sec-head" data-stagger>
+        <span class="sec-num">{kicker}</span>
+        <h2 class="cs-h2">{title}</h2>
+        <div class="prose"><slot name="text" /></div>
+      </div>
+      {Astro.slots.has('default') && <div class="sec-body"><slot /></div>}
+    </div>
+    {Astro.slots.has('after') && <div class="sec-after"><slot name="after" /></div>}
+  </div>
+</section>

@@ -1,154 +1,87 @@
 ---
-/*
-  Template 1 · Editorial
-  Light grey page, one centred reading column, wide figures that break out of
-  it, section rail in the left margin with a filling progress line.
-  All content is placeholder until the Wells Fargo story is written.
-*/
+/* Wells Fargo: all placeholder until the story and visuals are ready. */
 import CaseLayout from '../../layouts/CaseLayout.astro';
+import CaseHero from '../../components/cs/CaseHero.astro';
+import Sec from '../../components/cs/Sec.astro';
 import Media from '../../components/cs/Media.astro';
 import Results from '../../components/cs/Results.astro';
 const L = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
-const L2 = 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.';
+const L2 = 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.';
+const results = [
+  { value: 0, suffix: '%', label: 'Lorem ipsum dolor sit amet' },
+  { value: 0, suffix: 'x', label: 'Consectetur adipiscing elit' },
+  { value: 0, suffix: 'k', label: 'Sed do eiusmod tempor' },
+];
 ---
-<CaseLayout slug="wells-fargo" title="Wells Fargo" nav="rail" surface="grey" template="Template 1 · Editorial · Rail nav · Grey">
-  <header class="cs-wrap hero" data-section data-label="Overview" id="overview">
-    <div class="cs-read center" data-stagger>
-      <span class="eyebrow">Wells Fargo · Mobile app · 2023 – Present</span>
-      <h1 class="cs-h1">Lorem ipsum dolor sit amet, consectetur adipiscing.</h1>
-      <p class="cs-lede">{L}</p>
+<CaseLayout slug="wells-fargo" title="Wells Fargo">
+  <CaseHero
+    brand="Wells Fargo"
+    title="Lorem ipsum dolor sit amet, adipiscing."
+    lede="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud."
+    media={{ label: 'Hero: product video of the shipped experience' }}
+    results={results}
+    facts={[
+      { k: 'Role', v: 'Senior Lead Product Designer' },
+      { k: 'Team', v: 'Lorem ipsum, 2 PMs, 6 engineers' },
+      { k: 'Shipped', v: 'Lorem, ipsum, dolor sit amet' },
+    ]}
+  />
+
+  <Sec id="challenge" label="Challenge" title="Lorem ipsum dolor sit amet, consectetur adipiscing elit." layout="split">
+    <p slot="text">{L}</p>
+    <p slot="text">{L2}</p>
+    <Media label="The problem, shown: the old experience or the data behind it" w={4} h={3} frame="soft" />
+  </Sec>
+
+  <Sec id="research" label="Research" kicker="Research & inputs" title="Lorem ipsum dolor sit amet.">
+    <p slot="text">{L2}</p>
+    <div class="cards" data-stagger>
+      <div class="card"><span class="k">Data</span><p>{L}</p></div>
+      <div class="card"><span class="k">Interviews</span><p>{L}</p></div>
+      <div class="card"><span class="k">Audit</span><p>{L}</p></div>
     </div>
-    <Media label="Hero: product video of the shipped experience" w={16} h={9} class="hero-visual" />
-  </header>
+    <Media label="Research synthesis: journey map or affinity board" w={16} h={7} frame="soft" />
+  </Sec>
 
-  <section class="cs-wrap summary" data-reveal>
-    <div class="summary-grid">
-      <ul class="tldr">
-        <li><b>Problem</b><span>{L}</span></li>
-        <li><b>What I did</b><span>{L2}</span></li>
-        <li><b>Outcome</b><span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</span></li>
-      </ul>
-      <dl class="facts">
-        <div><dt>Role</dt><dd>Senior Lead Product Designer</dd></div>
-        <div><dt>Team</dt><dd>Lorem ipsum, 2 PMs, 6 engineers</dd></div>
-        <div><dt>Timeline</dt><dd>2023 – Present</dd></div>
-        <div><dt>Platform</dt><dd>iOS + Android</dd></div>
-        <div><dt>Made</dt><dd>Lorem, ipsum, dolor sit, amet consectetur</dd></div>
-      </dl>
+  <Sec id="exploration" label="Exploration" title="Lorem ipsum dolor sit amet, consectetur.">
+    <p slot="text">{L}</p>
+    <div class="grid-3" data-stagger>
+      <Media label="Wireframe 1" w={3} h={4} frame="soft" />
+      <Media label="Wireframe 2" w={3} h={4} frame="soft" />
+      <Media label="Wireframe 3" w={3} h={4} frame="soft" />
     </div>
-    <Results class="summary-results" items={[
-      { value: 0, suffix: '%', label: 'Lorem ipsum dolor sit amet' },
-      { value: 0, suffix: 'x', label: 'Consectetur adipiscing elit' },
-      { value: 0, suffix: 'k', label: 'Sed do eiusmod tempor' },
-    ]} />
-  </section>
+    <Media label="Concept directions side by side" w={16} h={8} frame="soft" caption="Caption: what this decision shows and why it mattered." />
+  </Sec>
 
-  <div class="body">
-    <section class="sec cs-wrap" data-section data-label="Challenge" id="challenge">
-      <div class="cs-read center prose" data-stagger>
-        <span class="sec-num">01 — Challenge</span>
-        <h2 class="cs-h2">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</h2>
-        <p>{L} {L2}</p>
-        <p>{L}</p>
-      </div>
-    </section>
+  <Sec id="design" label="Design" title="Lorem ipsum dolor sit amet.">
+    <p slot="text">{L2}</p>
+    <Media label="Final design: key screens" w={16} h={9} />
+    <div class="grid-2" data-stagger>
+      <Media label="Detail: customization mode" w={4} h={5} />
+      <Media label="Detail: engagement containers" w={4} h={5} />
+    </div>
+  </Sec>
 
-    <section class="sec cs-wrap" data-section data-label="Research" id="research">
-      <div class="cs-read center prose" data-stagger>
-        <span class="sec-num">02 — Research & inputs</span>
-        <h2 class="cs-h2">Lorem ipsum dolor sit amet.</h2>
-        <p>{L2}</p>
-      </div>
-      <div class="cards wide" data-stagger>
-        <div class="card"><span class="k">Data</span><p>{L}</p></div>
-        <div class="card"><span class="k">Interviews</span><p>{L}</p></div>
-        <div class="card"><span class="k">Audit</span><p>{L}</p></div>
-      </div>
-      <Media label="Research synthesis: journey map or affinity board" w={16} h={7} class="wide" />
-    </section>
+  <Sec id="prototyping" label="Prototyping" kicker="AI prototyping & motion" title="Lorem ipsum dolor sit amet, consectetur." layout="split">
+    <p slot="text">{L}</p>
+    <Media label="Coded prototype screen recording" w={16} h={10} />
+  </Sec>
 
-    <section class="sec cs-wrap" data-section data-label="Exploration" id="exploration">
-      <div class="cs-read center prose" data-stagger>
-        <span class="sec-num">03 — Exploration</span>
-        <h2 class="cs-h2">Lorem ipsum dolor sit amet, consectetur.</h2>
-        <p>{L}</p>
-      </div>
-      <div class="grid-3 wide">
-        <Media label="Wireframe 1" w={3} h={4} frame="soft" />
-        <Media label="Wireframe 2" w={3} h={4} frame="soft" />
-        <Media label="Wireframe 3" w={3} h={4} frame="soft" />
-      </div>
-      <div class="cs-read center prose"><blockquote class="pullquote" data-reveal>“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.”</blockquote></div>
-      <Media label="Concept directions side by side" w={16} h={8} class="wide" caption="Caption: what this decision shows and why it mattered." />
-    </section>
+  <Sec id="testing" label="Testing" title="Lorem ipsum dolor sit amet." layout="split">
+    <p slot="text">{L} {L2}</p>
+    <Media label="Before / after or test findings" w={4} h={3} frame="soft" />
+  </Sec>
 
-    <section class="sec cs-wrap" data-section data-label="Design" id="design">
-      <div class="cs-read center prose" data-stagger>
-        <span class="sec-num">04 — Design</span>
-        <h2 class="cs-h2">Lorem ipsum dolor sit amet.</h2>
-        <p>{L2}</p>
-      </div>
-      <Media label="Final design: key screens" w={16} h={9} class="wide" />
-      <div class="grid-2 wide">
-        <Media label="Detail: customization mode" w={4} h={5} />
-        <Media label="Detail: engagement containers" w={4} h={5} />
-      </div>
-    </section>
+  <Sec id="results" label="Results" title="Lorem ipsum dolor sit amet, consectetur adipiscing.">
+    <p slot="text">{L}</p>
+    <Results items={results} />
+  </Sec>
 
-    <section class="sec cs-wrap" data-section data-label="Prototyping" id="prototyping">
-      <div class="cs-read center prose" data-stagger>
-        <span class="sec-num">05 — AI prototyping & motion</span>
-        <h2 class="cs-h2">Lorem ipsum dolor sit amet, consectetur.</h2>
-        <p>{L}</p>
-      </div>
-      <Media label="Coded prototype screen recording" w={16} h={9} class="wide" />
-    </section>
-
-    <section class="sec cs-wrap" data-section data-label="Testing" id="testing">
-      <div class="cs-read center prose" data-stagger>
-        <span class="sec-num">06 — Testing</span>
-        <h2 class="cs-h2">Lorem ipsum dolor sit amet.</h2>
-        <p>{L} {L2}</p>
-      </div>
-      <Media label="Before / after or test findings" w={16} h={7} class="wide" />
-    </section>
-
-    <section class="sec cs-wrap" data-section data-label="Results" id="results">
-      <div class="cs-read center prose" data-stagger>
-        <span class="sec-num">07 — Results</span>
-        <h2 class="cs-h2">Lorem ipsum dolor sit amet, consectetur adipiscing.</h2>
-        <p>{L}</p>
-      </div>
-      <Results class="wide" items={[
-        { value: 0, suffix: '%', label: 'Lorem ipsum dolor sit amet' },
-        { value: 0, suffix: '%', label: 'Consectetur adipiscing elit' },
-        { value: 0, label: 'Sed do eiusmod tempor' },
-      ]} />
-    </section>
-
-    <section class="sec cs-wrap" data-section data-label="Learnings" id="learnings">
-      <div class="cs-read center prose" data-stagger>
-        <span class="sec-num">08 — Learnings</span>
-        <h2 class="cs-h2">Lorem ipsum dolor sit amet.</h2>
-        <p>{L2}</p>
-      </div>
-    </section>
-  </div>
+  <Sec id="learnings" label="Learnings" title="What I'd carry forward.">
+    <div class="cards" data-stagger>
+      <div class="card"><h3>Lorem ipsum dolor</h3><p>{L}</p></div>
+      <div class="card"><h3>Consectetur adipiscing</h3><p>{L}</p></div>
+      <div class="card"><h3>Sed do eiusmod</h3><p>{L}</p></div>
+    </div>
+  </Sec>
 </CaseLayout>
-
-<style>
-  .center { margin-inline: auto; }
-  .hero { padding-top: clamp(4rem, 10vw, 8rem); text-align: center; }
-  .hero .cs-lede { margin-inline: auto; }
-  .hero :global(.hero-visual) { max-width: 1180px; margin: clamp(3rem, 6vw, 4.5rem) auto 0; }
-  .summary { max-width: 1180px; margin-top: clamp(3rem, 6vw, 4.5rem); padding-block: clamp(2.5rem, 5vw, 3.5rem); border-block: 1px solid var(--cs-line); }
-  .summary-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 4.5rem); }
-  .summary-grid .facts { grid-template-columns: 1fr 1fr; }
-  .summary :global(.summary-results) { margin-top: 2.5rem; }
-  .body :global(.wide) { max-width: 1180px; margin: clamp(2.5rem, 5vw, 3.5rem) auto 0; }
-  .body .sec:first-child { border-top: 0; }
-  @media (max-width: 900px) {
-    .hero { text-align: left; }
-    .summary-grid, .summary-grid .facts { grid-template-columns: 1fr; }
-  }
-</style>
