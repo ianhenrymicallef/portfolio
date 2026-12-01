@@ -152,38 +152,41 @@ import { tiles } from '../data/home';
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Text entrance, as tiles come into view (all copies).
   const tilesAll = document.querySelectorAll<HTMLElement>('[data-tile]');
-  if (reduce) tilesAll.forEach((t) => t.classList.add('in-view'));
-  else {
-    const reveal = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) e.target.classList.add('in-view');
-    }, { rootMargin: '0px 0px -12% 0px' });
-    tilesAll.forEach((t) => reveal.observe(t));
-  }
 
   /*
-    Scroll focus: when a tile's middle settles into the centre band of the
-    screen (and stays ~250ms, so fast scrolling doesn't flash every tile),
-    it plays the same wave as hovering. One tile at a time.
+    Scroll focus: a tile plays its wave only once its whole text block is on
+    screen (below the header) and the text sits near the middle of the
+    screen, and has stayed there ~250ms. One tile at a time.
   */
   if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const timers = new Map<Element, number>();
-    const focusIO = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        const t = e.target as HTMLElement;
-        clearTimeout(timers.get(t));
-        if (e.isIntersecting) {
-          timers.set(t, window.setTimeout(() => {
-            document.querySelectorAll('[data-tile].is-focus').forEach((o) => o !== t && o.classList.remove('is-focus'));
-            t.classList.add('is-focus');
-          }, 250));
-        } else {
-          t.classList.remove('is-focus');
-        }
+    let focused: HTMLElement | null = null;
+    let candidate: HTMLElement | null = null;
+    let dwell = 0;
+    const check = () => {
+      const vh = window.innerHeight;
+      const top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) * 16 || 62;
+      let pick: HTMLElement | null = null;
+      for (const t of tilesAll) {
+        const r = t.querySelector('.text')!.getBoundingClientRect();
+        const mid = (r.top + r.bottom) / 2;
+        if (r.top >= top && r.bottom <= vh && mid > vh * 0.3 && mid < vh * 0.7) { pick = t; break; }
       }
-    }, { rootMargin: '-42% 0px -42% 0px' });
-    tilesAll.forEach((t) => focusIO.observe(t));
+      if (pick !== candidate) {
+        candidate = pick;
+        clearTimeout(dwell);
+        if (focused && focused !== pick) { focused.classList.remove('is-focus'); focused = null; }
+        if (pick) dwell = window.setTimeout(() => { pick!.classList.add('is-focus'); focused = pick; }, 250);
+      }
+    };
+    let queued = false;
+    window.addEventListener('scroll', () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; check(); });
+    }, { passive: true });
+    window.addEventListener('resize', check);
+    check();
   }
 
   // Videos only play while on screen.

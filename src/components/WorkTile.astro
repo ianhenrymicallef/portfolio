@@ -121,13 +121,7 @@ const href = `/work/${tile.slug}`;
   .placeholder { aspect-ratio: 16 / 9; background: var(--color-placeholder); }
   .sheen { display: none; }   /* mouse-only, switched on below */
 
-  /* Entrance: text lines fade up one after another (as on the original site). */
-  :global(html.js) .tile:not(.in-view) .text > * { opacity: 0; transform: translateY(18px); }
-  .text > * { transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); }
-  .text > :nth-child(2) { transition-delay: 0.06s; }
-  .text > :nth-child(3) { transition-delay: 0.12s; }
-  .text > :nth-child(4) { transition-delay: 0.18s; }
-  .text > :nth-child(5) { transition-delay: 0.24s; }
+  .text > * { transition: transform 0.8s var(--ease-out); }
 
   /*
     Hover, or the tile settling into the middle of the screen while scrolling
