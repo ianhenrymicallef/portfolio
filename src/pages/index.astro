@@ -54,6 +54,7 @@ import { tiles } from '../data/home';
     c.querySelectorAll<HTMLElement>('a, button').forEach((n) => (n.tabIndex = -1));
     c.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
     c.querySelectorAll('[data-rotator]').forEach((n) => n.removeAttribute('data-rotator'));
+    c.querySelectorAll('[data-load]').forEach((n) => n.removeAttribute('data-load'));
     // Keep the copy's rotating word in step with the original.
     const r = c.querySelector('.rotator');
     if (word && r) new MutationObserver(() => { r.innerHTML = word.innerHTML; })
@@ -139,6 +140,28 @@ import { tiles } from '../data/home';
   window.addEventListener('pageshow', park);
   document.fonts?.ready.then(park);
   setTimeout(park, 600);
+
+  /*
+    Load-in for the case studies visible on first view: each line of text,
+    then its visual, cascading after the hero (~1s total).
+  */
+  {
+    const vh = window.innerHeight;
+    let n = 0;
+    original.querySelectorAll<HTMLElement>('[data-tile]').forEach((t) => {
+      const r = t.getBoundingClientRect();
+      if (r.top >= vh || r.bottom <= 0) return;
+      const base = 480 + n * 160;
+      [...t.querySelectorAll<HTMLElement>('.text > *')].forEach((el, i) => {
+        el.setAttribute('data-load', '');
+        el.style.setProperty('--d', `${base + i * 60}ms`);
+      });
+      const f = t.querySelector<HTMLElement>('.frame');
+      if (f) { f.setAttribute('data-load', 'media'); f.style.setProperty('--d', `${base + 80}ms`); }
+      n++;
+    });
+    document.documentElement.classList.remove('is-loading');
+  }
 
   let ticking = false;
   window.addEventListener('scroll', () => {

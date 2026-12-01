@@ -17,7 +17,7 @@ export const tiles: Tile[] = [
     title: 'Wells Fargo',
     blurb:
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    tags: ['Lorem', 'Ipsum', 'Dolor'],
+    tags: ['AI Prototyping', 'Design Systems', 'Design Leadership'],
     media: null,
   },
   {

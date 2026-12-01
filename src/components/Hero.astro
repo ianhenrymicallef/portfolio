@@ -5,13 +5,13 @@ const first = heroWords[0];
 <section class="hero wrap">
   <div class="grid">
     <div class="copy">
-      <h1>
+      <h1 data-load style="--d:300ms">
         <span class="visually-hidden">Ian is a hands-on {first} with 14 years across top global brands.</span>
         <span aria-hidden="true">Ian is a hands-on<br class="br-mob" /> <span class="rotator" data-rotator data-words={JSON.stringify(heroWords)}>{first}</span><br class="br-desk" /><span class="with-desk">with</span> 14&nbsp;years across top global brands.</span>
       </h1>
-      <p class="sub">Explore a selection of projects and case studies below.</p>
+      <p class="sub" data-load style="--d:400ms">Explore a selection of projects and case studies below.</p>
     </div>
-    <img class="face" src="/media/headshot.webp" width="228" height="228" alt="Ian Micallef" decoding="async" fetchpriority="high" />
+    <span class="face" data-load="face" style="--d:120ms"><img src="/media/headshot.webp" width="380" height="380" alt="Ian Micallef" decoding="async" fetchpriority="high" /></span>
   </div>
 </section>
 
@@ -72,11 +72,37 @@ const first = heroWords[0];
 
   /* Headshot */
   .face {
+    display: block;
     grid-column: 1;
     grid-row: 1;
     width: var(--face);
-    height: auto;
     aspect-ratio: 1;
+    border-radius: 50%;
+  }
+  .face img { display: block; width: 100%; height: 100%; border-radius: 50%; }
+
+  /*
+    Headshot entrance: a circular wipe up from the bottom while the photo
+    rises, untwists and settles with a spring; the image inside eases out of
+    a zoom for depth.
+  */
+  .face[data-load='face'] {
+    animation:
+      face-wipe 0.55s cubic-bezier(0.33, 1, 0.68, 1) var(--d) both,
+      face-pop 1.35s var(--spring) var(--d) both;
+  }
+  .face[data-load='face'] img { animation: face-zoom 1.4s var(--ease-out) var(--d) both; }
+  @keyframes face-wipe {
+    from { clip-path: inset(100% 0 0 0 round 50%); }
+    to { clip-path: inset(0 0 0 0 round 50%); }
+  }
+  @keyframes face-pop {
+    from { transform: translateY(36px) scale(0.86) rotate(-9deg); }
+    to { transform: none; }
+  }
+  @keyframes face-zoom {
+    from { transform: scale(1.35) rotate(6deg); }
+    to { transform: none; }
   }
 
   @media (max-width: 900px) {

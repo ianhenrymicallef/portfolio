@@ -3,10 +3,10 @@ import { site } from '../data/site';
 ---
 <header class="site-header is-top" data-header>
   <div class="wrap bar">
-    <a href="/" class="name">{site.name}</a>
+    <a href="/" class="name" data-load="down" style="--d:0ms">{site.name}</a>
     <nav aria-label="Primary">
-      <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-      <button type="button" data-open-contact aria-haspopup="dialog">Contact</button>
+      <a href={site.linkedin} target="_blank" rel="noopener" data-load="down" style="--d:70ms">LinkedIn</a>
+      <button type="button" data-open-contact aria-haspopup="dialog" data-load="down" style="--d:120ms">Contact</button>
     </nav>
   </div>
 </header>

@@ -27,7 +27,8 @@ const fullTitle = title ? `${title} — Ian Micallef` : 'Ian Micallef — Produc
     <script is:inline>
       (function () {
         var d = document.documentElement;
-        d.classList.add('js');
+        d.classList.add('js', 'is-loading');
+        setTimeout(function () { d.classList.remove('is-loading'); }, 2500); // safety net
         if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       })();
     </script>
@@ -46,6 +47,16 @@ const fullTitle = title ? `${title} — Ian Micallef` : 'Ian Micallef — Produc
       <slot />
     </main>
     <ContactModal />
+    <script>
+      // Pages without their own load choreography just reveal.
+      requestAnimationFrame(() => {
+        if (!document.querySelector('[data-loop]')) document.documentElement.classList.remove('is-loading');
+      });
+      document.addEventListener('animationend', (e) => {
+        const el = e.target as HTMLElement;
+        if (el.hasAttribute('data-load') && /^load-|^face-pop$/.test(e.animationName)) el.removeAttribute('data-load');
+      });
+    </script>
   </body>
 </html>
 
