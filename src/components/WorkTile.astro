@@ -130,34 +130,35 @@ const href = `/work/${tile.slug}`;
   .text > :nth-child(5) { transition-delay: 0.24s; }
 
   /*
-    Hover (mouse only): text lines slide right one after another, the visual
+    Hover, or the tile settling into the middle of the screen while scrolling
+    (.is-focus, set in index.astro), mouse devices: text lines slide right one after another, the visual
     swells and tilts toward the cursor with a soft light sheen, and a
     "View case study" button eases in between the description and keywords.
   */
   @media (hover: hover) and (pointer: fine) {
     /* A slow, fluid wave: each line follows the one before it. */
-    .tile:hover .text > * {
+    .tile:is(:hover, .is-focus) .text > * {
       transform: translateX(16px);
       transition: transform 1.1s var(--ease-out), opacity 0.8s var(--ease-out);
       transition-delay: 0s;
     }
-    .tile:hover .text > :nth-child(2) { transition-delay: 0.09s; }
-    .tile:hover .text > :nth-child(3) { transition-delay: 0.18s; }
-    .tile:hover .text > :nth-child(4) { transition-delay: 0.27s; }
-    .tile:hover .text > :nth-child(5) { transition-delay: 0.36s; }
+    .tile:is(:hover, .is-focus) .text > :nth-child(2) { transition-delay: 0.09s; }
+    .tile:is(:hover, .is-focus) .text > :nth-child(3) { transition-delay: 0.18s; }
+    .tile:is(:hover, .is-focus) .text > :nth-child(4) { transition-delay: 0.27s; }
+    .tile:is(:hover, .is-focus) .text > :nth-child(5) { transition-delay: 0.36s; }
 
     /* The button waits, invisible, in its slot (no layout shift) and rides in on the end of the wave. */
     .cta { opacity: 0; transform: translateY(8px); pointer-events: none;
       transition: opacity 0.5s var(--ease-out), transform 0.8s var(--ease-out), background 0.25s, box-shadow 0.35s var(--ease-out); }
-    .tile:hover .cta { opacity: 1; transform: none; pointer-events: auto; transition-delay: 0.4s, 0.4s, 0s, 0s; }
-    .tile:hover .cta:hover {
+    .tile:is(:hover, .is-focus) .cta { opacity: 1; transform: none; pointer-events: auto; transition-delay: 0.4s, 0.4s, 0s, 0s; }
+    .tile .cta:hover {
       transform: translateY(-2px);
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.1);
       transition-delay: 0s;
     }
 
     .media { will-change: transform; }
-    .tile:hover .media { --s: 1.05; box-shadow: var(--media-shadow-hover); }
+    .tile:is(:hover, .is-focus) .media { --s: 1.05; box-shadow: var(--media-shadow-hover); }
     .media { cursor: pointer; }
 
     .sheen {

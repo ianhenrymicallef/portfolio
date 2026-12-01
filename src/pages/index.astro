@@ -162,6 +162,30 @@ import { tiles } from '../data/home';
     tilesAll.forEach((t) => reveal.observe(t));
   }
 
+  /*
+    Scroll focus: when a tile's middle settles into the centre band of the
+    screen (and stays ~250ms, so fast scrolling doesn't flash every tile),
+    it plays the same wave as hovering. One tile at a time.
+  */
+  if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const timers = new Map<Element, number>();
+    const focusIO = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const t = e.target as HTMLElement;
+        clearTimeout(timers.get(t));
+        if (e.isIntersecting) {
+          timers.set(t, window.setTimeout(() => {
+            document.querySelectorAll('[data-tile].is-focus').forEach((o) => o !== t && o.classList.remove('is-focus'));
+            t.classList.add('is-focus');
+          }, 250));
+        } else {
+          t.classList.remove('is-focus');
+        }
+      }
+    }, { rootMargin: '-42% 0px -42% 0px' });
+    tilesAll.forEach((t) => focusIO.observe(t));
+  }
+
   // Videos only play while on screen.
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
