@@ -9,7 +9,6 @@ const b = (n: string) => `/cs/bbh/${n}`;
 <CaseLayout slug="bbh" title="BBH Global">
   <CaseHero
     brand="BBH Global"
-    title="A website and design system for BBH."
     lede="Building a global website and visual design system for the ad agency Bartle Bogle Hegarty (BBH)."
     media={{ src: b('00-bbh.webp'), w: 2000, h: 854 }}
     facts={[
@@ -20,10 +19,10 @@ const b = (n: string) => `/cs/bbh/${n}`;
   />
 
   <Sec id="homepage" label="Homepage" title="A homepage that puts the work first.">
-    <div class="pair" data-stagger>
-      <Media src={b('01-02-01-01-desktop-home-1asdfasdf.mp4')} w={1280} h={3008} crop={1.25} caption="Homepage · desktop" />
-      <Media src={b('02-02-01-01-mobile-homewe4-1asfasdf.mp4')} w={300} h={1874} crop={0.39} caption="Homepage · mobile" />
-    </div>
+    <div><span class="vis-label">Homepage</span><div class="pair" data-stagger>
+      <Media src={b('01-02-01-01-desktop-home-1asdfasdf.mp4')} w={1280} h={3008} crop={1.25} />
+      <Media src={b('02-02-01-01-mobile-homewe4-1asfasdf.mp4')} w={300} h={1874} crop={0.39} />
+    </div></div>
   </Sec>
 
   <Sec id="system" label="System" title="A style guide and modular system that cut build time.">
@@ -41,10 +40,10 @@ const b = (n: string) => `/cs/bbh/${n}`;
   </Sec>
 
   <Sec id="about" label="About" title="The agency's story, on every screen.">
-    <div class="pair rev" data-stagger>
-      <Media src={b('07-mobile-about.jpg')} w={1200} h={18819} crop={0.39} caption="About · mobile" />
-      <Media src={b('08-f-1.webp')} w={1280} h={7521} crop={1.25} caption="About · desktop" />
-    </div>
+    <div><span class="vis-label">About</span><div class="pair rev" data-stagger>
+      <Media src={b('07-mobile-about.jpg')} w={1200} h={18819} crop={0.39} />
+      <Media src={b('08-f-1.webp')} w={1280} h={7521} crop={1.25} />
+    </div></div>
   </Sec>
 
   <Sec id="editorial" label="Blog + services" title="Editorial and services pages on the same system.">

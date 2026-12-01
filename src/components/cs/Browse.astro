@@ -4,8 +4,9 @@ import { tiles } from '../../data/home';
 interface Props { current?: string; }
 const { current } = Astro.props;
 ---
-<section class="cs-browse cs-wrap" aria-labelledby="browse-label">
-  <span class="label" id="browse-label">Browse projects</span>
+<section class="cs-browse" aria-labelledby="browse-label">
+  <div class="cs-wrap">
+  <h2 class="cs-h2" id="browse-label">Browse other case studies</h2>
   <ul class="browse-grid" data-stagger>
     {tiles.map((t) => (
       <li>
@@ -16,9 +17,10 @@ const { current } = Astro.props;
               : <span class="ph">{t.title}</span>}
           </span>
           <span class="browse-title">{t.title} <span class="arrow" aria-hidden="true">→</span></span>
-          <span class="browse-tags">{t.slug === current ? 'You’re viewing this' : t.tags.slice(0, 2).join(', ')}</span>
+          <span class="browse-tags">{t.tags.slice(0, 2).join(', ')}</span>
         </a>
       </li>
     ))}
   </ul>
+  </div>
 </section>

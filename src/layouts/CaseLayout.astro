@@ -67,7 +67,6 @@ const { slug, title, description, noindex = true } = Astro.props;
     let idx = 0;
     sections.forEach((s, i) => { if (s.getBoundingClientRect().top < vh * 0.4) idx = i; });
     links.forEach((a, i) => { a.classList.toggle('active', i === idx); });
-    nav.classList.toggle('show', window.scrollY > vh * 0.5);
     // Pan from top (window's top at 85% of the viewport) to bottom (window's bottom at 30%).
     for (const el of pans) {
       const r = el.getBoundingClientRect();
@@ -86,8 +85,8 @@ const { slug, title, description, noindex = true } = Astro.props;
   root.querySelectorAll<HTMLElement>('[data-stagger]').forEach((g) => {
     [...g.children].forEach((c, i) => { (c as HTMLElement).dataset.reveal = ''; (c as HTMLElement).style.setProperty('--rd', `${i * 90}ms`); });
   });
-  // The hero animates in on load, in reading order, wherever it sits on screen.
-  const heroEls = [...root.querySelectorAll<HTMLElement>('.cs-hero [data-reveal]')];
+  // The hero (above the Summary) animates in on load, in reading order.
+  const heroEls = [...root.querySelectorAll<HTMLElement>('.cs-hero > .cs-wrap > div:not(.cs-summary) [data-reveal], .cs-hero-media [data-reveal]')];
   heroEls.forEach((el, i) => { if (!el.style.getPropertyValue('--rd')) el.style.setProperty('--rd', `${200 + i * 60}ms`); });
   requestAnimationFrame(() => requestAnimationFrame(() => heroEls.forEach((el) => el.classList.add('in'))));
   const revealIO = new IntersectionObserver((entries) => {

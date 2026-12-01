@@ -16,15 +16,20 @@ const results = [
 <CaseLayout slug="wells-fargo" title="Wells Fargo">
   <CaseHero
     brand="Wells Fargo"
-    title="Lorem ipsum dolor sit amet, adipiscing."
     lede="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud."
     media={{ label: 'Hero: product video of the shipped experience' }}
-    results={results}
+    tldr={[
+      { k: 'Problem', v: L },
+      { k: 'What I did', v: L2 },
+      { k: 'Outcome', v: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.' },
+    ]}
     facts={[
       { k: 'Role', v: 'Senior Lead Product Designer' },
       { k: 'Team', v: 'Lorem ipsum, 2 PMs, 6 engineers' },
+      { k: 'Timeline', v: '2023 – Present' },
       { k: 'Shipped', v: 'Lorem, ipsum, dolor sit amet' },
     ]}
+    results={results}
   />
 
   <Sec id="challenge" label="Challenge" title="Lorem ipsum dolor sit amet, consectetur adipiscing elit." layout="split">

@@ -13,8 +13,8 @@ interface Props {
   w?: number;
   h?: number;
   alt?: string;
-  caption?: string;
-  label?: string;
+  caption?: string;  /* label shown ABOVE the visual */
+  label?: string;  /* placeholder text */
   crop?: number;
   frame?: 'plain' | 'shadow' | 'soft';
   class?: string;
@@ -36,6 +36,7 @@ const poster = kind === 'video' && src ? src.replace(/\.mp4$/, '.jpg') : undefin
 const tall = crop && h / w > 1 / crop;
 ---
 <figure class:list={['m', `f-${frame}`, cls, { tall }]} data-reveal data-pan={tall ? '' : undefined}>
+  {caption && <figcaption class="vis-label">{caption}</figcaption>}
   <div class="box" style={`aspect-ratio:${ratio}`}>
     {kind === 'image' && <img src={src} alt={alt} width={w} height={h} loading="lazy" decoding="async" style={tall ? `--scroll:${(1 - (w / h) / ratio) * -100}%` : undefined} />}
     {kind === 'video' && (
@@ -47,7 +48,6 @@ const tall = crop && h / w > 1 / crop;
       <div class="ph"><span>{label ?? 'Visual placeholder'}</span></div>
     )}
   </div>
-  {caption && <figcaption>{caption}</figcaption>}
 </figure>
 
 <style>
@@ -68,5 +68,4 @@ const tall = crop && h / w > 1 / crop;
     font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
     color: #9a9893;
   }
-  figcaption { margin-top: 0.8rem; font-size: 0.875rem; line-height: 1.5; color: var(--cs-muted, #7a7a7a); }
 </style>

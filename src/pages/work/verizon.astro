@@ -15,15 +15,20 @@ const results = [
 <CaseLayout slug="verizon" title="Verizon">
   <CaseHero
     brand="Verizon"
-    title="Loyalty that kept people coming back."
-    lede="Leading UX/UI tracks across Verizon's Loyalty, Visa Card and Fios programs, on Verizon.com and the mobile app."
+    lede="Led seven designers across Verizon's Loyalty, Visa Card and Fios programs, building the loyalty features and card experience that kept people coming back to the app."
     media={{ src: c('00-scsdfreen-recording-2022-12-28-at-12-44-52-pm-1.mp4'), w: 1600, h: 904 }}
-    results={results}
+    tldr={[
+      { k: 'Problem', v: 'Lorem ipsum: the problem in one line, to write together.' },
+      { k: 'What I did', v: 'Led seven designers through gamified loyalty features and a full redesign of the Visa Card dashboard, validated with user feedback sessions.' },
+      { k: 'Outcome', v: 'App engagement up 11% year over year, and a key driver of the account growing 45%.' },
+    ]}
     facts={[
       { k: 'Role', v: 'Associate Design Director · AKQA' },
-      { k: 'Team', v: '7 designers across 3 UX/UI teams' },
-      { k: 'Shipped', v: 'Card dashboard, loyalty features' },
+      { k: 'Team', v: '7 designers, 3 UX/UI teams' },
+      { k: 'Timeline', v: '18 months' },
+      { k: 'Shipped', v: 'Card dashboard, gamified features' },
     ]}
+    results={results}
   />
 
   <Sec id="challenge" label="Challenge" title="Three programs, one goal: give people a reason to come back.">
@@ -46,9 +51,9 @@ const results = [
 
   <Sec id="dashboard" label="Dashboard" title="One hub for activity, rewards, offers and support.">
     <p slot="text">A fully redesigned Credit Card Dashboard in three tabs, each with testing, annotations, prototyping and alternate states.</p>
-    <div class="pair"><Media src={c('04-mvod-mycard-nofios-25mo.webp')} w={1440} h={2604} crop={1.25} caption="Rewards · desktop" /><Media src={c('05-mvom-mycard-nofios-25mo-e1672253166573.webp')} w={371} h={1506} crop={0.39} caption="Rewards · mobile" /></div>
-    <div class="pair"><Media src={c('07-mvo-offers-opened.webp')} w={1441} h={1890} crop={1.25} caption="Offers · desktop" /><Media src={c('06-mvom-offers-opened-e1672253561296.webp')} w={375} h={1094} crop={0.39} caption="Offers · mobile" /></div>
-    <div class="pair"><Media src={c('08-mvod-support-closed.webp')} w={1440} h={3039} crop={1.25} caption="Support · desktop" /><Media src={c('09-mvom-support-closed-e1672253772606.webp')} w={375} h={1734} crop={0.39} caption="Support · mobile" /></div>
+    <div><span class="vis-label">Rewards</span><div class="pair"><Media src={c('04-mvod-mycard-nofios-25mo.webp')} w={1440} h={2604} crop={1.25} /><Media src={c('05-mvom-mycard-nofios-25mo-e1672253166573.webp')} w={371} h={1506} crop={0.39} /></div></div>
+    <div><span class="vis-label">Offers</span><div class="pair"><Media src={c('07-mvo-offers-opened.webp')} w={1441} h={1890} crop={1.25} /><Media src={c('06-mvom-offers-opened-e1672253561296.webp')} w={375} h={1094} crop={0.39} /></div></div>
+    <div><span class="vis-label">Support</span><div class="pair"><Media src={c('08-mvod-support-closed.webp')} w={1440} h={3039} crop={1.25} /><Media src={c('09-mvom-support-closed-e1672253772606.webp')} w={375} h={1734} crop={0.39} /></div></div>
   </Sec>
 
   <Sec id="process" label="Process" title="Even an onboarding modal went through the full process.">
@@ -105,7 +110,6 @@ const results = [
 </CaseLayout>
 
 <style>
-  .phones { max-width: 1000px; }
   .motion-grid { columns: 3 240px; column-gap: clamp(1rem, 2.2vw, 1.75rem); }
   .motion-grid > :global(*) { break-inside: avoid; margin-bottom: clamp(1rem, 2.2vw, 1.75rem); }
 </style>

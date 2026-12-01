@@ -23,15 +23,20 @@ const results = [
 <CaseLayout slug="marriott" title="Marriott">
   <CaseHero
     brand="Marriott"
-    title="One system for 30 hotel brands."
-    lede="Booking flows, a mobile app, third-party sites and hotel templates, built on a library of 100+ components so each brand could keep its own look."
+    lede="One digital ecosystem for 30 hotel brands: booking flows, a mobile app, third-party sites and hotel templates, built on a library of 100+ components."
     media={{ src: m('00-7.mp4'), w: 1440, h: 800 }}
-    results={results}
-    facts={[
-      { k: 'Role', v: 'Senior Interactive Designer · BBH' },
-      { k: 'Team', v: 'BBH product and visual design' },
-      { k: 'Shipped', v: 'App, booking flow, 4 templates' },
+    tldr={[
+      { k: 'Problem', v: "Marriott's 30 brands needed one digital ecosystem that still let each brand look and feel like itself." },
+      { k: 'What I did', v: "Core designer on the booking flow, mobile app, hotel templates and a 100+ component library, then led Fairfield's visual redesign." },
+      { k: 'Outcome', v: 'Four flexible templates and one shared library, carrying every brand from search to stay.' },
     ]}
+    facts={[
+      { k: 'Role', v: 'Core designer · BBH' },
+      { k: 'Team', v: 'BBH product + visual design' },
+      { k: 'Timeline', v: '2017 – 2019' },
+      { k: 'Shipped', v: 'App, booking flow, 4 templates, 100+ components' },
+    ]}
+    results={results}
   />
 
   <Sec id="challenge" label="Challenge" title="30 brands, four templates, none of them generic.">
@@ -99,10 +104,10 @@ const results = [
   <Sec id="fairfield" label="Fairfield" title="Fitting a brand onto the shared system.">
     <p slot="text">I led Fairfield's visual redesign: aligning its brand visual system to one of the four templates.</p>
     <Media src={m('32-artboard.webp')} w={2000} h={854} />
-    <div class="pair" data-stagger>
-      <Media src={m('33-0-0-homepage-desktop.webp')} w={1440} h={4424} crop={1.25} caption="Homepage · desktop" />
-      <Media src={m('34-0-1-homepage-mobile23.webp')} w={375} h={3279} crop={0.39} caption="Homepage · mobile" />
-    </div>
+    <div><span class="vis-label">Homepage</span><div class="pair" data-stagger>
+      <Media src={m('33-0-0-homepage-desktop.webp')} w={1440} h={4424} crop={1.25} />
+      <Media src={m('34-0-1-homepage-mobile23.webp')} w={375} h={3279} crop={0.39} />
+    </div></div>
     <div class="grid-2" data-stagger>
       <Media src={m('35-interactive.mp4')} w={1280} h={720} caption="Interactive moments" />
       <Media src={m('39-map.mp4')} w={1280} h={720} caption="Locations map" />

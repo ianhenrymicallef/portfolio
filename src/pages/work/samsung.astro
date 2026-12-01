@@ -23,23 +23,27 @@ const results = [
 <CaseLayout slug="samsung" title="Samsung">
   <CaseHero
     brand="Samsung"
-    title="Redesigning Samsung.com to convert."
-    lede="Product design lead on Samsung.com: the Global Homepage, a 50+ page revamp, and flagship launches from the Galaxy S10 5G to a Star Wars collaboration."
-    media={{ src: s('08-hp-redesign-1.mp4'), w: 1000, h: 600 }}
-    results={results}
-    facts={[
-      { k: 'Role', v: 'Senior Art Director · Razorfish' },
-      { k: 'Team', v: 'Two cross-disciplinary teams' },
-      { k: 'Shipped', v: 'Homepage, 50+ pages, 4 launches' },
+    lede="Leading the redesign of Samsung's Global Homepage, the Disney Star Wars collaboration, the Galaxy S10 5G launch and many other Samsung.com projects."
+    media={{ src: s('00-samsung.webp'), w: 2000, h: 854 }}
+    tldr={[
+      { k: 'Problem', v: 'Samsung.com needed pages that converted better, from the Global Homepage to 50+ category pages and flagship launches.' },
+      { k: 'What I did', v: 'Led product design across two cross-disciplinary teams: the homepage redesign, a 50+ page revamp and launch pages from the S10 5G to Star Wars.' },
+      { k: 'Outcome', v: 'The new homepage lifted conversion 20.5%, order value 10.8% and CTR 87%. The S10 5G sold 1M+ units in two months.' },
     ]}
+    facts={[
+      { k: 'Role', v: 'Senior Art Director, product design lead · Razorfish' },
+      { k: 'Team', v: 'Two cross-disciplinary teams' },
+      { k: 'Scope', v: 'B2C + B2B Samsung.com' },
+      { k: 'Shipped', v: 'Homepage, 50+ category pages, 4 launches' },
+    ]}
+    results={results}
   />
 
   <Sec id="homepage" label="Homepage" title="Global Homepage: a one-week exercise that kept winning.">
     <p slot="text">What started as a quick, one-week creative exercise kept performing across KPIs despite tight deadlines. The page was soon fed ~10% of global traffic.</p>
-    <div class="hp" data-stagger>
-      <Media label="Needed: homepage before" w={16} h={10} frame="soft" caption="Before" />
-      <Media label="Needed: homepage after (still)" w={16} h={10} frame="soft" caption="After" />
-      <Media src={s('09-hp-redesign-m-1.mp4')} w={300} h={600} caption="Mobile" />
+    <div class="device-pair">
+      <Media src={s('08-hp-redesign-1.mp4')} w={1000} h={600} caption="Global Homepage" />
+      <Media src={s('09-hp-redesign-m-1.mp4')} w={300} h={600} />
     </div>
   </Sec>
 
@@ -51,7 +55,7 @@ const results = [
     </div>
   </Sec>
 
-  <Sec id="s10" label="Galaxy S10 5G" title="Galaxy S10 5G: taking a flagship page to launch." layout="split">
+  <Sec id="s10" label="Galaxy S10 5G" title="Galaxy S10 5G: taking a flagship page to launch.">
     <p slot="text">I came in to clean up the design, fix what wasn't working, add animation, optimize for KPIs and performance, and QA the page to launch.</p>
     <div class="device-pair">
       <Media src={s('10-s105g-1.mp4')} w={1000} h={600} />
@@ -63,7 +67,7 @@ const results = [
     </div>
   </Sec>
 
-  <Sec id="star-wars" label="Star Wars" title="Disney × Samsung: a Star Wars bundle that sold out in a week." layout="split">
+  <Sec id="star-wars" label="Star Wars" title="Disney × Samsung: a Star Wars bundle that sold out in a week.">
     <p slot="text">I designed and animated a site for the limited-edition Rise of Skywalker bundle, showcasing the exclusive products, skins and UI.</p>
     <div class="device-pair">
       <Media src={s('13-starwars-d-1.mp4')} w={1000} h={600} />
@@ -73,20 +77,18 @@ const results = [
 
   <Sec id="compare" label="Compare + Switch" title="Comparison and Switch to Galaxy: pages built to convert.">
     <p slot="text">Comparison pages redesigned to show features side by side, and Switch to Galaxy rebuilt as an approachable listicle, personalized for visitors coming from Apple or Google devices.</p>
-    <div class="grid-2">
-      <div>
-        <span class="label">Comparison pages</span>
-        <div class="device-pair">
-          <Media src={s('14-compare-1.mp4')} w={1000} h={600} />
-          <Media src={s('15-compare-m-1.mp4')} w={300} h={600} />
-        </div>
+    <div>
+      <span class="vis-label">Comparison pages</span>
+      <div class="device-pair">
+        <Media src={s('14-compare-1.mp4')} w={1000} h={600} />
+        <Media src={s('15-compare-m-1.mp4')} w={300} h={600} />
       </div>
-      <div>
-        <span class="label">Switch to Galaxy</span>
-        <div class="device-pair">
-          <Media src={s('17-switcher-1.mp4')} w={1000} h={600} />
-          <Media src={s('16-switcher-m-1.mp4')} w={300} h={600} />
-        </div>
+    </div>
+    <div>
+      <span class="vis-label">Switch to Galaxy</span>
+      <div class="device-pair">
+        <Media src={s('17-switcher-1.mp4')} w={1000} h={600} />
+        <Media src={s('16-switcher-m-1.mp4')} w={300} h={600} />
       </div>
     </div>
   </Sec>
@@ -116,6 +118,5 @@ const results = [
 
 <style>
   .device-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.3fr); gap: clamp(0.6rem, 1.6vw, 1.2rem); align-items: end; }
-  .hp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.38fr); gap: clamp(0.8rem, 2vw, 1.5rem); align-items: start; }
-  @media (max-width: 900px) { .hp { grid-template-columns: 1fr 1fr; } .hp > :global(:last-child) { grid-column: 1 / -1; width: 45%; } .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>

@@ -20,7 +20,6 @@ const nav = [
 <CaseLayout slug="trestique" title="TrèStiQue">
   <CaseHero
     brand="TrèStiQue"
-    title="Redesigning a beauty brand online."
     lede="A comprehensive redesign of a beauty brand's online platform and visual branding."
     media={{ src: t('00-artboardtres.webp'), w: 2000, h: 854 }}
     facts={[
@@ -43,8 +42,8 @@ const nav = [
 
   <Sec id="listing" label="Product listing" title="Product listing, desktop and mobile.">
     <div class="pair rev" data-stagger>
-      <Media src={t('08-06-01-02-mobile-plp-copy.webp')} w={375} h={904} caption="Mobile" />
-      <Media src={t('09-06-01-01-desktop-plp-copy.webp')} w={1280} h={1310} caption="Desktop" />
+      <Media src={t('08-06-01-02-mobile-plp-copy.webp')} w={375} h={904} />
+      <Media src={t('09-06-01-01-desktop-plp-copy.webp')} w={1280} h={1310} />
     </div>
   </Sec>
 
@@ -56,9 +55,9 @@ const nav = [
   </Sec>
 
   <Sec id="detail" label="Product detail" title="Product detail pages.">
-    <div class="pair" data-stagger>
-      <Media src={t('18-04-01-01-desktop-pdp.webp')} w={1280} h={3707} crop={1.25} caption="Product detail" />
-      <Media src={t('19-04-01-02-desktop-pdp2.webp')} w={375} h={3204} crop={0.39} caption="Product detail · mobile" />
-    </div>
+    <div><span class="vis-label">Product detail</span><div class="pair" data-stagger>
+      <Media src={t('18-04-01-01-desktop-pdp.webp')} w={1280} h={3707} crop={1.25} />
+      <Media src={t('19-04-01-02-desktop-pdp2.webp')} w={375} h={3204} crop={0.39} />
+    </div></div>
   </Sec>
 </CaseLayout>

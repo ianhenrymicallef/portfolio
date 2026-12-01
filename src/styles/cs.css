@@ -1,9 +1,14 @@
 /* ───────────── Case studies: one template ─────────────
-   White page. Hero text spans the full content width, then the hero visual,
-   then a summary tile overlapping its bottom edge. Story sections are either
-   "split" (text left, visual right) or "stack" (text, then visuals below),
-   always left-aligned to the same edge. Rail nav in the left margin.
+   White page. Hero: the brand in big Lora, a one-to-two line lede, then a big
+   visual. Then the Summary (problem / what I did / outcome, key facts,
+   results). Story sections are "split" (text left, visual right) or "stack"
+   (text, then visuals below), always left-aligned to the same edge.
+
+   Desktop (≥1240px): the rail nav sits in its own left column, aligned under
+   the header name, visible from the start. Content runs from just right of
+   the rail to the header's right edge (under Contact).
 */
+@import '@fontsource-variable/lora';
 
 .cs {
   --cs-text: #2d2c2a;
@@ -11,70 +16,61 @@
   --cs-line: #e6e5e1;
   --cs-ph: #efeeeb;
   --cs-radius: 6px;
-  --cs-max: 1200px;
-  --cs-pad: max(var(--page-gutter), calc((100vw - var(--cs-max)) / 2));
+  --cs-l: var(--page-gutter);
+  --cs-r: var(--page-gutter);
   color: var(--cs-text);
   background: #fff;
   counter-reset: sec;
 }
-/* Leave room for the rail nav in the left margin wherever it shows. */
 @media (min-width: 1240px) {
-  .cs { --cs-pad: max(11rem, calc((100vw - var(--cs-max)) / 2)); }
+  .cs { --cs-l: calc(var(--page-gutter) + 9.5rem + clamp(3.5rem, 4.5vw, 5rem)); }
 }
 
-.cs-wrap { padding-inline: var(--cs-pad); }
+.cs-wrap { max-width: var(--page-max); margin-inline: auto; padding-left: var(--cs-l); padding-right: var(--cs-r); }
 
 /* ───────────── Hero ───────────── */
-.cs-hero { padding-top: calc(var(--header-h) + clamp(2rem, 3.5vw, 2.75rem)); }
+.cs-hero { padding-top: calc(var(--header-h) + clamp(2rem, 4vw, 3.5rem)); }
 .cs-brand {
-  margin: 0 0 clamp(0.9rem, 1.6vw, 1.25rem);
-  font-size: clamp(1.0625rem, 1.4vw, 1.3125rem); font-weight: 600; letter-spacing: -0.005em; color: #111;
-}
-.cs-h1 {
-  margin: 0; font-size: clamp(2.1rem, 3.45vw, 3.9rem); line-height: 1.08;
-  font-weight: 300; letter-spacing: -0.03em; color: #111;
+  margin: 0; font-family: 'Lora Variable', Lora, Georgia, serif;
+  font-size: clamp(3.5rem, 8.2vw, 8.75rem); line-height: 1.02; font-weight: 400; letter-spacing: -0.025em; color: #262624;
 }
 .cs-lede {
-  margin: clamp(0.9rem, 1.5vw, 1.2rem) 0 0; font-size: clamp(1.0625rem, 1.42vw, 1.375rem); line-height: 1.5;
-  font-weight: 400; letter-spacing: -0.005em; color: #5a5955; text-wrap: pretty;
+  margin: clamp(1rem, 2vw, 1.6rem) 0 0;
+  font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.5; font-weight: 400; letter-spacing: -0.01em; color: #3a3936; text-wrap: pretty;
 }
-.cs-hero-media { margin-top: clamp(1.75rem, 3vw, 2.25rem); }
-/* Desktop: a wider hero crop so the summary tile shows above the fold. */
-@media (min-width: 901px) {
-  .cs-hero-media .box { aspect-ratio: 2.2 !important; }
-  .cs-hero-media img, .cs-hero-media video { object-position: center !important; }
-}
+.cs-hero-media { margin-top: clamp(2rem, 4vw, 3.5rem); }
 
-/* Summary tile: quick numbers + key facts, overlapping the hero visual. */
-.cs-summary {
-  position: relative; z-index: 2;
-  margin: clamp(-9rem, -9vw, -2rem) clamp(1rem, 3.5vw, 3rem) 0;
-  padding: clamp(1.4rem, 2.8vw, 2.5rem) clamp(1.5rem, 3.2vw, 2.75rem);
-  border-radius: 14px; background: #fff;
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.09), 0 0 0 1px rgba(0, 0, 0, 0.04);
-}
-.cs-summary .results + .facts { margin-top: clamp(1.6rem, 3vw, 2.4rem); padding-top: clamp(1.4rem, 2.6vw, 2rem); border-top: 1px solid var(--cs-line); }
-.cs-summary .results .num { font-size: clamp(2.2rem, 4.2vw, 3.6rem); }
-.cs-summary .results.ruled li { padding-top: 0; border-top: 0; }
+/* Summary: under the hero visual, organised into three readable rows. */
+.cs-summary { padding-top: clamp(3.5rem, 7vw, 5.5rem); }
+.cs-summary .sec-num::before { content: none; }
+.tldr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3.5vw, 3.5rem); margin: 0; padding: 0; list-style: none; }
+.tldr b { display: block; margin-bottom: 0.6rem; font-size: 1.125rem; font-weight: 600; color: #151515; }
+.tldr span { display: block; font-size: 1.0625rem; line-height: 1.65; color: #4b4a47; text-wrap: pretty; }
+.cs-summary .facts, .cs-summary .results { margin-top: clamp(2.2rem, 4vw, 3rem); padding-top: clamp(1.8rem, 3.2vw, 2.4rem); border-top: 1px solid var(--cs-line); }
 
-/* Facts: always the same 3 columns as the results above them. */
-.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem clamp(1.5rem, 3vw, 2.5rem); margin: 0; }
-.facts dt { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cs-muted); margin-bottom: 0.4rem; }
-.facts dd { margin: 0; font-size: 1rem; line-height: 1.5; color: #222; }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem clamp(1.5rem, 3vw, 2.5rem); margin: 0; }
+.facts.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.facts dt { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cs-muted); margin-bottom: 0.45rem; }
+.facts dd { margin: 0; font-size: 1.0625rem; line-height: 1.5; color: #222; }
 
 /* Results (count-up) */
 .results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); margin: 0; padding: 0; list-style: none; }
 .results .num {
-  display: block; font-size: clamp(2.8rem, 5.5vw, 4.6rem); line-height: 1; font-weight: 300;
+  display: block; font-size: clamp(2.8rem, 5.5vw, 4.8rem); line-height: 1; font-weight: 300;
   letter-spacing: -0.04em; color: #111; font-variant-numeric: tabular-nums; white-space: nowrap;
 }
 .results .lbl { display: block; margin-top: 0.7rem; font-size: 0.95rem; line-height: 1.45; color: var(--cs-muted); max-width: 17rem; }
 .results.ruled li { padding-top: 1.4rem; border-top: 1px solid var(--cs-line); }
 
 /* ───────────── Story sections ───────────── */
-.sec { padding-block: clamp(4rem, 8vw, 6.5rem); counter-increment: sec; }
-.sec + .sec { border-top: 1px solid var(--cs-line); }
-.cs-hero + .sec { margin-top: clamp(1.5rem, 4vw, 3rem); }
+.sec { counter-increment: sec; }
+.sec > .cs-wrap { padding-block: clamp(4rem, 8vw, 6.5rem); }
+/* Dividers run the content width only, never under the rail. */
+.sec > .cs-wrap::before, .cs-browse > .cs-wrap::before {
+  content: ''; display: block; height: 1px; background: var(--cs-line);
+  margin-top: calc(-1 * clamp(4rem, 8vw, 6.5rem)); margin-bottom: clamp(4rem, 8vw, 6.5rem);
+}
+.cs-hero + .sec > .cs-wrap { padding-top: clamp(4rem, 8vw, 6.5rem); }
 .sec-num {
   display: block; margin: 0 0 clamp(1.2rem, 2vw, 1.6rem);
   font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cs-muted);
@@ -94,10 +90,13 @@
 .sec-split .cs-h2 { font-size: clamp(1.6rem, 2.2vw, 2rem); }
 .sec-stack .sec-body { margin-top: clamp(2.2rem, 4.5vw, 3.5rem); }
 .sec-after { margin-top: clamp(2rem, 4vw, 3rem); }
-.sec-body > * + *, .sec-after > * + * { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.sec-body > * + *, .sec-after > * + * { margin-top: clamp(2.5rem, 4vw, 3.5rem); }
+
+/* Labels above visuals */
+.vis-label { display: block; margin: 0 0 0.9rem; font-size: 1rem; line-height: 1.35; font-weight: 600; letter-spacing: -0.005em; color: #1c1c1c; }
 
 /* Layout helpers */
-.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.2rem, 2.5vw, 2rem); }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.2vw, 1.75rem); }
 .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.8rem, 1.8vw, 1.4rem); }
 .grid-6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(0.6rem, 1.4vw, 1.1rem); }
@@ -120,11 +119,11 @@
 html.js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--ease-out) var(--rd, 0ms), transform 1.1s var(--ease-out) var(--rd, 0ms); }
 html.js [data-reveal].in { opacity: 1; transform: none; }
 
-/* ───────────── Browse projects (all five, current one marked) ───────────── */
-.cs-browse { margin-top: clamp(1rem, 3vw, 2rem); padding-block: clamp(3.5rem, 7vw, 5.5rem) clamp(4rem, 8vw, 6rem); border-top: 1px solid var(--cs-line); }
-.cs-browse .label { margin-bottom: clamp(1.4rem, 2.5vw, 2rem); }
+/* ───────────── Browse other case studies (current one faded) ───────────── */
+.cs-browse > .cs-wrap { padding-block: clamp(4rem, 8vw, 6.5rem) clamp(4.5rem, 9vw, 7rem); }
+.cs-browse .cs-h2 { margin-bottom: clamp(1.8rem, 3.5vw, 2.6rem); }
 .browse-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(0.9rem, 1.8vw, 1.5rem); margin: 0; padding: 0; list-style: none; }
-.browse-grid a { display: block; text-decoration: none; color: inherit; }
+.browse-grid a { display: block; text-decoration: none; color: inherit; transition: opacity 0.4s; }
 .browse-img { display: block; position: relative; overflow: hidden; aspect-ratio: 972 / 700; border-radius: 8px; background: var(--cs-ph); }
 .browse-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease-out); }
 .browse-img .ph { position: absolute; inset: 0; display: grid; place-items: center; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #a3a19c; background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(0, 0, 0, 0.025) 14px 15px), var(--cs-ph); }
@@ -132,29 +131,20 @@ html.js [data-reveal].in { opacity: 1; transform: none; }
 .browse-title .arrow { display: inline-block; opacity: 0; transform: translateX(-6px); transition: opacity 0.4s, transform 0.5s var(--ease-out); }
 .browse-tags { display: block; margin-top: 0.2rem; font-size: 0.8125rem; color: var(--cs-muted); }
 @media (hover: hover) {
-  .browse-grid a:hover .browse-img img { transform: scale(1.04); }
-  .browse-grid a:hover .arrow { opacity: 1; transform: none; }
+  .browse-grid a:not([aria-current]):hover .browse-img img { transform: scale(1.04); }
+  .browse-grid a:not([aria-current]):hover .arrow { opacity: 1; transform: none; }
 }
-.browse-grid a[aria-current='page'] .browse-img { box-shadow: 0 0 0 2px #1c1c1c; }
-.browse-grid a[aria-current='page'] .browse-tags { color: #1c1c1c; }
+.browse-grid a[aria-current='page'] { opacity: 0.35; }
+.browse-grid a[aria-current='page']:hover { opacity: 0.55; }
 
-/* Review label (test site only) */
-.review-tag {
-  position: fixed; left: 12px; bottom: 12px; z-index: 40; margin: 0;
-  padding: 0.4rem 0.7rem; border-radius: 6px; background: rgba(20, 20, 20, 0.82); color: #fff;
-  font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.04em; pointer-events: none;
-}
-
-/* ───────────── Rail nav: sections in the left margin, line fills as you read ───────────── */
+/* ───────────── Rail nav: its own column under the header name, line fills as you read ───────────── */
 .csnav ol { list-style: none; margin: 0; padding: 0; }
 .csnav a { text-decoration: none; color: inherit; }
 .csnav .n { font-variant-numeric: tabular-nums; }
 .csnav {
-  position: fixed; left: max(1.25rem, calc((100vw - 1200px) / 2 - 10.5rem)); top: 50%; z-index: 15;
-  max-width: 9.25rem; transform: translate(-12px, -50%); opacity: 0; pointer-events: none;
-  transition: opacity 0.5s var(--ease-out), transform 0.6s var(--ease-out);
+  position: fixed; left: calc(max(0px, (100vw - var(--page-max)) / 2) + var(--page-gutter)); top: 50%; z-index: 15;
+  width: 9.5rem; transform: translateY(-50%);
 }
-.csnav.show { opacity: 1; transform: translate(0, -50%); pointer-events: auto; }
 .csnav .csnav-list { position: relative; padding-left: 14px; }
 .csnav-list::before, .csnav-list::after {
   content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 2px; border-radius: 2px; background: #e4e3df;
@@ -167,28 +157,20 @@ html.js [data-reveal].in { opacity: 1; transform: none; }
 .csnav-progress { display: none; background: rgba(0, 0, 0, 0.06); }
 .csnav-progress span { display: block; height: 100%; background: #1c1c1c; transform-origin: left; transform: scaleX(0); }
 @media (max-width: 1239px) {
-  .csnav { left: 0; right: 0; top: 0; max-width: none; transform: none; opacity: 1; }
-  .csnav.show { transform: none; }
+  .csnav { left: 0; right: 0; top: 0; width: auto; transform: none; }
   .csnav-list { display: none; }
   .csnav-progress { display: block; position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 30; }
 }
 
 /* ───────────── Responsive ───────────── */
 @media (max-width: 900px) {
-  .sec-split .sec-grid, .grid-2, .grid-3, .pair, .pair.rev { grid-template-columns: 1fr; }
+  .sec-split .sec-grid, .grid-2, .grid-3, .pair, .pair.rev, .tldr { grid-template-columns: 1fr; }
   .sec-split .sec-head { max-width: none; }
-  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-4, .facts, .facts.n3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .facts { grid-template-columns: 1fr; gap: 1rem; }
   .pair > :last-child, .pair.rev > :first-child { width: 60%; }
   .pair.rev > :first-child { order: 2; }
-  .cs-summary { margin-inline: 0.5rem; }
-  .cs-summary .results { gap: 0.9rem; }
-  .cs-summary .results .num { font-size: clamp(1.7rem, 7.5vw, 2.4rem); }
-  .cs-summary .results .lbl { font-size: 0.8125rem; }
   .results { grid-template-columns: 1fr; gap: 1.6rem; }
-  .cs-summary .results { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .browse-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .prose p { font-size: 1.0625rem; }
-  .review-tag { display: none; }
 }
