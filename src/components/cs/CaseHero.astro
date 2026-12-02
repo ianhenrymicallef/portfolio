@@ -34,10 +34,10 @@ const { brand, logo, lede, media, tldr, facts, results } = Astro.props;
     </div>
     <div class="cs-summary">
       <span class="sec-num" data-reveal>00 — Summary</span>
-      {tldr && <ul class="tldr" data-stagger>{tldr.map((t) => <li><b>{t.k}</b><span>{t.v}</span></li>)}</ul>}
-      <dl class:list={['facts', { n3: facts.length === 3 }]} data-stagger>
+      <dl class="facts n3" data-stagger>
         {facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
       </dl>
+      {tldr && <ul class="tldr" data-stagger>{tldr.map((t) => <li><b>{t.k}</b><span>{t.v}</span></li>)}</ul>}
       {results && <Results items={results} />}
     </div>
   </div>
