@@ -23,7 +23,7 @@ const { face = true, title } = Astro.props;
           {moreTiles.map((tile, i) => <WorkTile tile={tile} index={tiles.length + i} />)}
         </div>
         <div class="load-more-row" data-more-row>
-          <button type="button" class="load-more" data-load-more>Load more work <span aria-hidden="true">↓</span></button>
+          <button type="button" class="load-more" data-load-more>Load more work</button>
         </div>
       </section>
       <About />
@@ -39,10 +39,10 @@ const { face = true, title } = Astro.props;
   .load-more-row[hidden] { display: none; }
   .load-more {
     display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 1.5rem; border: 0; border-radius: 999px;
-    background: #efeeeb; color: #3a3936; font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer;
+    background: #efeeeb; color: #77756f; font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer;
     transition: background 0.3s, color 0.3s;
   }
-  .load-more:hover { background: #e4e3df; color: #111; }
+  .load-more:hover { background: #e7e6e2; color: #3a3936; }
   .more-work.is-revealing > :global(*) { animation: more-in 0.9s var(--ease-out) both; }
   .more-work.is-revealing > :global(*:nth-child(2)) { animation-delay: 120ms; }
   @keyframes more-in { from { opacity: 0; transform: translateY(32px); } }
@@ -247,7 +247,9 @@ const { face = true, title } = Astro.props;
       if (!a || !target) return;
       e.preventDefault();
       const from = window.scrollY;
-      const to = target.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) * 16 || 62) + 1;
+      // Land on the headline itself (just under the header), so nothing above the section shows.
+      const head = target.querySelector<HTMLElement>('.headline') ?? target;
+      const to = head.getBoundingClientRect().top + window.scrollY - (document.querySelector<HTMLElement>('.site-header, header')?.offsetHeight ?? 62) - 32;
       if (reduce) { instant(to); return; }
       w.__loopPause = true;
       const dur = Math.min(1800, 700 + Math.abs(to - from) * 0.12);
