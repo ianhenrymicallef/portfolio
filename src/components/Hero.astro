@@ -59,7 +59,7 @@ const first = heroWords[0];
   /* No headshot in the hero (it moves to the About section): the sentence takes the full width. */
   .grid.noface { grid-template-columns: minmax(0, 1fr); --fs: clamp(1.75rem, calc(100cqi / 20.4), 6.25rem); }
   .grid.noface .copy { grid-column: 1; }
-  .sub a { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(0, 0, 0, 0.13); text-underline-offset: 0.2em; text-decoration-thickness: 1px; transition: color 0.25s, text-decoration-color 0.25s; }
+  .sub a { color: color-mix(in srgb, var(--color-sub) 70%, var(--color-ink)); font-weight: 500; text-decoration: underline; text-decoration-color: rgba(0, 0, 0, 0.13); text-underline-offset: 0.2em; text-decoration-thickness: 1px; transition: color 0.25s, text-decoration-color 0.25s; }
   .sub a:hover { color: var(--color-ink); text-decoration-color: rgba(0, 0, 0, 0.45); }
 
   /* Rotating word (built by the script: set > words > letters) */

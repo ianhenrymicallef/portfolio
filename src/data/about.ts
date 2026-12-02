@@ -3,17 +3,19 @@
   headline and principles are drafts for Ian to rewrite in his own words.
 */
 export const about = {
-  kicker: 'More about Ian',
+  kicker: 'About Ian',
   headline: 'I design products millions of people use every day, from first sketch to shipped code.',
-  now: ['Currently at Wells Fargo.', 'Based in New York City.'],
+  now: 'Currently at Wells Fargo. Based in New York City.',
   principles: [
     { t: 'Set a high bar, then build the team to meet it', d: 'Craft is a standard I hold myself to first, and one I mentor designers toward.' },
     { t: 'Bring clarity to ambiguity', d: 'Frame the problem, make the trade-offs visible and give teams a direction they can act on.' },
     { t: 'Speak every discipline’s language', d: 'Product, engineering, research and brand all shape the work. I bring them together around one plan.' },
     { t: 'Prototype in code to close the gap', d: 'AI-built prototypes let teams test real behavior early, so less is lost between concept and launch.' },
   ],
+  // From LinkedIn: the first paragraph split in two, so it reads as a lead plus two short notes.
   bio: [
-    "Versatility is the thread through my career. I've worked in small studios, global agencies and large enterprises, on products for dozens of Fortune 500 brands, moving between hands-on craft and leading teams. That range taught me to speak every discipline's language, across product, engineering, research and brand, and to bring people together around a clear direction.",
+    "Versatility is the thread through my career. I've worked in small studios, global agencies and large enterprises, on products for dozens of Fortune 500 brands, moving between hands-on craft and leading teams.",
+    "That range taught me to speak every discipline's language, across product, engineering, research and brand, and to bring people together around a clear direction.",
     "Today I'm focused on what's changing in design: prototyping in code with AI, deeper systems thinking and closing the gap between concept and shipped product.",
   ],
   // Brands designed for. a = logo width / height, used to size every mark to a similar optical weight.
