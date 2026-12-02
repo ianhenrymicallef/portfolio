@@ -34,7 +34,7 @@
 .cs-brand .name { display: block; font-size: clamp(2.2rem, 4vw, 3.5rem); line-height: 1; font-weight: 600; letter-spacing: -0.03em; color: #1c1c1c; }
 .cs-lede {
   margin: clamp(1.5rem, 2.6vw, 2.25rem) 0 0; max-width: 30em;
-  font-size: clamp(1.85rem, 3.3vw, 3.25rem); line-height: 1.14; font-weight: 300; letter-spacing: -0.03em; color: #1c1c1c; text-wrap: balance;
+  font-size: clamp(1.85rem, 3.3vw, 3.25rem); line-height: 1.14; font-weight: 400; letter-spacing: -0.03em; color: #1c1c1c; text-wrap: balance;
 }
 .cs-hero-media { margin-top: clamp(2rem, 4vw, 3.5rem); }
 
