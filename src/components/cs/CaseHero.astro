@@ -1,7 +1,7 @@
 ---
 /*
-  Case-study hero + Summary: the brand in big Lora, a lede of two lines at
-  most, the big hero visual, then the Summary: problem / what I did /
+  Case-study hero + Summary: the brand's logo, a headline-sized lede, the big
+  hero visual, then the Summary: problem / what I did /
   outcome, key facts, and count-up results.
 */
 import Media from './Media.astro';
@@ -10,18 +10,23 @@ import Results from './Results.astro';
 interface Result { value: number; prefix?: string; suffix?: string; decimals?: number; label: string; }
 interface Props {
   brand: string;
+  logo?: { src: string; h: string };  /* the brand's logo file + its display height */
   lede: string;
   media: { src?: string; label?: string; w?: number; h?: number };
   tldr?: { k: string; v: string }[];
   facts: { k: string; v: string }[];
   results?: Result[];
 }
-const { brand, lede, media, tldr, facts, results } = Astro.props;
+const { brand, logo, lede, media, tldr, facts, results } = Astro.props;
 ---
 <header class="cs-hero" id="summary" data-section data-label="Summary">
   <div class="cs-wrap">
     <div data-stagger>
-      <h1 class="cs-brand">{brand}</h1>
+      <h1 class="cs-brand">
+        {logo
+          ? <img src={logo.src} alt={brand} style={`--logo-h:${logo.h}`} />
+          : <span class="name">{brand}</span>}
+      </h1>
       <p class="cs-lede">{lede}</p>
     </div>
     <div class="cs-hero-media">

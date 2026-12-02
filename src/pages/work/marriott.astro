@@ -23,7 +23,8 @@ const results = [
 <CaseLayout slug="marriott" title="Marriott">
   <CaseHero
     brand="Marriott"
-    lede="One digital ecosystem for 30 hotel brands: booking flows, a mobile app, third-party sites and hotel templates, built on a library of 100+ components."
+    logo={{ src: '/logos/marriott.svg', h: 'clamp(3.5rem, 5vw, 4.75rem)' }}
+    lede="One digital ecosystem for 30 hotel brands, built on a shared library of 100+ components."
     media={{ src: m('00-7.mp4'), w: 1440, h: 800 }}
     tldr={[
       { k: 'Problem', v: "Marriott's 30 brands needed one digital ecosystem that still let each brand look and feel like itself." },
@@ -48,11 +49,11 @@ const results = [
   </Sec>
 
   <Sec id="scope" label="Scope" kicker="What we built" title="One ecosystem, four surfaces.">
-    <div class="cards" data-stagger>
-      <div class="card"><span class="k">Mobile app</span><p>Every brand's visual style, in real time, in one app.</p></div>
-      <div class="card"><span class="k">Booking flow</span><p>Search to reservation, with room for each brand's identity.</p></div>
-      <div class="card"><span class="k">Hotel templates</span><p>Four flexible templates any hotel can use.</p></div>
-      <div class="card"><span class="k">Component library</span><p>100+ components shared across every surface.</p></div>
+    <div class="cards t-thumb" data-stagger>
+      <div class="card"><span class="thumb"><img src={m('05-04-1.webp')} alt="" loading="lazy" decoding="async" /></span><span class="body"><span class="k">Mobile app</span><p>Every brand's visual style, in real time, in one app.</p></span></div>
+      <div class="card"><span class="thumb"><img src={m('23-1-5-1-room-selection-desktop.webp')} alt="" loading="lazy" decoding="async" /></span><span class="body"><span class="k">Booking flow</span><p>Search to reservation, with room for each brand's identity.</p></span></div>
+      <div class="card"><span class="thumb"><img src={m('29-moxy-landing-desktop-1-scaled.webp')} alt="" loading="lazy" decoding="async" /></span><span class="body"><span class="k">Hotel templates</span><p>Four flexible templates any hotel can use.</p></span></div>
+      <div class="card"><span class="thumb"><img src={m('32-artboard.webp')} alt="" loading="lazy" decoding="async" /></span><span class="body"><span class="k">Component library</span><p>100+ components shared across every surface.</p></span></div>
     </div>
   </Sec>
 
@@ -125,7 +126,7 @@ const results = [
   </Sec>
 
   <Sec id="learnings" label="Learnings" title="What I'd carry forward.">
-    <div class="cards" data-stagger>
+    <div class="cards t-elevated" data-stagger>
       <div class="card"><h3>Lorem ipsum dolor</h3><p>{L}</p></div>
       <div class="card"><h3>Consectetur adipiscing</h3><p>{L}</p></div>
       <div class="card"><h3>Sed do eiusmod</h3><p>{L}</p></div>

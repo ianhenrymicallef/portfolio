@@ -2,7 +2,7 @@
 /* 3-up results row. Numbers count up when scrolled into view. */
 interface Result { value: number; prefix?: string; suffix?: string; decimals?: number; label: string; }
 interface Props { items: Result[]; ruled?: boolean; class?: string; }
-const { items, ruled = true, class: cls } = Astro.props;
+const { items, ruled = false, class: cls } = Astro.props;
 ---
 <ul class:list={['results', { ruled }, cls]} data-stagger>
   {items.map((r) => (

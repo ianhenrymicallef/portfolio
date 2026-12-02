@@ -1,0 +1,84 @@
+---
+/*
+  Homepage About section, after the last case study (and inside the loop, so
+  it comes round once per cycle). Big headline, then two cascading rows:
+  status + contact beside what Ian believes, then the brand wall beside two
+  paragraphs from his LinkedIn About. "about him" in the hero glides here.
+*/
+import { about } from '../data/about';
+import { site } from '../data/site';
+const sized = about.brands.map((b) => ({ ...b, h: 3.5 * Math.pow(b.a, -0.5) }));
+---
+<section class="wrap about" id="about" data-about aria-label="More about Ian">
+  <span class="k ab-r">{about.kicker}</span>
+  <h2 class="headline ab-r" style="--rd:80ms">{about.headline}</h2>
+
+  <div class="row one">
+    <div class="now ab-r">
+      {about.now.map((l) => <p>{l}</p>)}
+      <div class="cta">
+        <a class="ab-btn solid" href={site.linkedin} target="_blank" rel="noopener">Connect on LinkedIn <span class="arr">→</span></a>
+        <button type="button" class="ab-btn" data-open-contact>Get in touch</button>
+      </div>
+    </div>
+    <div class="believe ab-r" style="--rd:120ms">
+      <span class="k">What I believe</span>
+      <ol>
+        {about.principles.map((p, i) => (
+          <li><span class="n">{String(i + 1).padStart(2, '0')}</span><div><b>{p.t}</b><span>{p.d}</span></div></li>
+        ))}
+      </ol>
+    </div>
+  </div>
+
+  <div class="row two">
+    <div class="brands ab-r">
+      <span class="k">Brands designed for</span>
+      <ul>
+        {sized.map((b) => (
+          <li><img src={b.src} alt={b.name} title={b.name} loading="lazy" decoding="async" style={`--h:${b.h.toFixed(2)}rem`} /></li>
+        ))}
+      </ul>
+    </div>
+    <div class="bio ab-r" style="--rd:120ms">
+      {about.bio.map((p) => <p>{p}</p>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .about { padding-top: clamp(6rem, 11vw, 10rem); }
+  .k { display: block; margin-bottom: 1.4rem; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8d8b86; }
+  .headline { margin: 0; max-width: 17em; font-size: clamp(2.5rem, 5.2vw, 5.75rem); line-height: 1.04; font-weight: 300; letter-spacing: -0.045em; color: #151515; text-wrap: balance; }
+
+  .row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1.5rem, 3vw, 3rem); }
+  .one { margin-top: clamp(3.5rem, 7vw, 6rem); align-items: start; }
+  .now { grid-column: 1 / span 6; }
+  .now p { margin: 0; font-size: clamp(1.25rem, 1.8vw, 1.6rem); line-height: 1.35; letter-spacing: -0.015em; color: #2a2927; }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .believe { grid-column: 7 / span 6; margin-top: clamp(3rem, 8vw, 7rem); }
+  .believe ol { margin: 0; padding: 0; list-style: none; }
+  .believe li { display: grid; grid-template-columns: 3.25rem 1fr; padding: 1.4rem 0; border-top: 1px solid #e4e3df; }
+  .believe li:last-child { border-bottom: 1px solid #e4e3df; }
+  .believe .n { font-size: 0.875rem; font-weight: 600; color: #a3a19c; padding-top: 0.35rem; }
+  .believe b { display: block; font-size: clamp(1.25rem, 1.8vw, 1.6rem); line-height: 1.25; font-weight: 500; letter-spacing: -0.02em; color: #151515; }
+  .believe span:not(.n) { display: block; margin-top: 0.45rem; font-size: 1rem; line-height: 1.6; color: #6b6964; }
+
+  .two { margin-top: clamp(4rem, 8vw, 7rem); align-items: end; }
+  .brands { grid-column: 1 / span 7; }
+  .brands ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px solid #e4e3df; border-left: 1px solid #e4e3df; }
+  .brands li { display: grid; place-items: center; aspect-ratio: 1; border-right: 1px solid #e4e3df; border-bottom: 1px solid #e4e3df; transition: background 0.4s; }
+  .brands li:hover { background: #f4f4f2; }
+  .brands img { display: block; width: auto; height: var(--h); max-width: 78%; object-fit: contain; transition: transform 0.6s var(--ease-out); }
+  .brands li:hover img { transform: scale(1.06); }
+  .bio { grid-column: 9 / span 4; padding-bottom: 0.5rem; }
+  .bio p { margin: 0 0 1.2rem; font-size: 1.125rem; line-height: 1.7; color: #4b4a47; text-wrap: pretty; }
+  .bio p:last-child { margin: 0; }
+
+  @media (max-width: 900px) {
+    .now, .believe, .brands, .bio { grid-column: 1 / -1; }
+    .believe { margin-top: 3.5rem; }
+    .bio { margin-top: 3rem; }
+    .brands img { height: calc(var(--h) * 0.6); }
+  }
+</style>

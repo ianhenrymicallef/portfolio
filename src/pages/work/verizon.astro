@@ -15,7 +15,8 @@ const results = [
 <CaseLayout slug="verizon" title="Verizon">
   <CaseHero
     brand="Verizon"
-    lede="Led seven designers across Verizon's Loyalty, Visa Card and Fios programs, building the loyalty features and card experience that kept people coming back to the app."
+    logo={{ src: '/logos/verizon.svg', h: 'clamp(1.8rem, 2.6vw, 2.5rem)' }}
+    lede="Loyalty features and a redesigned card dashboard that kept Verizon customers coming back."
     media={{ src: c('00-scsdfreen-recording-2022-12-28-at-12-44-52-pm-1.mp4'), w: 1600, h: 904 }}
     tldr={[
       { k: 'Problem', v: 'Lorem ipsum: the problem in one line, to write together.' },
@@ -33,7 +34,7 @@ const results = [
 
   <Sec id="challenge" label="Challenge" title="Three programs, one goal: give people a reason to come back.">
     <p slot="text">Lorem ipsum: the problem in a sentence or two, to write together.</p>
-    <div class="cards" data-stagger>
+    <div class="cards t-tint" style="--tint:#d52b1e" data-stagger>
       <div class="card"><span class="k">Loyalty</span><p>Rewards and gamified features in the Verizon app.</p></div>
       <div class="card"><span class="k">Visa Card</span><p>The card dashboard: activity, rewards, offers and support.</p></div>
       <div class="card"><span class="k">Fios</span><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
@@ -58,11 +59,11 @@ const results = [
 
   <Sec id="process" label="Process" title="Even an onboarding modal went through the full process.">
     <p slot="text">Requirements gathering, product strategy and UX/UI sprints, with creative briefs, OKR definition, competitive research and FigJam/Miro brainstorms.</p>
-    <div class="cards" data-stagger>
-      <div class="card"><span class="k">1 · Brief</span><p>Requirements, OKRs and the creative brief.</p></div>
-      <div class="card"><span class="k">2 · Research</span><p>Landscape and competitive analysis.</p></div>
-      <div class="card"><span class="k">3 · Ideate</span><p>FigJam and Miro brainstorms.</p></div>
-      <div class="card"><span class="k">4 · Sprint</span><p>UX/UI sprints to a tested execution.</p></div>
+    <div class="cards t-steps" data-stagger>
+      <div class="card"><span class="k">Brief</span><p>Requirements, OKRs and the creative brief.</p></div>
+      <div class="card"><span class="k">Research</span><p>Landscape and competitive analysis.</p></div>
+      <div class="card"><span class="k">Ideate</span><p>FigJam and Miro brainstorms.</p></div>
+      <div class="card"><span class="k">Sprint</span><p>UX/UI sprints to a tested execution.</p></div>
     </div>
     <div class="grid-3" data-stagger>
       <Media src={c('10-image9.mp4')} w={760} h={514} frame="soft" />
@@ -101,7 +102,7 @@ const results = [
   </Sec>
 
   <Sec id="learnings" label="Learnings" title="What I'd carry forward.">
-    <div class="cards" data-stagger>
+    <div class="cards t-outline" data-stagger>
       <div class="card"><h3>Lorem ipsum dolor</h3><p>{L}</p></div>
       <div class="card"><h3>Consectetur adipiscing</h3><p>{L}</p></div>
       <div class="card"><h3>Sed do eiusmod</h3><p>{L}</p></div>

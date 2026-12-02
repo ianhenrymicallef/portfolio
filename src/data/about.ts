@@ -1,0 +1,38 @@
+/*
+  Homepage About section. Paragraphs are from Ian's LinkedIn About; the
+  headline and principles are drafts for Ian to rewrite in his own words.
+*/
+export const about = {
+  kicker: 'More about Ian',
+  headline: 'I design products millions of people use every day, from first sketch to shipped code.',
+  now: ['Currently leading design at Wells Fargo.', 'Based in New York City.'],
+  principles: [
+    { t: 'Set a high bar, then build the team to meet it', d: 'Craft is a standard I hold myself to first, and one I mentor designers toward.' },
+    { t: 'Bring clarity to ambiguity', d: 'Frame the problem, make the trade-offs visible and give teams a direction they can act on.' },
+    { t: 'Speak every discipline’s language', d: 'Product, engineering, research and brand all shape the work. I bring them together around one plan.' },
+    { t: 'Prototype in code to close the gap', d: 'AI-built prototypes let teams test real behavior early, so less is lost between concept and launch.' },
+  ],
+  bio: [
+    "Versatility is the thread through my career. I've worked in small studios, global agencies and large enterprises, on products for dozens of Fortune 500 brands, moving between hands-on craft and leading teams. That range taught me to speak every discipline's language, across product, engineering, research and brand, and to bring people together around a clear direction.",
+    "Today I'm focused on what's changing in design: prototyping in code with AI, deeper systems thinking and closing the gap between concept and shipped product.",
+  ],
+  // Brands designed for. a = logo width / height, used to size every mark to a similar optical weight.
+  brands: [
+    { name: 'Wells Fargo', src: '/logos/wellsfargo.svg', a: 0.98 },
+    { name: 'Samsung', src: '/logos/samsung.svg', a: 6.48 },
+    { name: 'Netflix', src: '/logos/netflix.svg', a: 3.71 },
+    { name: 'Google', src: '/logos/google.svg', a: 3.05 },
+    { name: 'Verizon', src: '/logos/verizon.svg', a: 4.51 },
+    { name: 'Marriott', src: '/logos/marriott.svg', a: 1.27 },
+    { name: 'HBO', src: '/logos/hbo.svg', a: 2.43 },
+    { name: 'Cartier', src: '/logos/cartier.svg', a: 3.43 },
+    { name: 'PlayStation', src: '/logos/playstation.svg', a: 1.28 },
+    { name: 'Facebook', src: '/logos/facebook.svg', a: 1 },
+    { name: 'Uber', src: '/logos/uber.svg', a: 2.98 },
+    { name: 'Discovery Channel', src: '/logos/discovery.webp', a: 4.0 },
+    { name: 'Condé Nast', src: '/logos/condenast.svg', a: 6.51 },
+    { name: 'Sony Music', src: '/logos/sonymusic.webp', a: 1.07 },
+    { name: 'Harvard', src: '/logos/harvard.webp', a: 3.64 },
+    { name: 'Sunrun', src: '/logos/sunrun.svg', a: 5.29 },
+  ],
+};

@@ -1,17 +1,21 @@
 ---
 import { heroWords } from '../data/home';
+interface Props { face?: boolean; aboutLink?: boolean; }
+const { face = true, aboutLink = false } = Astro.props;
 const first = heroWords[0];
 ---
 <section class="hero wrap">
-  <div class="grid">
+  <div class:list={["grid", { noface: !face }]}>
     <div class="copy">
       <h1 data-load style="--d:300ms">
         <span class="visually-hidden">Ian is a hands-on {first} with 14 years across top global brands.</span>
         <span aria-hidden="true">Ian is a hands-on<br class="br-mob" /> <span class="rotator" data-rotator data-words={JSON.stringify(heroWords)}>{first}</span><br class="br-desk" /><span class="with-desk">with</span> 14&nbsp;years across top global brands.</span>
       </h1>
-      <p class="sub" data-load style="--d:400ms">Explore a selection of projects and case studies below.</p>
+      {aboutLink
+        ? <p class="sub" data-load style="--d:400ms">Explore past projects and more <a href="#about" data-to-about>about him</a> below.</p>
+        : <p class="sub" data-load style="--d:400ms">Explore a selection of projects and case studies below.</p>}
     </div>
-    <span class="face" data-load="face" style="--d:200ms"><img src="/media/headshot.webp" width="380" height="380" alt="Ian Micallef" decoding="async" fetchpriority="high" /></span>
+    {face && <span class="face" data-load="face" style="--d:200ms"><img src="/media/headshot.webp" width="380" height="380" alt="Ian Micallef" decoding="async" fetchpriority="high" /></span>}
   </div>
 </section>
 
@@ -51,6 +55,12 @@ const first = heroWords[0];
     letter-spacing: -0.0125em;
     color: var(--color-sub);
   }
+
+  /* No headshot in the hero (it moves to the About section): the sentence takes the full width. */
+  .grid.noface { grid-template-columns: minmax(0, 1fr); --fs: clamp(1.75rem, calc(100cqi / 20.4), 6.25rem); }
+  .grid.noface .copy { grid-column: 1; }
+  .sub a { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(0, 0, 0, 0.13); text-underline-offset: 0.2em; text-decoration-thickness: 1px; transition: color 0.25s, text-decoration-color 0.25s; }
+  .sub a:hover { color: var(--color-ink); text-decoration-color: rgba(0, 0, 0, 0.45); }
 
   /* Rotating word (built by the script: set > words > letters) */
   .rotator {

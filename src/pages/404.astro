@@ -1,71 +1,41 @@
 ---
+/* 404: centred on the page, with the same five case studies as the bottom of every case study. */
 import Base from '../layouts/Base.astro';
 import { tiles } from '../data/home';
+import '../styles/cs.css';
 ---
 <Base title="Page not found" noindex>
   <section class="wrap lost">
     <p class="code" aria-hidden="true">404</p>
-    <h1>This page took a different career path.</h1>
-    <p class="sub">The link may be old or mistyped. The good stuff is right here:</p>
-    <ul class="list">
-      {tiles.map((t, i) => (
+    <h1>That link may be old or misspelled.</h1>
+    <p class="sub">Are you looking for one of these? Or <a href="/">back</a> to homepage.</p>
+    <ul class="browse-grid">
+      {tiles.map((t) => (
         <li>
           <a href={`/work/${t.slug}`}>
-            <span class="n">{String(i + 1).padStart(2, '0')}</span>
-            <span class="t">{t.title}</span>
-            <span class="arrow" aria-hidden="true">→</span>
+            <span class="browse-img">
+              {t.media
+                ? <img src={`/cs/thumbs/${t.slug}.webp`} alt="" width="800" height="576" decoding="async" />
+                : <span class="ph">{t.title}</span>}
+            </span>
+            <span class="browse-title">{t.title} <span class="arrow" aria-hidden="true">→</span></span>
+            <span class="browse-tags">{t.tags.slice(0, 2).join(', ')}</span>
           </a>
         </li>
       ))}
     </ul>
-    <a class="home" href="/">Back to the homepage</a>
   </section>
 </Base>
 
 <style>
-  .lost { padding-block: clamp(4rem, 12vh, 8rem) 6rem; }
-  .code {
-    margin: 0;
-    font-size: clamp(5rem, 14vw, 11rem);
-    line-height: 0.8;
-    font-weight: 650;
-    letter-spacing: -0.04em;
-    color: var(--color-number);
+  .lost {
+    min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding-block: calc(var(--header-h) + 3rem) 4rem; text-align: center;
   }
-  h1 {
-    position: relative;
-    margin: -0.55em 0 0;
-    padding-left: 0.08em;
-    font-size: clamp(2rem, 4.2vw, 3.5rem);
-    line-height: 1.2;
-    font-weight: 400;
-    letter-spacing: -0.028em;
-    color: var(--color-hero);
-    text-wrap: balance;
-  }
-  .sub { margin: 1.5rem 0 2.5rem; font-size: 1.25rem; color: var(--color-sub); }
-  .list { list-style: none; margin: 0 0 3rem; padding: 0; border-top: 1px solid var(--color-line); max-width: 46rem; }
-  .list a {
-    display: flex; align-items: baseline; gap: 1.25rem;
-    padding: 1.1rem 0;
-    border-bottom: 1px solid var(--color-line);
-    color: var(--color-title);
-    text-decoration: none;
-  }
-  .n { font-size: 0.875rem; font-weight: 600; letter-spacing: 0.1em; color: var(--color-tag); }
-  .t { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 300; transition: transform 0.5s var(--ease-out); }
-  .arrow { margin-left: auto; opacity: 0; transform: translateX(-10px); transition: opacity 0.3s, transform 0.5s var(--ease-out); }
-  .list a:hover .t { transform: translateX(12px); }
-  .list a:hover .arrow { opacity: 1; transform: none; }
-  .home {
-    display: inline-block;
-    padding: 0.8rem 1.4rem;
-    border-radius: 999px;
-    background: var(--cta-bg);
-    color: var(--cta-fg);
-    font-weight: 600;
-    text-decoration: none;
-    transition: background 0.2s;
-  }
-  .home:hover { background: var(--cta-bg-hover); }
+  .code { margin: 0; font-size: clamp(4.5rem, 11vw, 8.5rem); line-height: 0.9; font-weight: 650; letter-spacing: -0.04em; color: var(--color-number); }
+  h1 { margin: 1.25rem 0 0; font-size: clamp(1.9rem, 3.6vw, 3.1rem); line-height: 1.15; font-weight: 400; letter-spacing: -0.028em; color: var(--color-hero); text-wrap: balance; }
+  .sub { margin: 1rem 0 clamp(2.5rem, 5vw, 3.5rem); font-size: 1.25rem; color: var(--color-sub); }
+  .sub a { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(0, 0, 0, 0.13); text-underline-offset: 0.2em; text-decoration-thickness: 1px; transition: color 0.25s, text-decoration-color 0.25s; }
+  .sub a:hover { color: var(--color-ink); text-decoration-color: rgba(0, 0, 0, 0.45); }
+  .browse-grid { width: 100%; max-width: 1200px; text-align: left; }
 </style>
