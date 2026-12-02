@@ -184,7 +184,7 @@ html.js [data-reveal].in { opacity: 1; transform: none; }
 }
 .browse-grid a[aria-current='page'] .browse-img img { filter: grayscale(1); }
 .browse-grid a[aria-current='page'] .browse-img { box-shadow: 0 0 0 1px #e4e3df; }
-.browse-grid a[aria-current='page'] .browse-title, .browse-grid a[aria-current='page'] .browse-tags { opacity: 0.45; }
+.browse-grid a[aria-current='page'] { opacity: 0.4; }
 @media (hover: hover) { .browse-grid a:not([aria-current]):hover .browse-img { box-shadow: 0 0 0 1px #dcdbd7, 0 18px 36px -10px rgba(0, 0, 0, 0.18); } }
 
 /* ───────────── Rail nav: its own column under the header name, line fills as you read ───────────── */
@@ -224,3 +224,6 @@ html.js [data-reveal].in { opacity: 1; transform: none; }
   .browse-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .prose p { font-size: 1.0625rem; }
 }
+
+/* Summary with facts only (BBH, Trestique): no divider straight under the label. */
+.cs-summary .sec-num + .facts { margin-top: 0; padding-top: 0; border-top: 0; }
