@@ -7,7 +7,7 @@ import Base from '../layouts/Base.astro';
 import Hero from './Hero.astro';
 import WorkTile from './WorkTile.astro';
 import About from './About.astro';
-import { tiles } from '../data/home';
+import { tiles, moreTiles } from '../data/home';
 interface Props { face?: boolean; title?: string; }
 const { face = true, title } = Astro.props;
 
@@ -19,6 +19,12 @@ const { face = true, title } = Astro.props;
       <Hero face={face} aboutLink />
       <section class="wrap work" aria-label="Selected work">
         {tiles.map((tile, i) => <WorkTile tile={tile} index={i} />)}
+        <div class="more-work" data-more hidden>
+          {moreTiles.map((tile, i) => <WorkTile tile={tile} index={tiles.length + i} />)}
+        </div>
+        <div class="load-more-row" data-more-row>
+          <button type="button" class="load-more" data-load-more>Load more work <span aria-hidden="true">↓</span></button>
+        </div>
       </section>
       <About />
       <!-- Seam: the page has no ends. Past this line it continues from the top. -->
@@ -28,19 +34,36 @@ const { face = true, title } = Astro.props;
 </Base>
 
 <style>
+  /* Load more work: a quiet light-grey button under the last case study. */
+  .load-more-row { display: flex; justify-content: center; padding-top: 0.5rem; }
+  .load-more-row[hidden] { display: none; }
+  .load-more {
+    display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 1.5rem; border: 0; border-radius: 999px;
+    background: #efeeeb; color: #3a3936; font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+  }
+  .load-more:hover { background: #e4e3df; color: #111; }
+  .more-work.is-revealing > :global(*) { animation: more-in 0.9s var(--ease-out) both; }
+  .more-work.is-revealing > :global(*:nth-child(2)) { animation-delay: 120ms; }
+  @keyframes more-in { from { opacity: 0; transform: translateY(32px); } }
+
   .work { padding-bottom: 0; }
   /* Extra room around the seam: doubles the space above and below the line. */
   /*
     Desktop: the line sits exactly where the page "starts", so the page loads
     with the line just above the hero and the gaps above and below it match.
   */
-  .seam { padding-top: 6.25rem; padding-bottom: 0; }
-  .seam hr { margin: 0; border: 0; border-top: 1px solid var(--color-seam); }
+  .seam { padding-top: 14rem; padding-bottom: 0; }
+  /* A page-break mark: a thin zigzag instead of a straight rule. */
+  .seam hr {
+    height: 8px; margin: 0; border: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M0 6.5 L7 1.5 L14 6.5' fill='none' stroke='%23d4d3cf' stroke-width='1.1' stroke-linejoin='miter'/%3E%3C/svg%3E") repeat-x left center / 14px 8px;
+  }
   @media (max-width: 760px) {
     /* Seam sits midway between the last tile's tags and the headshot below. */
     /* Half the earlier spacing: ~78px above and below the line. */
     .work { padding-bottom: 0; }
-    .seam { padding-top: 2.1rem; padding-bottom: 0; margin-bottom: -0.5rem; }
+    .seam { padding-top: 6.85rem; padding-bottom: 0; margin-bottom: -0.5rem; }
   }
 </style>
 
@@ -97,7 +120,8 @@ const { face = true, title } = Astro.props;
     put that same spot back at the same place on screen.
   */
   const blocksOf = (root: HTMLElement) =>
-    [root.querySelector<HTMLElement>('.hero')!, ...root.querySelectorAll<HTMLElement>('[data-tile]'), root.querySelector<HTMLElement>('[data-about]'), root.querySelector<HTMLElement>('.seam')!].filter(Boolean) as HTMLElement[];
+    [root.querySelector<HTMLElement>('.hero')!, ...root.querySelectorAll<HTMLElement>('[data-tile]'), root.querySelector<HTMLElement>('[data-more-row]'), root.querySelector<HTMLElement>('[data-about]'), root.querySelector<HTMLElement>('.seam')!]
+      .filter((b): b is HTMLElement => !!b && b.getClientRects().length > 0);   // skip hidden ones
   const copies = [before, original, after];
   let anchor = { index: 0, offset: 0, screenY: 0 };
   let adjusting = false;
@@ -187,6 +211,29 @@ const { face = true, title } = Astro.props;
   }, { passive: true });
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /*
+    "Load more work": reveals the two earlier case studies under the last
+    tile, in every copy of the loop, and removes the button. The page stays
+    put (resize anchoring keeps the reader's spot).
+  */
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest('[data-load-more]');
+    if (!btn) return;
+    const copy = btn.closest<HTMLElement>('.loop-content')!;
+    const y0 = btn.closest<HTMLElement>('[data-more-row]')!.getBoundingClientRect().top;
+    w.__loopPause = true;   // hold resize anchoring while the layout changes
+    document.querySelectorAll<HTMLElement>('[data-more]').forEach((m) => { m.hidden = false; m.classList.add('is-revealing'); });
+    document.querySelectorAll<HTMLElement>('[data-more-row]').forEach((r) => { r.hidden = true; });
+    requestAnimationFrame(() => {
+      measure();
+      // The first new tile takes the button's place on screen.
+      const y1 = copy.querySelector<HTMLElement>('[data-more]')!.getBoundingClientRect().top;
+      instant(window.scrollY + (y1 - y0));
+      requestAnimationFrame(() => { w.__loopPause = false; remember(); });
+    });
+    copy.querySelector<HTMLElement>('[data-more] [data-tile] a')?.focus({ preventScroll: true });
+  });
 
   /*
     About section (after the last case study). "about him" in the hero glides

@@ -9,6 +9,7 @@ export interface Tile {
   blurb: string;
   tags: string[];
   media: { name: string; width: number; height: number } | null;
+  image?: string;  /* a still image instead of a video (shown 16:9) */
 }
 
 export const tiles: Tile[] = [
@@ -51,6 +52,26 @@ export const tiles: Tile[] = [
       'Built a comprehensive digital ecosystem to support 30 Marriott brands along with booking flows, third-party sites, a mobile application, and more.',
     tags: ['Mobile App', 'User Interface', 'Branding'],
     media: { name: 'marriott', width: 1280, height: 712 },
+  },
+];
+
+/* Earlier work: hidden behind "Load more work" under the last tile. */
+export const moreTiles: Tile[] = [
+  {
+    slug: 'bbh',
+    title: 'BBH Global',
+    blurb: 'Built a global website and visual design system for the ad agency Bartle Bogle Hegarty.',
+    tags: ['Web', 'Design Systems', 'Motion'],
+    media: null,
+    image: '/cs/bbh/00-bbh.webp',
+  },
+  {
+    slug: 'trestique',
+    title: 'TrèStiQue',
+    blurb: "A comprehensive redesign of a beauty brand's online platform and visual branding.",
+    tags: ['E-commerce', 'Visual Design'],
+    media: null,
+    image: '/cs/trestique/00-artboardtres.webp',
   },
 ];
 

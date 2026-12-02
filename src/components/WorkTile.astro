@@ -17,7 +17,9 @@ const href = `/work/${tile.slug}`;
   </div>
   <a class="media" href={href} tabindex="-1" aria-hidden="true" data-media>
     <div class="frame">
-      {tile.media ? (
+      {tile.image ? (
+        <img class="still" src={tile.image} alt="" width="1600" height="900" loading="lazy" decoding="async" />
+      ) : tile.media ? (
         <video
           data-autoplay
           muted
@@ -119,6 +121,7 @@ const href = `/work/${tile.slug}`;
   .frame { position: relative; overflow: hidden; border-radius: var(--radius); }
   .frame video { width: 100%; height: auto; }
   .placeholder { aspect-ratio: 16 / 9; background: var(--color-placeholder); }
+  .still { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
   .sheen { display: none; }   /* mouse-only, switched on below */
 
   .text > * { transition: transform 0.8s var(--ease-out); }
