@@ -17,9 +17,11 @@ const href = `/work/${tile.slug}`;
       <form class="cta-row unlock" data-unlock action={href} method="post" novalidate>
         <span class="pw-wrap">
           <input class="pw" type="password" name="password" placeholder="Enter password..." aria-label={`Password for the ${tile.title} case study`} autocomplete="current-password" />
+          <button class="pw-go" type="submit" disabled aria-label="Unlock the case study"><span aria-hidden="true">→</span></button>
           <svg class="pw-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" /><path d="M7 12.4l3.2 3.2L17 8.8" /></svg>
+          <span class="pw-label" aria-hidden="true">View case study <span class="arrow">→</span></span>
         </span>
-        <button class="cta" type="submit" disabled>View case study <span class="arrow" aria-hidden="true">→</span></button>
+        <a class="cta pw-cta" href={href}>View case study <span class="arrow" aria-hidden="true">→</span></a>
         <span class="pw-err" role="status" aria-live="polite"></span>
       </form>
     ) : (
@@ -52,29 +54,50 @@ const href = `/work/${tile.slug}`;
 </article>
 
 <style>
-  /* Password-protected tile (Wells Fargo): field + button, button greyed until something is typed. */
+  /*
+    Password-protected tile (Wells Fargo): one pill-shaped field with a small arrow inside.
+    Right password: the arrow becomes a green check, then the whole field morphs into the
+    dark "View case study" button (narrows to its width, fills dark, swaps its text).
+  */
   .unlock { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
-  .pw {
-    width: 11.5rem; padding: 0.72rem 1.15rem; border: 1px solid #d6d5d1; border-radius: 999px; background: #fff;
-    font: inherit; font-size: 0.9375rem; color: var(--color-ink); outline: none; transition: border-color 0.25s;
+  .pw-wrap {
+    position: relative; display: inline-flex; align-items: center; width: 14rem; height: 2.4rem;
+    border: 1px solid #d6d5d1; border-radius: 999px; background: #fff; overflow: hidden;
+    transition: width 0.6s var(--ease-out), background 0.45s var(--ease-out), border-color 0.3s;
   }
-  .pw:focus { border-color: #1c1c1c; }
-  /* Success: a green check draws in on the right of the field, then the field folds away
-     and the dark "View case study" button is all that's left. */
-  .pw-wrap { position: relative; display: inline-flex; width: 11.5rem; transition: width 0.6s var(--ease-out), opacity 0.45s var(--ease-out), margin 0.6s var(--ease-out); }
-  .pw-wrap .pw { width: 100%; }
-  .pw-check { position: absolute; right: 0.6rem; top: 50%; width: 1.5rem; height: 1.5rem; margin-top: -0.75rem; pointer-events: none; opacity: 0; transform: scale(0.6); transition: opacity 0.25s, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .pw-wrap:focus-within { border-color: #1c1c1c; }
+  .pw {
+    -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0 2.9rem 0 1.1rem;
+    border: 0; border-radius: 999px; background: transparent; box-shadow: none; outline: none;
+    font: inherit; font-size: 0.875rem; color: var(--color-ink); transition: opacity 0.25s;
+  }
+  .pw:focus, .pw:focus-visible { outline: none; }
+  .pw-go {
+    -webkit-appearance: none; appearance: none; position: absolute; right: 0.3rem; top: 50%; width: 1.8rem; height: 1.8rem; margin: -0.9rem 0 0;
+    display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
+    background: #2c2b2a; color: #fff; font-size: 0.8125rem; cursor: pointer; transition: background 0.25s, color 0.25s, opacity 0.25s, transform 0.35s var(--ease-out);
+  }
+  .pw-go:disabled { background: #eceae6; color: #a3a19c; cursor: default; }
+  .pw-go:not(:disabled):hover { background: #000; }
+  .pw-go:focus-visible { outline: 2px solid var(--color-link); outline-offset: 2px; }
+  .pw-check { position: absolute; right: 0.3rem; top: 50%; width: 1.8rem; height: 1.8rem; margin-top: -0.9rem; pointer-events: none; opacity: 0; transform: scale(0.5); transition: opacity 0.25s, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
   .pw-check circle { fill: #2fa866; }
   .pw-check path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 16; stroke-dashoffset: 16; transition: stroke-dashoffset 0.4s ease-out 0.15s; }
-  .unlock.ok .pw { border-color: #2fa866; padding-right: 2.6rem; }
+  .pw-label {
+    position: absolute; left: 0; top: 0; bottom: 0; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0 1.1rem;
+    white-space: nowrap; color: var(--cta-fg); font-size: 0.875rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.35s;
+  }
+  .unlock.ok .pw-wrap { border-color: #2fa866; }
+  .unlock.ok .pw-go { opacity: 0; transform: scale(0.6); }
   .unlock.ok .pw-check { opacity: 1; transform: none; }
   .unlock.ok .pw-check path { stroke-dashoffset: 0; }
-  .unlock.morph .pw-wrap { width: 0; opacity: 0; margin-right: -0.6rem; overflow: hidden; }
-  .unlock.morph .pw-err { display: none; }
-  .unlock .cta:disabled { background: #e4e3df; color: #9b9994; cursor: default; }
-  :global(html.wf-unlocked) .unlock:not(.morph) .pw-wrap, :global(html.wf-unlocked) .pw-err { display: none; }
-  :global(html.wf-unlocked) .unlock .cta:disabled { background: var(--cta-bg, #2c2b2a); color: var(--cta-fg, #fff); cursor: pointer; }
-  .unlock .cta:disabled .arrow { transform: none; }
+  .unlock.morph .pw-wrap { background: #2c2b2a; border-color: #2c2b2a; }
+  .unlock.morph .pw, .unlock.morph .pw-check { opacity: 0; transition: opacity 0.2s; }
+  .unlock.morph .pw-label { opacity: 1; transition: opacity 0.35s 0.25s; }
+  .pw-cta { display: none !important; border: 0; }
+  .unlock.done .pw-wrap, :global(html.wf-unlocked) .unlock:not(.morph) .pw-wrap { display: none; }
+  .unlock.done .pw-cta, :global(html.wf-unlocked) .unlock:not(.morph) .pw-cta { display: inline-flex !important; }
+  .unlock.morph .pw-err, :global(html.wf-unlocked) .pw-err { display: none; }
   .pw-err { flex-basis: 100%; min-height: 1.2em; font-size: 0.875rem; color: #b00020; }
   .unlock.shake .pw-wrap { animation: pw-shake 0.4s; }
   @keyframes pw-shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
@@ -186,9 +209,11 @@ const href = `/work/${tile.slug}`;
     .cta { opacity: 0; transform: translateY(8px); pointer-events: none;
       transition: opacity 0.5s var(--ease-out), transform 0.8s var(--ease-out), background 0.25s, box-shadow 0.35s var(--ease-out); }
     .tile:is(:hover, .is-focus) .cta { opacity: 1; transform: none; pointer-events: auto; transition-delay: 0.4s, 0.4s, 0s, 0s; }
-    .pw { opacity: 0; transform: translateY(8px); transition: opacity 0.5s var(--ease-out), transform 0.6s var(--ease-out), border-color 0.25s, padding 0.25s; }
-    .tile:is(:hover, .is-focus) .pw, .unlock:focus-within .pw, .unlock:focus-within .cta, .unlock.has-value .pw, .unlock.has-value .cta, .unlock.ok .pw, .unlock.ok .cta { opacity: 1; transform: none; pointer-events: auto; transition-delay: 0.4s, 0.4s, 0s, 0s; }
-    .unlock:focus-within .pw, .unlock.has-value .pw, .unlock.ok .pw { transition-delay: 0s; }
+    /* The locked tile's field rides in the same way, and stays while it's in use. */
+    .unlock { opacity: 0; transform: translateY(8px); transition: opacity 0.5s var(--ease-out), transform 0.8s var(--ease-out); }
+    .tile:is(:hover, .is-focus) .unlock, .unlock:focus-within, .unlock.has-value, .unlock.ok { opacity: 1; transform: none; transition-delay: 0.4s; }
+    .unlock:focus-within, .unlock.has-value, .unlock.ok { transition-delay: 0s; }
+    .unlock .cta { opacity: 1; transform: none; pointer-events: auto; }
     .tile .cta:hover { transition-delay: 0s; }
 
     .media { will-change: transform; }
@@ -222,51 +247,49 @@ const href = `/work/${tile.slug}`;
 <script>
   /*
     Wells Fargo tile: the password is checked by the site's server function
-    (never in this code). Correct: go to the case study. Already unlocked on
-    this browser: the field hides and the button works normally.
-    Events are delegated so the loop's cloned copies of the tile work too.
+    (never in this code). Right password: green check, then the field morphs
+    into the "View case study" button. Already unlocked on this browser: the
+    button shows straight away. Events are delegated so the loop's cloned
+    copies of the tile work too.
   */
-  if (document.cookie.split(/;\s*/).includes('im_unlocked=1')) {
-    document.documentElement.classList.add('wf-unlocked');
-    const enable = () => document.querySelectorAll<HTMLButtonElement>('form[data-unlock] button').forEach((b) => { b.disabled = false; });
-    enable(); requestAnimationFrame(enable); window.addEventListener('load', enable);
-  }
+  if (document.cookie.split(/;\s*/).includes('im_unlocked=1')) document.documentElement.classList.add('wf-unlocked');
   const formOf = (t: EventTarget | null) => (t as HTMLElement | null)?.closest?.<HTMLFormElement>('form[data-unlock]') ?? null;
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
   document.addEventListener('input', (e) => {
     const f = formOf(e.target); if (!f) return;
     const input = f.querySelector<HTMLInputElement>('.pw')!;
-    f.querySelector<HTMLButtonElement>('button')!.disabled = !input.value;
+    f.querySelector<HTMLButtonElement>('.pw-go')!.disabled = !input.value;
     f.classList.toggle('has-value', !!input.value);
     f.querySelector<HTMLElement>('.pw-err')!.textContent = '';
   });
   document.addEventListener('submit', async (e) => {
     const f = formOf(e.target); if (!f) return;
     e.preventDefault();
-    if (document.documentElement.classList.contains('wf-unlocked')) { location.href = f.action; return; }
     const input = f.querySelector<HTMLInputElement>('.pw')!;
-    const btn = f.querySelector<HTMLButtonElement>('button')!;
     const err = f.querySelector<HTMLElement>('.pw-err')!;
     if (!input.value || f.dataset.busy) return;
-    f.dataset.busy = '1';   // stays dark while checking; just ignore repeat presses
+    f.dataset.busy = '1';
     try {
       const r = await fetch('/api/unlock', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: input.value }) });
       if (r.ok) {
-        // Green check, then the field folds into the button; the button now opens the study.
+        const wrap = f.querySelector<HTMLElement>('.pw-wrap')!;
+        const label = f.querySelector<HTMLElement>('.pw-label')!;
         input.blur(); input.readOnly = true;
-        f.classList.add('ok');
-        await new Promise((res) => setTimeout(res, 750));
-        f.classList.add('morph');
+        f.classList.add('ok');                                   // arrow -> green check
+        await wait(750);
+        wrap.style.width = `${wrap.offsetWidth}px`;              // from the field's width...
+        void wrap.offsetWidth;
+        f.classList.add('morph');                                 // ...fill dark, swap the text...
+        wrap.style.width = `${label.offsetWidth + 2}px`;         // ...and narrow to the button's width
+        await wait(650);
+        f.classList.add('done');                                  // the real button takes its place
         document.documentElement.classList.add('wf-unlocked');
-        document.querySelectorAll<HTMLButtonElement>('form[data-unlock] button').forEach((b) => { b.disabled = false; });
-        await new Promise((res) => setTimeout(res, 600));
-        delete f.dataset.busy;
-        btn.focus({ preventScroll: true });
+        f.querySelector<HTMLElement>('.pw-cta')!.focus({ preventScroll: true });
         return;
       }
       err.textContent = 'That password didn’t work.';
     } catch { err.textContent = 'Couldn’t check the password. Try again.'; }
     delete f.dataset.busy;
     f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
-    btn.disabled = !input.value;
   });
 </script>
