@@ -14,9 +14,9 @@ export const about = {
   ],
   // From LinkedIn: the first paragraph split in two, so it reads as a lead plus two short notes.
   bio: [
-    "Versatility is the thread through my career. I've worked in small studios, global agencies and large enterprises, on products for dozens of Fortune 500 brands, moving between hands-on craft and leading teams.",
-    "That range taught me to speak every discipline's language, across product, engineering, research and brand, and to bring people together around a clear direction.",
-    "Today I'm focused on what's changing in design: prototyping in code with AI, deeper systems thinking and closing the gap between concept and shipped product.",
+    "A constant curiosity has carried me through small studios, global agencies and Fortune 500 brands, across nearly every kind of digital product and industry. Along the way I've made a point to best learn how my partners work, from engineering to research to product strategy. With AI, that breadth now matters more than ever: it's what lets me move an idea from concept to launch with confidence.",
+    "I've led as both a Director and an IC, guiding cross-disciplinary teams and partnering with executives to shape product direction and drive measurable growth.",
+    "My process today is end-to-end. I use AI, through coded-yet-polished prototypes, to validate business goals and product strategy faster. Testing, iterating and launching features with real users and real results in days instead of months.",
   ],
   // Brands designed for. a = logo width / height and s = optional boost for logos with fine detail, used to size every mark to a similar optical weight.
   brands: [
