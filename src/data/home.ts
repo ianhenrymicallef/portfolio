@@ -10,11 +10,13 @@ export interface Tile {
   tags: string[];
   media: { name: string; width: number; height: number } | null;
   image?: string;  /* a still image instead of a video (shown 16:9) */
+  locked?: boolean; /* password-protected: the tile shows a password field beside its button */
 }
 
 export const tiles: Tile[] = [
   {
     slug: 'wells-fargo',
+    locked: true,
     title: 'Wells Fargo',
     blurb:
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
