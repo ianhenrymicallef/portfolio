@@ -30,19 +30,19 @@ const nav = [
     ]}
   />
 
-  <Sec id="discovery" label="Discovery" title="Discovery that shaped the whole design." layout="split">
+  <Sec id="discovery" label="Informed design" title="A homepage informed by discovery." layout="split">
     <p slot="text">The initial UX and discovery phases were critical in determining a design which focused correctly on the key product differentiation, target audiences, and consumer journeys.</p>
     <Media src={t('01-tres2.mp4')} w={1280} h={716} caption="Homepage" />
   </Sec>
 
-  <Sec id="set-tool" label="Set tool" kicker="Create a product set" title="Welcome to fine-tuning: a set made just for you.">
+  <Sec id="set-tool" label="Set tool" kicker="Create a product set" title="Letting users auto or manually create their perfect bundle.">
     <p slot="text">We developed a new custom tool that lets shoppers create their own personal set of products. They could also start from pre-selected bundles to speed up the process.</p>
     <div class="grid-3 rows-roomy" data-stagger>
       {setTool.map(([n, cap]) => <Media src={t(`${n}.webp`)} w={1280} h={700} caption={cap} />)}
     </div>
   </Sec>
 
-  <Sec id="listing" label="Product listing" title="A carefully built grid that puts the products first.">
+  <Sec id="listing" label="Product listing" title="A grid that puts function and products first.">
     <p slot="text">We developed the grid to highlight each product and allow quick shopping right from the listing, with functions appearing on hover.</p>
     <div class="pair rev" data-stagger>
       <Media src={t('08-06-01-02-mobile-plp-copy.webp')} w={375} h={904} />
@@ -50,7 +50,7 @@ const nav = [
     </div>
   </Sec>
 
-  <Sec id="detail" label="Product detail" title="Clear choices, then every detail in a thoughtful grid.">
+  <Sec id="detail" label="Product detail" title="Clean, yet mighty product pages.">
     <p slot="text">We focused on making it clear and simple to choose your product options, then used our grid to carefully highlight details, looks, video tutorials and the key 2-in-1 system, along with other recommended products.</p>
     <div class="pair" data-stagger>
       <Media src={t('18-04-01-01-desktop-pdp.webp')} w={1280} h={3707} crop={1.25} />
@@ -58,7 +58,7 @@ const nav = [
     </div>
   </Sec>
 
-  <Sec id="journey" label="Full journey" title="Every path of the journey, designed.">
+  <Sec id="journey" label="Full journey" title="The full journey map, thought through.">
     <p slot="text">The full design deliverables consisted of well over 100 desktop and mobile pages, visual guidelines, and comprehensive component states which crossed every possible path of the user journey.</p>
     <div class="grid-2" data-stagger>
       {nav.map(([n, w, h, cap]) => <Media src={t(`${n}.webp`)} w={w} h={h} crop={1280 / 700} caption={cap} />)}
