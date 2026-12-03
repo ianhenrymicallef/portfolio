@@ -15,7 +15,10 @@ const href = `/work/${tile.slug}`;
     <p class="tags">{tile.tags.map((t) => <span>{t}</span>)}</p>
     {tile.locked ? (
       <form class="cta-row unlock" data-unlock action={href} method="post" novalidate>
-        <input class="pw" type="password" name="password" placeholder="Password" aria-label={`Password for the ${tile.title} case study`} autocomplete="current-password" />
+        <span class="pw-wrap">
+          <input class="pw" type="password" name="password" placeholder="Enter password..." aria-label={`Password for the ${tile.title} case study`} autocomplete="current-password" />
+          <svg class="pw-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" /><path d="M7 12.4l3.2 3.2L17 8.8" /></svg>
+        </span>
         <button class="cta" type="submit" disabled>View case study <span class="arrow" aria-hidden="true">→</span></button>
         <span class="pw-err" role="status" aria-live="polite"></span>
       </form>
@@ -56,12 +59,24 @@ const href = `/work/${tile.slug}`;
     font: inherit; font-size: 0.9375rem; color: var(--color-ink); outline: none; transition: border-color 0.25s;
   }
   .pw:focus { border-color: #1c1c1c; }
+  /* Success: a green check draws in on the right of the field, then the field folds away
+     and the dark "View case study" button is all that's left. */
+  .pw-wrap { position: relative; display: inline-flex; width: 11.5rem; transition: width 0.6s var(--ease-out), opacity 0.45s var(--ease-out), margin 0.6s var(--ease-out); }
+  .pw-wrap .pw { width: 100%; }
+  .pw-check { position: absolute; right: 0.6rem; top: 50%; width: 1.5rem; height: 1.5rem; margin-top: -0.75rem; pointer-events: none; opacity: 0; transform: scale(0.6); transition: opacity 0.25s, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .pw-check circle { fill: #2fa866; }
+  .pw-check path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 16; stroke-dashoffset: 16; transition: stroke-dashoffset 0.4s ease-out 0.15s; }
+  .unlock.ok .pw { border-color: #2fa866; padding-right: 2.6rem; }
+  .unlock.ok .pw-check { opacity: 1; transform: none; }
+  .unlock.ok .pw-check path { stroke-dashoffset: 0; }
+  .unlock.morph .pw-wrap { width: 0; opacity: 0; margin-right: -0.6rem; overflow: hidden; }
+  .unlock.morph .pw-err { display: none; }
   .unlock .cta:disabled { background: #e4e3df; color: #9b9994; cursor: default; }
-  :global(html.wf-unlocked) .pw, :global(html.wf-unlocked) .pw-err { display: none; }
+  :global(html.wf-unlocked) .unlock:not(.morph) .pw-wrap, :global(html.wf-unlocked) .pw-err { display: none; }
   :global(html.wf-unlocked) .unlock .cta:disabled { background: var(--cta-bg, #2c2b2a); color: var(--cta-fg, #fff); cursor: pointer; }
   .unlock .cta:disabled .arrow { transform: none; }
   .pw-err { flex-basis: 100%; min-height: 1.2em; font-size: 0.875rem; color: #b00020; }
-  .unlock.shake .pw { animation: pw-shake 0.4s; }
+  .unlock.shake .pw-wrap { animation: pw-shake 0.4s; }
   @keyframes pw-shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
 
   .tile {
@@ -171,8 +186,9 @@ const href = `/work/${tile.slug}`;
     .cta { opacity: 0; transform: translateY(8px); pointer-events: none;
       transition: opacity 0.5s var(--ease-out), transform 0.8s var(--ease-out), background 0.25s, box-shadow 0.35s var(--ease-out); }
     .tile:is(:hover, .is-focus) .cta { opacity: 1; transform: none; pointer-events: auto; transition-delay: 0.4s, 0.4s, 0s, 0s; }
-    .pw { opacity: 0; transform: translateY(8px); transition: opacity 0.5s var(--ease-out), transform 0.6s var(--ease-out), border-color 0.25s; }
-    .tile:is(:hover, .is-focus) .pw, .unlock:focus-within .pw, .unlock:focus-within .cta, .unlock.has-value .pw, .unlock.has-value .cta { opacity: 1; transform: none; pointer-events: auto; transition-delay: 0.4s, 0.4s, 0s; }
+    .pw { opacity: 0; transform: translateY(8px); transition: opacity 0.5s var(--ease-out), transform 0.6s var(--ease-out), border-color 0.25s, padding 0.25s; }
+    .tile:is(:hover, .is-focus) .pw, .unlock:focus-within .pw, .unlock:focus-within .cta, .unlock.has-value .pw, .unlock.has-value .cta, .unlock.ok .pw, .unlock.ok .cta { opacity: 1; transform: none; pointer-events: auto; transition-delay: 0.4s, 0.4s, 0s, 0s; }
+    .unlock:focus-within .pw, .unlock.has-value .pw, .unlock.ok .pw { transition-delay: 0s; }
     .tile .cta:hover { transition-delay: 0s; }
 
     .media { will-change: transform; }
@@ -230,13 +246,26 @@ const href = `/work/${tile.slug}`;
     const input = f.querySelector<HTMLInputElement>('.pw')!;
     const btn = f.querySelector<HTMLButtonElement>('button')!;
     const err = f.querySelector<HTMLElement>('.pw-err')!;
-    if (!input.value) return;
-    btn.disabled = true;
+    if (!input.value || f.dataset.busy) return;
+    f.dataset.busy = '1';   // stays dark while checking; just ignore repeat presses
     try {
       const r = await fetch('/api/unlock', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: input.value }) });
-      if (r.ok) { location.href = f.action; return; }
+      if (r.ok) {
+        // Green check, then the field folds into the button; the button now opens the study.
+        input.blur(); input.readOnly = true;
+        f.classList.add('ok');
+        await new Promise((res) => setTimeout(res, 750));
+        f.classList.add('morph');
+        document.documentElement.classList.add('wf-unlocked');
+        document.querySelectorAll<HTMLButtonElement>('form[data-unlock] button').forEach((b) => { b.disabled = false; });
+        await new Promise((res) => setTimeout(res, 600));
+        delete f.dataset.busy;
+        btn.focus({ preventScroll: true });
+        return;
+      }
       err.textContent = 'That password didn’t work.';
     } catch { err.textContent = 'Couldn’t check the password. Try again.'; }
+    delete f.dataset.busy;
     f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
     btn.disabled = !input.value;
   });
