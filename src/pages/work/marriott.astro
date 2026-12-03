@@ -6,7 +6,6 @@ import Sec from '../../components/cs/Sec.astro';
 import Media from '../../components/cs/Media.astro';
 import Results from '../../components/cs/Results.astro';
 const m = (n: string) => `/cs/marriott/${n}`;
-const L = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
 const app = ['01-01-1', '02-1-5', '03-02-2', '04-03-1', '05-04-1', '06-05-1', '07-06-2', '08-07', '09-08-1', '10-09', '11-10', '12-11'];
 const booking = [
   ['19-1-1-1-search-list-view-desktop', 'Search · list'], ['20-1-2-1-search-map-view-desktop', 'Search · map'],
@@ -15,9 +14,9 @@ const booking = [
   ['25-1-8-1-review-reservation-details-desktop', 'Reservation details'], ['28-layer-0', 'Hotel directory'],
 ];
 const results = [
-  { value: 30, label: 'brands on one system, each keeping its own look' },
+  { value: 30, label: 'brands on one system' },
   { value: 100, suffix: '+', label: 'components in the shared library' },
-  { value: 4, label: 'flexible web templates for every brand' },
+  { value: 4, label: 'flexible web templates' },
 ];
 ---
 <CaseLayout slug="marriott" title="Marriott">
@@ -32,27 +31,20 @@ const results = [
       { k: 'Outcome', v: 'Four flexible templates and one shared library, carrying every brand from search to stay.' },
     ]}
     facts={[
-      { k: 'When', v: '2017 – 2019' },
-      { k: 'Role', v: 'Core designer · BBH' },
-      { k: 'Team', v: 'BBH product + visual design' },
+      { k: 'When', v: '2018' },
+      { k: 'Role', v: 'Senior Designer' },
+      { k: 'Team', v: '2 Designers & CD' },
     ]}
     results={results}
   />
 
-  <Sec id="challenge" label="Challenge" title="30 brands, four templates, none of them generic.">
-    <p slot="text">The core challenge: consolidate Marriott's 30 brands onto just four unique, yet very versatile, web templates without flattening what makes each brand distinct.</p>
-    <div class="grid-2" data-stagger>
-      <Media src={m('26-1-9-1-homepage-standard-desktop.webp')} w={1400} h={800} caption="One template, standard" />
-      <Media src={m('27-1-9-2-homepage-brand-desktop.webp')} w={1400} h={800} caption="The same template, brand-themed" />
-    </div>
-  </Sec>
-
-  <Sec id="scope" label="Scope" kicker="What we built" title="One ecosystem, four surfaces.">
-    <div class="cards t-thumb" data-stagger>
-      <div class="card"><span class="thumb"><img src={m('05-04-1.webp')} alt="" loading="lazy" decoding="async" /></span><span class="body"><span class="k">Mobile app</span><p>Every brand's visual style, in real time, in one app.</p></span></div>
-      <div class="card"><span class="thumb"><img src={m('23-1-5-1-room-selection-desktop.webp')} alt="" loading="lazy" decoding="async" /></span><span class="body"><span class="k">Booking flow</span><p>Search to reservation, with room for each brand's identity.</p></span></div>
-      <div class="card"><span class="thumb"><img src={m('29-moxy-landing-desktop-1-scaled.webp')} alt="" loading="lazy" decoding="async" /></span><span class="body"><span class="k">Hotel templates</span><p>Four flexible templates any hotel can use.</p></span></div>
-      <div class="card"><span class="thumb"><img src={m('32-artboard.webp')} alt="" loading="lazy" decoding="async" /></span><span class="body"><span class="k">Component library</span><p>100+ components shared across every surface.</p></span></div>
+  <Sec id="challenge" label="Challenge" title="Rebuilding Marriott's entire digital ecosystem, front to back.">
+    <p slot="text">We revitalized the front- and back-end system behind every Marriott hotel chain: reusable component libraries, distinct site designs for its distinct brands, and simpler templates individual hotels could run themselves. Along the way we redesigned the booking flow, the mobile app and nearly every other facet of the ecosystem.</p>
+    <div class="facets" data-stagger>
+      <div class="facet"><div class="shot phones"><img src={m('05-04-1.webp')} alt="" loading="lazy" decoding="async" /><img src={m('02-1-5.webp')} alt="" loading="lazy" decoding="async" /><img src={m('09-08-1.webp')} alt="" loading="lazy" decoding="async" /></div><h3>Mobile app</h3><p>Every brand's visual style, in real time, in one app.</p></div>
+      <div class="facet"><div class="shot"><img src={m('23-1-5-1-room-selection-desktop.webp')} alt="" loading="lazy" decoding="async" /></div><h3>Booking flow</h3><p>Search to reservation, with room for each brand's identity.</p></div>
+      <div class="facet"><div class="shot"><img src={m('27-1-9-2-homepage-brand-desktop.webp')} alt="" loading="lazy" decoding="async" /></div><h3>Hotel templates</h3><p>Four flexible templates, simple enough for any individual hotel to use.</p></div>
+      <div class="facet"><div class="shot contain"><img src={m('32-artboard.webp')} alt="" loading="lazy" decoding="async" /></div><h3>Component library</h3><p>100+ components shared across every surface.</p></div>
     </div>
   </Sec>
 
@@ -124,16 +116,19 @@ const results = [
     <Results items={results} />
   </Sec>
 
-  <Sec id="learnings" label="Learnings" title="What I'd carry forward.">
-    <div class="cards t-chip" data-stagger>
-      <div class="card"><h3>Lorem ipsum dolor</h3><p>{L}</p></div>
-      <div class="card"><h3>Consectetur adipiscing</h3><p>{L}</p></div>
-      <div class="card"><h3>Sed do eiusmod</h3><p>{L}</p></div>
-    </div>
-  </Sec>
 </CaseLayout>
 
 <style>
   .ab { gap: clamp(1.5rem, 4vw, 3.5rem); }
+  /* What we built: a 2 x 2 of visuals, each uncropped in a soft panel, with plain text below. */
+  .facets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 4vw, 3.5rem) clamp(1.25rem, 2.5vw, 2rem); }
+  .facet .shot { aspect-ratio: 1400 / 800; overflow: hidden; border-radius: var(--cs-radius, 6px); background: #f4f4f2; box-shadow: 0 1.4rem 2.6rem rgba(0, 0, 0, 0.09); }
+  .facet .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .facet .shot.contain img { object-fit: contain; }
+  .facet .shot.phones { display: flex; justify-content: center; align-items: center; gap: 4%; padding: 6% 8%; box-shadow: none; }
+  .facet .shot.phones img { width: auto; height: 100%; flex: 0 1 auto; min-width: 0; object-fit: contain; border-radius: 0.6rem; box-shadow: 0 0.8rem 1.6rem rgba(0, 0, 0, 0.12); }
+  .facet h3 { margin: 1.25rem 0 0.4rem; font-size: 1.125rem; line-height: 1.35; font-weight: 600; color: #1c1c1c; }
+  .facet p { margin: 0; font-size: 1rem; line-height: 1.6; color: #55534f; max-width: 30em; }
+  @media (max-width: 700px) { .facets { grid-template-columns: 1fr; } }
   @media (max-width: 900px) { .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>
