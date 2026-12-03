@@ -37,7 +37,7 @@ const nav = [
 
   <Sec id="set-tool" label="Set tool" kicker="Create a product set" title="Welcome to fine-tuning: a set made just for you.">
     <p slot="text">We developed a new custom tool that lets shoppers create their own personal set of products. They could also start from pre-selected bundles to speed up the process.</p>
-    <div class="grid-3" data-stagger>
+    <div class="grid-3 rows-roomy" data-stagger>
       {setTool.map(([n, cap]) => <Media src={t(`${n}.webp`)} w={1280} h={700} caption={cap} />)}
     </div>
   </Sec>
