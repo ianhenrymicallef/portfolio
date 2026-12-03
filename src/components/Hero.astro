@@ -231,43 +231,43 @@ const first = heroWords[0];
   if (el) {
     const words: string[] = JSON.parse(el.dataset.words || '[]');
     el.textContent = '';
-    let current = makeSet(words[0]);
-    el.append(current);
-    let i = 0, visible = true;
+    el.append(makeSet(words[0]));
+    let i = 0;
     const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    // The homepage loop clones the hero, so every copy rolls with its own animation, in step.
+    const all = () => [...document.querySelectorAll<HTMLElement>('.rotator')];
+    const onScreen = () => all().some((r) => { const b = r.getBoundingClientRect(); return b.bottom > 0 && b.top < window.innerHeight; });
 
-    const swap = async (style: Style, text: string) => {
+    const swapOne = async (host: HTMLElement, style: Style, text: string) => {
+      host.querySelectorAll('.set.leaving').forEach((n) => n.remove());
+      const current = host.querySelector<HTMLElement>('.set');
       const next = makeSet(text);
-      if (reduceMotion) { current.replaceWith(next); current = next; return; }
+      if (!current || reduceMotion) { host.replaceChildren(next); return; }
       if (narrow.matches) {
         // Narrow screens wrap long titles, so swap in sequence.
         await leave[style](current);
         current.replaceWith(next);
-        current = next;
         await enter[style](next);
         return;
       }
       // Wide screens: old word rolls out the top while the new one rolls in from below.
-      const old = current;
-      old.classList.add('leaving');
-      el.append(next);
-      current = next;
-      await Promise.all([leave[style](old), enter[style](next)]);
-      old.remove();
+      current.classList.add('leaving');
+      host.append(next);
+      await Promise.all([leave[style](current), enter[style](next)]);
+      current.remove();
     };
 
     const run = async () => {
       await wait(HOLD);
       for (;;) {
-        while (!visible || document.hidden) await wait(400);
+        while (!onScreen() || document.hidden) await wait(400);
         const style: Style = 'drum';   // Ian's pick (11/30)
         i = (i + 1) % words.length;
-        await swap(style, words[i]);
+        await Promise.all(all().map((h) => swapOne(h, style, words[i])));
         await wait(HOLD);
       }
     };
     run();
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(el.closest('.hero')!);
   }
 
 </script>

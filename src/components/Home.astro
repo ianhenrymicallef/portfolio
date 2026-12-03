@@ -80,7 +80,6 @@ const { face = true, title } = Astro.props;
   */
   const loop = document.querySelector<HTMLElement>('[data-loop]')!;
   const original = loop.querySelector<HTMLElement>('[data-loop-original]')!;
-  const word = original.querySelector<HTMLElement>('[data-rotator]');
 
   const makeCopy = () => {
     const c = original.cloneNode(true) as HTMLElement;
@@ -91,10 +90,6 @@ const { face = true, title } = Astro.props;
     c.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
     c.querySelectorAll('[data-rotator]').forEach((n) => n.removeAttribute('data-rotator'));
     c.querySelectorAll('[data-load]').forEach((n) => n.removeAttribute('data-load'));
-    // Keep the copy's rotating word in step with the original.
-    const r = c.querySelector('.rotator');
-    if (word && r) new MutationObserver(() => { r.innerHTML = word.innerHTML; })
-      .observe(word, { childList: true, characterData: true, subtree: true });
     return c;
   };
   const after = makeCopy();
@@ -202,7 +197,6 @@ const { face = true, title } = Astro.props;
 
   let ticking = false;
   let lastY = window.scrollY, dir = 0, touching = false;
-  let settle: ReturnType<typeof setTimeout>;
   window.addEventListener('scroll', () => {
     if (ticking) return;
     ticking = true;
@@ -214,8 +208,6 @@ const { face = true, title } = Astro.props;
       lastY = y;
       if (dir === 1 && y - original.offsetTop >= L - 0.5) { jump(-L); lastY = window.scrollY; }   // reached the hero again heading down: back to the top
       if (!adjusting) remember();
-      clearTimeout(settle);
-      settle = setTimeout(nudge, 170);
     });
   }, { passive: true });
 
@@ -227,32 +219,29 @@ const { face = true, title } = Astro.props;
   let touchY = 0;
   window.addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; touching = true; }, { passive: true });
   window.addEventListener('touchmove', (e) => { if (e.touches[0].clientY > touchY + 2) wrapUp(); }, { passive: true });
-  window.addEventListener('touchend', () => { touching = false; clearTimeout(settle); settle = setTimeout(nudge, 170); }, { passive: true });
+  window.addEventListener('touchend', () => { touching = false; }, { passive: true });
 
-  /*
-    A gentle nudge at the loop point: heading down and stopping within ~45% of
-    a screen of the hero coming round again glides you onto it (then it resets
-    to the real top). Never fires mid-touch, mid-glide or when heading up.
-  */
-  function nudge() {
-    if (!L || w.__loopPause || touching || dir !== 1) return;
-    const y = window.scrollY - original.offsetTop;
-    const gap = L - y;
-    if (gap <= 1 || gap > window.innerHeight * 0.45) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* The name in the header glides back to the top instead of reloading the page. */
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest('a.name');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const from = window.scrollY, to = original.offsetTop, dist = Math.abs(to - from);
+    if (dist < 1) return;
+    if (reduce) { instant(to); remember(); return; }
     w.__loopPause = true;
-    const from = window.scrollY, to = window.scrollY + gap, t0 = performance.now(), dur = 650;
-    const ease = (k: number) => 1 - Math.pow(1 - k, 3);
+    const t0 = performance.now(), dur = Math.min(1100, 450 + dist / 8);
+    const ease = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
     const step = (now: number) => {
       const k = Math.min(1, (now - t0) / dur);
       instant(from + (to - from) * ease(k));
       if (k < 1) { requestAnimationFrame(step); return; }
-      w.__loopPause = false;
-      jump(-L); lastY = window.scrollY; remember();
+      w.__loopPause = false; dir = 0; lastY = window.scrollY; remember();
     };
     requestAnimationFrame(step);
-  }
-
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
 
   /*
     "Load more work": reveals the two earlier case studies under the last

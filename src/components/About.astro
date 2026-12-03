@@ -16,7 +16,6 @@ const sized = about.brands.map((b) => ({ ...b, h: 3.5 * Math.pow(b.a, -0.5) * ((
     <p>{about.now.pre} <img class="now-logo" src={about.now.logo.src} alt={about.now.logo.alt} width="200" height="200" /> {about.now.post}</p>
     <div class="cta">
       <a class="ab-btn soft" href={site.linkedin} target="_blank" rel="noopener">Connect on LinkedIn <span class="arr">→</span></a>
-      <button type="button" class="ab-link" data-open-contact>Prefer email?</button>
     </div>
   </div>
 
@@ -38,7 +37,7 @@ const sized = about.brands.map((b) => ({ ...b, h: 3.5 * Math.pow(b.a, -0.5) * ((
   </div>
 
   <div class="believe ab-r">
-    <span class="k">Key Principles</span>
+    <span class="k">At the end of the day</span>
     <ol>
       {about.principles.map((p, i) => (
         <li><span class="n">{String(i + 1).padStart(2, '0')}</span><b>{p.t}</b><span class="d">{p.d}</span></li>
@@ -59,11 +58,8 @@ const sized = about.brands.map((b) => ({ ...b, h: 3.5 * Math.pow(b.a, -0.5) * ((
   .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   .ab-btn.soft { background: #f4f4f4; border-color: #f4f4f4; color: #1c1c1c; }
   .ab-btn.soft:hover { background: #ebebeb; border-color: #ebebeb; }
-  /* Prefer email: a plain text link with a quiet underline. */
-  .ab-link { appearance: none; background: none; border: 0; padding: 0.25rem 0; font: inherit; font-size: 1rem; color: #2a2927; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(0,0,0,0.16); text-decoration-thickness: 1px; text-underline-offset: 0.3em; transition: text-decoration-color 0.3s; }
-  .ab-link:hover { text-decoration-color: rgba(0,0,0,0.45); }
   .cta { align-items: center; gap: 0.75rem 1.5rem; }
-  .now-logo { display: inline-block; height: 1.6em; width: auto; vertical-align: middle; margin: -0.3em 0.1em 0; border-radius: 0.18em; }
+  .now-logo { display: inline-block; height: 2.08em; width: auto; vertical-align: middle; margin: -0.5em 0.1em -0.4em; border-radius: 0.18em; }
 
   /* What I believe: the right three quarters, a 2 x 2 grid. */
   .believe { margin: clamp(4rem, 7vw, 6rem) 0 0 25%; }
