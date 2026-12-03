@@ -15,7 +15,7 @@ export const about = {
   ],
   // From LinkedIn: the first paragraph split in two, so it reads as a lead plus two short notes.
   bio: [
-    "Constant curiosity has carried me through small studios, global agencies and Fortune 500 brands, across nearly every kind of digital product and industry. Along the way, I've made a point to best partner and deepen my understanding of cross-disciplines, from engineering to research to product strategy. With AI, that breadth now matters more than ever: it's what lets me drive teams and ideas from rapid concept to launch with confidence.",
+    "Constant curiosity has carried me through small studios, global agencies and Fortune 500 brands, across nearly every kind of digital product and industry. Along the way, I've made a point to best partner and deepen my understanding of neighboring disciplines, from engineering to research to product strategy. With AI, that breadth now matters more than ever: it's what lets me drive teams and ideas from rapid concept to launch with confidence.",
     "I've led as both a Director and an IC, guiding cross-disciplinary teams and partnering with executives to shape product direction and drive measurable growth.",
     "My process today is end-to-end. I use AI – through coded, polished prototypes – to validate business goals and product strategy faster. Testing, iterating and launching features with real users and real results in days instead of months.",
   ],
