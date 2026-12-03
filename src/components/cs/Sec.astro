@@ -1,4 +1,5 @@
 ---
+import { titleCase } from '../../lib/titleCase';
 /*
   One story section. Numbered automatically (CSS counter) and listed in the
   rail nav by its label.
@@ -9,7 +10,7 @@
 interface Props { id: string; label: string; kicker?: string; title: string; layout?: 'split' | 'stack'; }
 const { id, label, kicker = label, title, layout = 'stack' } = Astro.props;
 ---
-<section class:list={['sec', `sec-${layout}`]} id={id} data-section data-label={label}>
+<section class:list={['sec', `sec-${layout}`]} id={id} data-section data-label={titleCase(label)}>
   <div class="cs-wrap">
     <div class="sec-grid">
       <div class="sec-head" data-stagger>

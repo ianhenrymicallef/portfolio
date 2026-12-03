@@ -1,4 +1,5 @@
 ---
+import { titleCase } from '../../lib/titleCase';
 /*
   One visual in a case study: an image, a looping muted video, or a grey
   placeholder (for visuals that don't exist yet; its label says what's needed).
@@ -32,10 +33,11 @@ const {
 } = Astro.props;
 const tall = !!crop && h / w > 1 / crop;
 const ratio = crop && !tall ? crop : w / h;
+const page = h / w > 1.6;   /* a full-length page design */
 const poster = kind === 'video' && src ? src.replace(/\.mp4$/, '.jpg') : undefined;
 ---
-<figure class:list={['m', `f-${frame}`, cls]} data-reveal>
-  {caption && <figcaption class="vis-label">{caption}</figcaption>}
+<figure class:list={['m', `f-${frame}`, cls, { page }]} data-reveal>
+  {caption && <figcaption class="vis-label">{titleCase(caption)}</figcaption>}
   <div class="box" style={`aspect-ratio:${ratio}`}>
     {kind === 'image' && <img src={src} alt={alt} width={w} height={h} loading="lazy" decoding="async" />}
     {kind === 'video' && (

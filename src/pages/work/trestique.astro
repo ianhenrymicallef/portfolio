@@ -6,9 +6,9 @@ import Sec from '../../components/cs/Sec.astro';
 import Media from '../../components/cs/Media.astro';
 const t = (n: string) => `/cs/trestique/${n}`;
 const setTool = [
-  ['02-05-01-01-desktop-essential8-start-1', 'Start'], ['03-05-02-01-desktop-essential8-progress-1', 'Progress'],
-  ['04-05-03-01-desktop-essential8-fullpage-1', 'Full page'], ['05-05-04-01-desktop-essential8-quickview', 'Quick view'],
-  ['06-05-05-01-desktop-essential8-lookhover', 'Look · hover'], ['07-05-06-01-desktop-essential8-lookpicked', 'Look · picked'],
+  ['02-05-01-01-desktop-essential8-start-1', 'Create a Product'], ['03-05-02-01-desktop-essential8-progress-1', 'Progressed'],
+  ['04-05-03-01-desktop-essential8-fullpage-1', 'Checkout'], ['05-05-04-01-desktop-essential8-quickview', 'Quickview'],
+  ['06-05-05-01-desktop-essential8-lookhover', 'Pre-Selected'], ['07-05-06-01-desktop-essential8-lookpicked', 'Selected'],
 ];
 const nav = [
   ['10-02-01-01-desktop-navigation-product-dropdown', 1280, 700, 'Product menu'], ['11-02-02-01-desktop-navigation-createyourset-dropdown', 2000, 1094, 'Create your set menu'],
@@ -24,9 +24,9 @@ const nav = [
     lede="A comprehensive redesign of a beauty brand's online platform and visual branding."
     media={{ src: t('00-artboardtres.webp'), w: 2000, h: 854 }}
     facts={[
+      { k: 'When', v: '2018' },
       { k: 'Role', v: 'Senior Designer' },
-      { k: 'Team', v: 'Lorem ipsum (to confirm)' },
-      { k: 'Timeline', v: 'Lorem ipsum (to confirm)' },
+      { k: 'Team', v: 'Partnering with Dev Lead' },
     ]}
   />
 
@@ -35,16 +35,26 @@ const nav = [
     <Media src={t('01-tres2.mp4')} w={1280} h={716} caption="Homepage" />
   </Sec>
 
-  <Sec id="set-tool" label="Set tool" kicker="Create a product set" title="A tool for building your own product set.">
+  <Sec id="set-tool" label="Set tool" kicker="Create a product set" title="Welcome to fine-tuning: a set made just for you.">
+    <p slot="text">We developed a new custom tool that lets shoppers create their own personal set of products. They could also start from pre-selected bundles to speed up the process.</p>
     <div class="grid-3" data-stagger>
       {setTool.map(([n, cap]) => <Media src={t(`${n}.webp`)} w={1280} h={700} caption={cap} />)}
     </div>
   </Sec>
 
-  <Sec id="listing" label="Product listing" title="Product listing, desktop and mobile.">
+  <Sec id="listing" label="Product listing" title="A carefully built grid that puts the products first.">
+    <p slot="text">We developed the grid to highlight each product and allow quick shopping right from the listing, with functions appearing on hover.</p>
     <div class="pair rev" data-stagger>
       <Media src={t('08-06-01-02-mobile-plp-copy.webp')} w={375} h={904} />
       <Media src={t('09-06-01-01-desktop-plp-copy.webp')} w={1280} h={1310} />
+    </div>
+  </Sec>
+
+  <Sec id="detail" label="Product detail" title="Clear choices, then every detail in a thoughtful grid.">
+    <p slot="text">We focused on making it clear and simple to choose your product options, then used our grid to carefully highlight details, looks, video tutorials and the key 2-in-1 system, along with other recommended products.</p>
+    <div class="pair" data-stagger>
+      <Media src={t('18-04-01-01-desktop-pdp.webp')} w={1280} h={3707} crop={1.25} />
+      <Media src={t('19-04-01-02-desktop-pdp2.webp')} w={375} h={3204} crop={0.39} />
     </div>
   </Sec>
 
@@ -52,13 +62,6 @@ const nav = [
     <p slot="text">The full design deliverables consisted of well over 100 desktop and mobile pages, visual guidelines, and comprehensive component states which crossed every possible path of the user journey.</p>
     <div class="grid-2" data-stagger>
       {nav.map(([n, w, h, cap]) => <Media src={t(`${n}.webp`)} w={w} h={h} crop={1280 / 700} caption={cap} />)}
-    </div>
-  </Sec>
-
-  <Sec id="detail" label="Product detail" title="Product detail pages.">
-    <div class="pair" data-stagger>
-      <Media src={t('18-04-01-01-desktop-pdp.webp')} w={1280} h={3707} crop={1.25} />
-      <Media src={t('19-04-01-02-desktop-pdp2.webp')} w={375} h={3204} crop={0.39} />
     </div>
   </Sec>
 </CaseLayout>

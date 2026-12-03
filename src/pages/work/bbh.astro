@@ -13,20 +13,21 @@ const b = (n: string) => `/cs/bbh/${n}`;
     lede="A global website and visual design system for the ad agency Bartle Bogle Hegarty."
     media={{ src: b('00-bbh.webp'), w: 2000, h: 854 }}
     facts={[
+      { k: 'When', v: '2018' },
       { k: 'Role', v: 'Senior Interactive Designer' },
       { k: 'Team', v: 'Partnering with CD and Dev Lead' },
-      { k: 'Timeline', v: '2018' },
     ]}
   />
 
-  <Sec id="homepage" label="Homepage" title="A homepage that puts the work first.">
+  <Sec id="homepage" label="Homepage" title="Putting the agency's films front and center.">
+    <p slot="text">BBH is known for its commercials, so we built the homepage around that beautiful video, carefully crafting dynamic looping moments and varied beats in the narrative as you scroll.</p>
     <div class="pair" data-stagger>
       <Media src={b('01-02-01-01-desktop-home-1asdfasdf.mp4')} w={1280} h={3008} crop={1.25} />
       <Media src={b('02-02-01-01-mobile-homewe4-1asfasdf.mp4')} w={300} h={1874} crop={0.39} />
     </div>
   </Sec>
 
-  <Sec id="system" label="System" title="A style guide and modular system that cut build time.">
+  <Sec id="system" label="System" title="Reusing components and design tokens.">
     <p slot="text">By defining a clear, visual style guide and versatile modular system, we were able to efficiently cut down on the development timeline.</p>
     <div class="grid-3" data-stagger>
       <Media src={b('03-03-01-01-desktop-work.webp')} w={1280} h={4105} crop={0.55} caption="Featured work" />
@@ -41,8 +42,8 @@ const b = (n: string) => `/cs/bbh/${n}`;
   </Sec>
 
   <Sec id="brand" label="Brand" title="A site that feels distinctly us.">
-    <p slot="text">We wanted the agency's personality all through the site, not just in the work. Every designer on the team drew their own version of the sheep on the About page, each one a personal expression, and we wove textures and our signature black sheep icon throughout.</p>
-    <div><span class="vis-label">About page</span><div class="pair rev" data-stagger>
+    <p slot="text">We wanted the agency's personality all through the site, not just in the work. Every employee at the office drew their own version of the sheep on the About page, each one a personal expression, and we wove textures and our signature black sheep icon throughout.</p>
+    <div><span class="vis-label">About Page</span><div class="pair rev" data-stagger>
       <Media src={b('07-mobile-about.jpg')} w={1200} h={18819} crop={0.39} />
       <Media src={b('08-f-1.webp')} w={1280} h={7521} crop={1.25} />
     </div></div>

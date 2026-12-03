@@ -58,7 +58,7 @@ const { slug, title, description, noindex = true } = Astro.props;
   // Gentle parallax: the phone beside a desktop page, and the middle of a 3-up,
   // drift down a little as they come into view.
   const wide = window.matchMedia('(min-width: 901px)');
-  const drifts = reduce ? [] : [...root.querySelectorAll<HTMLElement>('.pair:not(.rev) > .m:last-child, .pair.rev > .m:first-child, .grid-3 > .m:nth-child(3n+2)')];
+  const drifts = reduce ? [] : [...root.querySelectorAll<HTMLElement>('.pair:not(.rev) > .m:last-child, .pair.rev > .m:first-child, .grid-3 > .m.page:nth-child(3n+2)')];
   drifts.forEach((el) => el.setAttribute('data-drift', ''));
 
   // Scrollspy, reading progress, and panning tall screenshots.
