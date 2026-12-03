@@ -34,6 +34,8 @@ const { face = true, title } = Astro.props;
 </Base>
 
 <style>
+  /* The cropped copy after the page: only its first screen (the hero) is ever reachable. */
+  .loop-tail { overflow: hidden; height: calc(100vh + 2px); height: calc(100lvh + 2px); }   /* lvh: tallest screen height, so phones' sliding address bars never expose its end */
   /* Load more work: a quiet light-grey button under the last case study. */
   .load-more-row { display: flex; justify-content: center; padding-top: 0.5rem; }
   .load-more-row[hidden] { display: none; }
@@ -69,9 +71,12 @@ const { face = true, title } = Astro.props;
 
 <script>
   /*
-    Endless page in both directions: one copy of the page sits above the
-    original and one below. Whenever the view drifts half a loop away from
-    the original, it jumps by exactly one loop length, which looks identical.
+    Endless page in both directions, with a scrollbar that only ever spans one
+    page: the page is followed by a copy of itself cropped to one screen
+    height. Scroll down onto that copy's hero and the view jumps back to the
+    real top (identical, and the scrollbar returns to the top). Scroll up from
+    the very top and it jumps to that same spot at the bottom, so you carry on
+    upward into the About section.
   */
   const loop = document.querySelector<HTMLElement>('[data-loop]')!;
   const original = loop.querySelector<HTMLElement>('[data-loop-original]')!;
@@ -92,15 +97,14 @@ const { face = true, title } = Astro.props;
       .observe(word, { childList: true, characterData: true, subtree: true });
     return c;
   };
-  const before = makeCopy();
   const after = makeCopy();
-  loop.prepend(before);
+  after.classList.add('loop-tail');
   loop.append(after);
 
   const w = window as any;
   let L = 0;
   const measure = () => {
-    L = original.offsetTop - before.offsetTop;
+    L = after.offsetTop - original.offsetTop;
     w.__pageTop = original.offsetTop;
     w.__loopLength = L;
   };
@@ -122,7 +126,7 @@ const { face = true, title } = Astro.props;
   const blocksOf = (root: HTMLElement) =>
     [root.querySelector<HTMLElement>('.hero')!, ...root.querySelectorAll<HTMLElement>('[data-tile]'), root.querySelector<HTMLElement>('[data-more-row]'), root.querySelector<HTMLElement>('[data-about]'), root.querySelector<HTMLElement>('.seam')!]
       .filter((b): b is HTMLElement => !!b && b.getClientRects().length > 0);   // skip hidden ones
-  const copies = [before, original, after];
+  const copies = [original, after];
   let anchor = { index: 0, offset: 0, screenY: 0 };
   let adjusting = false;
   const remember = () => {
@@ -152,7 +156,7 @@ const { face = true, title } = Astro.props;
     window.dispatchEvent(new CustomEvent('loopjump', { detail: delta }));
   };
   remember();
-  // Watch all three: the copy above changing height shifts everything below it.
+  // Watch the page and the tail copy.
   const ro = new ResizeObserver(() => { measure(); restore(); });
   copies.forEach((c) => ro.observe(c));
 
@@ -197,18 +201,56 @@ const { face = true, title } = Astro.props;
   }
 
   let ticking = false;
+  let lastY = window.scrollY, dir = 0, touching = false;
+  let settle: ReturnType<typeof setTimeout>;
   window.addEventListener('scroll', () => {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
       ticking = false;
       if (!L || w.__loopPause) return;
-      const rel = window.scrollY - original.offsetTop;
-      if (rel > L / 2) jump(-L);
-      else if (rel < -L / 2) jump(L);
+      const y = window.scrollY;
+      dir = y > lastY ? 1 : y < lastY ? -1 : dir;
+      lastY = y;
+      if (dir === 1 && y - original.offsetTop >= L - 0.5) { jump(-L); lastY = window.scrollY; }   // reached the hero again heading down: back to the top
       if (!adjusting) remember();
+      clearTimeout(settle);
+      settle = setTimeout(nudge, 170);
     });
   }, { passive: true });
+
+  /* Going up from the very top: hop to the identical spot at the bottom first. */
+  const atTop = () => window.scrollY - original.offsetTop <= 0.5;
+  const wrapUp = () => { if (L && !w.__loopPause && atTop()) { dir = -1; jump(L); lastY = window.scrollY; } };
+  window.addEventListener('wheel', (e) => { if (e.deltaY < 0) wrapUp(); }, { passive: true });
+  window.addEventListener('keydown', (e) => { if (['ArrowUp', 'PageUp'].includes(e.key) || (e.key === ' ' && e.shiftKey)) wrapUp(); });
+  let touchY = 0;
+  window.addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; touching = true; }, { passive: true });
+  window.addEventListener('touchmove', (e) => { if (e.touches[0].clientY > touchY + 2) wrapUp(); }, { passive: true });
+  window.addEventListener('touchend', () => { touching = false; clearTimeout(settle); settle = setTimeout(nudge, 170); }, { passive: true });
+
+  /*
+    A gentle nudge at the loop point: heading down and stopping within ~45% of
+    a screen of the hero coming round again glides you onto it (then it resets
+    to the real top). Never fires mid-touch, mid-glide or when heading up.
+  */
+  function nudge() {
+    if (!L || w.__loopPause || touching || dir !== 1) return;
+    const y = window.scrollY - original.offsetTop;
+    const gap = L - y;
+    if (gap <= 1 || gap > window.innerHeight * 0.45) return;
+    w.__loopPause = true;
+    const from = window.scrollY, to = window.scrollY + gap, t0 = performance.now(), dur = 650;
+    const ease = (k: number) => 1 - Math.pow(1 - k, 3);
+    const step = (now: number) => {
+      const k = Math.min(1, (now - t0) / dur);
+      instant(from + (to - from) * ease(k));
+      if (k < 1) { requestAnimationFrame(step); return; }
+      w.__loopPause = false;
+      jump(-L); lastY = window.scrollY; remember();
+    };
+    requestAnimationFrame(step);
+  }
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
