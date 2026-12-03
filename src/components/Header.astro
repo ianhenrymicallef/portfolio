@@ -80,7 +80,7 @@ import { site } from '../data/site';
 
 <script>
   /*
-    Hides on the way down, returns on the way up.
+    Hides while scrolling (either direction) and returns after a second of stillness.
     The homepage loop sets window.__pageTop (where its "top" is) and fires
     'loopjump' when it repositions the scroll, so that jump isn't read as scrolling.
   */
@@ -105,8 +105,8 @@ import { site } from '../data/site';
     if (atTop) { header.classList.remove('is-hidden'); travel = 0; return; }
     // Small threshold so tiny jitters don't flicker it.
     travel = Math.sign(dy) === Math.sign(travel) ? travel + dy : dy;
-    if (travel > 12 && y > 80) header.classList.add('is-hidden');
-    else if (travel < -8) header.classList.remove('is-hidden');
+    // Any real scroll, up or down, tucks it away; it returns once scrolling stops.
+    if (Math.abs(travel) > 12 && y > 80) header.classList.add('is-hidden');
     document.documentElement.dataset.header = header.classList.contains('is-hidden') ? 'hidden' : 'shown';
   };
 
@@ -119,7 +119,7 @@ import { site } from '../data/site';
       if (!header.classList.contains('is-hidden')) return;
       header.classList.remove('is-hidden'); travel = 0;
       document.documentElement.dataset.header = 'shown';
-    }, 450);
+    }, 1000);
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => { ticking = false; update(); });
