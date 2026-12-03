@@ -90,7 +90,7 @@
 .sec-body > * + *, .sec-after > * + * { margin-top: clamp(2.5rem, 4vw, 3.5rem); }
 
 /* Labels above visuals */
-.vis-label { display: block; margin: 0 0 0.9rem; font-size: 1rem; line-height: 1.35; font-weight: 600; letter-spacing: -0.005em; color: #1c1c1c; }
+.vis-label { display: block; margin: 0 0 0.9rem; font-size: 0.8rem; line-height: 1.35; font-weight: 400; letter-spacing: 0.03em; color: #989898; }
 
 /* Layout helpers */
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); }

@@ -14,16 +14,16 @@ const b = (n: string) => `/cs/bbh/${n}`;
     media={{ src: b('00-bbh.webp'), w: 2000, h: 854 }}
     facts={[
       { k: 'Role', v: 'Senior Interactive Designer' },
-      { k: 'Team', v: 'Lorem ipsum (to confirm)' },
-      { k: 'Timeline', v: 'Lorem ipsum (to confirm)' },
+      { k: 'Team', v: 'Partnering with CD and Dev Lead' },
+      { k: 'Timeline', v: '2018' },
     ]}
   />
 
   <Sec id="homepage" label="Homepage" title="A homepage that puts the work first.">
-    <div><span class="vis-label">Homepage</span><div class="pair" data-stagger>
+    <div class="pair" data-stagger>
       <Media src={b('01-02-01-01-desktop-home-1asdfasdf.mp4')} w={1280} h={3008} crop={1.25} />
       <Media src={b('02-02-01-01-mobile-homewe4-1asfasdf.mp4')} w={300} h={1874} crop={0.39} />
-    </div></div>
+    </div>
   </Sec>
 
   <Sec id="system" label="System" title="A style guide and modular system that cut build time.">
@@ -37,17 +37,19 @@ const b = (n: string) => `/cs/bbh/${n}`;
 
   <Sec id="motion" label="Motion" title="Subtle motion that lets the work lead." layout="split">
     <p slot="text">Subtle animations and interactions throughout the site were important for strengthening the user experience and elevating the work.</p>
-    <Media src={b('06-asfadsfsadadsf.mp4')} w={1600} h={900} caption="Careers section" />
+    <Media src={b('06-asfadsfsadadsf.mp4')} w={1600} h={900} caption="Careers" />
   </Sec>
 
-  <Sec id="about" label="About" title="The agency's story, on every screen.">
-    <div><span class="vis-label">About</span><div class="pair rev" data-stagger>
+  <Sec id="brand" label="Brand" title="A site that feels distinctly us.">
+    <p slot="text">We wanted the agency's personality all through the site, not just in the work. Every designer on the team drew their own version of the sheep on the About page, each one a personal expression, and we wove textures and our signature black sheep icon throughout.</p>
+    <div><span class="vis-label">About page</span><div class="pair rev" data-stagger>
       <Media src={b('07-mobile-about.jpg')} w={1200} h={18819} crop={0.39} />
       <Media src={b('08-f-1.webp')} w={1280} h={7521} crop={1.25} />
     </div></div>
   </Sec>
 
-  <Sec id="editorial" label="Blog + services" title="Editorial and services pages on the same system.">
+  <Sec id="editorial" label="Blog & Services" title="Expanding the site beyond the work, with editorial from our leaders.">
+    <p slot="text">We grew the site's features and functions past a portfolio of work, adding a blog for opinion pieces from the agency's leaders and clear pages for our services, all built on the same modular system.</p>
     <div class="grid-3" data-stagger>
       <Media src={b('09-05-01-01-desktop-bbh-opinions-scaled.webp')} w={588} h={2560} crop={0.55} caption="Blog" />
       <Media src={b('10-05-02-01-desktop-bbh-opinions-article.webp')} w={1280} h={5482} crop={0.55} caption="Blog article" />

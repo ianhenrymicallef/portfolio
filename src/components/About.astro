@@ -13,7 +13,7 @@ const sized = about.brands.map((b) => ({ ...b, h: 3.5 * Math.pow(b.a, -0.5) * ((
   <h2 class="headline ab-r">{about.headline}</h2>
 
   <div class="now ab-r" style="--rd:120ms">
-    <p>{about.now.pre} <img class="now-logo" src={about.now.logo.src} alt={about.now.logo.alt} width="200" height="200" /> {about.now.post}</p>
+    <p>{about.now.pre} <b class="now-co">{about.now.co}</b> {about.now.post}</p>
     <div class="cta">
       <a class="ab-btn soft" href={site.linkedin} target="_blank" rel="noopener">Connect on LinkedIn <span class="arr">→</span></a>
     </div>
@@ -37,7 +37,7 @@ const sized = about.brands.map((b) => ({ ...b, h: 3.5 * Math.pow(b.a, -0.5) * ((
   </div>
 
   <div class="believe ab-r">
-    <span class="k">At the end of the day</span>
+    <span class="k">What I believe</span>
     <ol>
       {about.principles.map((p, i) => (
         <li><span class="n">{String(i + 1).padStart(2, '0')}</span><b>{p.t}</b><span class="d">{p.d}</span></li>
@@ -59,7 +59,7 @@ const sized = about.brands.map((b) => ({ ...b, h: 3.5 * Math.pow(b.a, -0.5) * ((
   .ab-btn.soft { background: #f4f4f4; border-color: #f4f4f4; color: #1c1c1c; }
   .ab-btn.soft:hover { background: #ebebeb; border-color: #ebebeb; }
   .cta { align-items: center; gap: 0.75rem 1.5rem; }
-  .now-logo { display: inline-block; height: 2.08em; width: auto; vertical-align: middle; margin: -0.5em 0.1em -0.4em; border-radius: 0.18em; }
+  .now-co { font-weight: 600; color: #151515; }
 
   /* What I believe: the right three quarters, a 2 x 2 grid. */
   .believe { margin: clamp(4rem, 7vw, 6rem) 0 0 25%; }
