@@ -9,7 +9,7 @@ import { about } from '../data/about';
 const sized = about.brands.map((b) => ({ ...b, h: 3.5 * Math.pow(b.a, -0.5) * ((b as { s?: number }).s ?? 1) }));
 ---
 <section class="wrap about" id="about" data-about aria-label="About Ian">
-  <h2 class="headline ab-r">{about.headline}</h2>
+  <h2 class="headline ab-r">{about.headline} <span class="em">{about.headlineEm}</span></h2>
 
   <div class="now ab-r" style="--rd:120ms">
     <p><span class="pulse" aria-hidden="true"></span>{about.now.pre} <b class="now-co">{about.now.co}</b> {about.now.post}</p>
@@ -46,6 +46,7 @@ const sized = about.brands.map((b) => ({ ...b, h: 3.5 * Math.pow(b.a, -0.5) * ((
   .about { padding-top: clamp(6rem, 11vw, 10rem); }
   /* All three section labels share one style. */
   .k { display: block; margin-bottom: 1.4rem; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6b6964; }
+  .headline .em { font-weight: 400; }
   .headline { margin: 0; max-width: 17em; font-size: clamp(2.5rem, 5.2vw, 5.75rem); line-height: 1.06; font-weight: 300; letter-spacing: -0.03em; color: #151515; text-wrap: balance; }
 
   /* Status line with the two buttons beside it: the left three quarters. */
