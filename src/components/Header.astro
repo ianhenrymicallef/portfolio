@@ -111,7 +111,15 @@ import { site } from '../data/site';
   };
 
   let ticking = false;
+  // Once scrolling stops, bring the header back.
+  let idle: ReturnType<typeof setTimeout>;
   window.addEventListener('scroll', () => {
+    clearTimeout(idle);
+    idle = setTimeout(() => {
+      if (!header.classList.contains('is-hidden')) return;
+      header.classList.remove('is-hidden'); travel = 0;
+      document.documentElement.dataset.header = 'shown';
+    }, 450);
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => { ticking = false; update(); });

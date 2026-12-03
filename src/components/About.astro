@@ -6,7 +6,6 @@
   paragraphs from his LinkedIn About. "about him" in the hero glides here.
 */
 import { about } from '../data/about';
-import { site } from '../data/site';
 const sized = about.brands.map((b) => ({ ...b, h: 3.5 * Math.pow(b.a, -0.5) * ((b as { s?: number }).s ?? 1) }));
 ---
 <section class="wrap about" id="about" data-about aria-label="About Ian">
@@ -14,9 +13,6 @@ const sized = about.brands.map((b) => ({ ...b, h: 3.5 * Math.pow(b.a, -0.5) * ((
 
   <div class="now ab-r" style="--rd:120ms">
     <p>{about.now.pre} <b class="now-co">{about.now.co}</b> {about.now.post}</p>
-    <div class="cta">
-      <a class="ab-btn soft" href={site.linkedin} target="_blank" rel="noopener">Connect on LinkedIn <span class="arr">→</span></a>
-    </div>
   </div>
 
   <div class="intro ab-r">
@@ -71,7 +67,7 @@ const sized = about.brands.map((b) => ({ ...b, h: 3.5 * Math.pow(b.a, -0.5) * ((
 
   /* Introduction: the left three quarters. */
   .intro { max-width: 75%; margin-top: clamp(4.5rem, 8vw, 7rem); }
-  .intro .lead { margin: 0; font-size: clamp(1.35rem, 2vw, 1.85rem); line-height: 1.4; letter-spacing: -0.02em; color: #1f1f1d; text-wrap: pretty; }
+  .intro .lead { margin: 0; font-size: clamp(1.35rem, 2vw, 1.85rem); line-height: 1.4; letter-spacing: -0.01em; color: #1f1f1d; text-wrap: pretty; }
   .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); margin-top: clamp(2rem, 3.5vw, 2.75rem); }
   .notes p { margin: 0; font-size: 1.0625rem; line-height: 1.65; color: #4b4a47; text-wrap: pretty; }
   .brands { margin-top: clamp(4.5rem, 8vw, 7rem); }
