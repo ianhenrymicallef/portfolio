@@ -17,7 +17,7 @@ export const about = {
   bio: [
     "Constant curiosity has carried me through small studios, global agencies and Fortune 500 brands, across nearly every kind of digital product and industry. Along the way, I've made a point to best partner and understand cross-disciplines, from engineering to research to product strategy. With AI, that breadth now matters more than ever: it's what lets me guide teams and drive ideas from concept to launch with confidence.",
     "I've led as both a Director and an IC, guiding cross-disciplinary teams and partnering with executives to shape product direction and drive measurable growth.",
-    "My process today is end-to-end. I use AI to turn ideas into polished, coded prototypes early, so my partners and I can validate business goals and product strategy faster. Testing, iterating and launching with real users and real results in days instead of months.",
+    "My process today is end-to-end. I use AI – through coded, polished prototypes – to validate business goals and product strategy faster. Testing, iterating and launching features with real users and real results in days instead of months.",
   ],
   // Brands designed for. a = logo width / height and s = optional boost for logos with fine detail, used to size every mark to a similar optical weight.
   brands: [
