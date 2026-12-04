@@ -98,6 +98,8 @@ const { slug, title, description, noindex = true } = Astro.props;
   root.querySelectorAll('[data-reveal]').forEach((el) => { if (!heroEls.includes(el as HTMLElement)) reduce ? el.classList.add('in') : revealIO.observe(el); });
 
   // Count-up numbers: <span data-count="20.5" data-decimals="1">.
+  // Starts once the number has actually faded in (same trigger line as the reveal,
+  // plus its cascade delay), so the count is seen rather than finishing while hidden.
   const countIO = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (!e.isIntersecting) continue;
@@ -106,15 +108,21 @@ const { slug, title, description, noindex = true } = Astro.props;
       const to = parseFloat(el.dataset.count || '0');
       const dec = parseInt(el.dataset.decimals || '0', 10);
       if (reduce) { el.textContent = to.toFixed(dec); continue; }
-      const t0 = performance.now(), dur = 1600;
-      const tick = (now: number) => {
-        const k = Math.min(1, (now - t0) / dur);
-        el.textContent = (to * (1 - Math.pow(1 - k, 4))).toFixed(dec);
-        if (k < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
+      // Small whole numbers (like the 1 in 1M+) count through tenths so there's something to see.
+      const shown = dec === 0 && to < 10 ? 1 : dec;
+      const host = el.closest<HTMLElement>('[data-reveal]');
+      const delay = (parseFloat(host?.style.getPropertyValue('--rd') || '0') || 0) + 250;
+      setTimeout(() => {
+        const t0 = performance.now(), dur = 2000;
+        const tick = (now: number) => {
+          const k = Math.min(1, (now - t0) / dur);
+          if (k < 1) { el.textContent = (to * (1 - Math.pow(1 - k, 3))).toFixed(shown); requestAnimationFrame(tick); }
+          else el.textContent = to.toFixed(dec);
+        };
+        requestAnimationFrame(tick);
+      }, delay);
     }
-  }, { rootMargin: '0px' });
+  }, { rootMargin: '0px 0px -18% 0px' });
   root.querySelectorAll('[data-count]').forEach((el) => countIO.observe(el));
 
   // Videos play only while on screen.
