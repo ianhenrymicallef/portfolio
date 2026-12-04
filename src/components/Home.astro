@@ -314,7 +314,7 @@ const { face = true, title } = Astro.props;
         });
       }
     }, { rootMargin: '0px 0px -18% 0px' });
-    document.querySelectorAll('.ab-r').forEach((el) => (reduce ? el.classList.add('in') : io.observe(el)));
+    document.querySelectorAll('.ab-r, .ab-cascade').forEach((el) => (reduce ? el.classList.add('in') : io.observe(el)));
   }
 
   const tilesAll = document.querySelectorAll<HTMLElement>('[data-tile]');

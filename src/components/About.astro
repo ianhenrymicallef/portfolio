@@ -25,9 +25,9 @@ const sized = about.brands.map((b) => ({ ...b, h: 3.5 * Math.pow(b.a, -0.5) * ((
 
   <div class="brands">
     <span class="k ab-r">Brands designed for</span>
-    <ul>
+    <ul class="ab-cascade">
       {sized.map((b, i) => (
-        <li class="ab-r" style={`--rd:${(i % 8) * 80 + 120}ms`}><img src={b.src} alt={b.name} title={b.name} loading="lazy" decoding="async" style={`--h:${b.h.toFixed(2)}rem`} /></li>
+        <li style={`--rd:${i * 70 + 100}ms`}><img src={b.src} alt={b.name} title={b.name} loading="lazy" decoding="async" style={`--h:${b.h.toFixed(2)}rem`} /></li>
       ))}
     </ul>
   </div>
@@ -78,7 +78,7 @@ const sized = about.brands.map((b) => ({ ...b, h: 3.5 * Math.pow(b.a, -0.5) * ((
   .brands { margin-top: clamp(4.5rem, 8vw, 7rem); }
   /* Brand wall: two rows across the full width. */
   .brands ul { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px solid #e4e3df; border-left: 1px solid #e4e3df; }
-  .brands li { display: grid; place-items: center; aspect-ratio: 1; border-right: 1px solid #e4e3df; border-bottom: 1px solid #e4e3df; transition: background 0.4s; }
+  .brands li { display: grid; place-items: center; aspect-ratio: 1; border-right: 1px solid #e4e3df; border-bottom: 1px solid #e4e3df; transition: background 0.4s, opacity 0.7s var(--ease-out) var(--rd, 0ms), translate 0.9s var(--ease-out) var(--rd, 0ms); }
   .brands li:hover { background: #f4f4f2; }
   /* Desaturated: every mark a soft grey silhouette, darkening on hover. */
   .brands img { display: block; width: auto; height: calc(var(--h) * 0.66); max-width: 76%; object-fit: contain; filter: brightness(0); opacity: 0.32; transition: opacity 0.4s, transform 0.6s var(--ease-out); }

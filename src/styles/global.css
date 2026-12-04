@@ -67,6 +67,9 @@ html.js.is-loading .tile .frame { opacity: 0; }
 /* Scroll reveal: each piece fades and rises in as it comes into view. `translate` (not transform) so it never fights hover tilts. */
 html.js .ab-r { opacity: 0; translate: 0 48px; transition: opacity 1.3s var(--ease-out) var(--rd, 0ms), translate 1.5s var(--ease-out) var(--rd, 0ms); }
 html.js .ab-r.in { opacity: 1; translate: 0 0; }
+/* A group whose children fade in one after another (left to right, top to bottom) once the group is in view. */
+html.js .ab-cascade > * { opacity: 0; translate: 0 20px; transition: opacity 0.7s var(--ease-out) var(--rd, 0ms), translate 0.9s var(--ease-out) var(--rd, 0ms); }
+html.js .ab-cascade.in > * { opacity: 1; translate: 0 0; }
 .ab-btn {
   display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.9rem 1.5rem; border-radius: 999px;
   border: 1px solid #d6d5d1; background: transparent; color: inherit; font: inherit; font-size: 1rem; font-weight: 600;
