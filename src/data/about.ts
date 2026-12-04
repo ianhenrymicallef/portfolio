@@ -11,7 +11,7 @@ export const about = {
     { t: 'AI is a multiplier, not an OKR', d: 'AI can dramatically speed up and elevate the work, but only with well-tested strategy maintained behind it. Measuring success by value, not how many features ship.' },
     { t: 'Keep the thread', d: 'The faster we ship, the more it matters that every design traces back to research, data and a clear goal. Great craft, grounded in even greater UX.' },
     { t: 'Stay curious, but discerning', d: "Product design is evolving more rapidly than ever. The skill now is being able to discern what's genuinely useful and relevant from the noise." },
-    { t: 'Kindness matters more than ever', d: 'AI makes solo work easier than ever. The pace makes it easy to lose ourselves. Be the partner whom teams want back most on their projects.' },
+    { t: 'Kindness matters more than ever', d: 'AI makes solo work easier than ever. The pace makes it easy to lose ourselves. Be the partner teams want back on every project.' },
   ],
   // From LinkedIn: the first paragraph split in two, so it reads as a lead plus two short notes.
   bio: [
