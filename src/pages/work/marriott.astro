@@ -14,9 +14,9 @@ const booking = [
   ['25-1-8-1-review-reservation-details-desktop', 'Reservation details'], ['28-layer-0', 'Hotel directory'],
 ];
 const results = [
-  { value: 30, label: 'brands on one system' },
+  { value: 30, label: 'brands reorganized onto one system' },
   { value: 100, suffix: '+', label: 'components in the shared library' },
-  { value: 4, label: 'flexible web templates' },
+  { value: 5, label: 'templates (brands + individual hotels)' },
 ];
 ---
 <CaseLayout slug="marriott" title="Marriott">
@@ -26,66 +26,64 @@ const results = [
     lede="One digital ecosystem for 30 hotel brands, built on a shared library of 100+ components."
     media={{ src: m('00-7.mp4'), w: 1440, h: 800 }}
     tldr={[
-      { k: 'Problem', v: "Marriott's 30 brands needed one digital ecosystem that still let each brand look and feel like itself." },
+      { k: 'Problem', v: 'Marriott needed a complete modernization of its digital ecosystem, including its mobile app, brand sites, individual hotels and more.' },
       { k: 'What I did', v: "Core designer on the booking flow, mobile app, hotel templates and a 100+ component library, then led Fairfield's visual redesign." },
-      { k: 'Outcome', v: 'Four flexible templates and one shared library, carrying every brand from search to stay.' },
+      { k: 'Outcome', v: 'Launched 30 brands on four templates and one component library, plus a hotel template and a redesigned app.' },
     ]}
     facts={[
       { k: 'When', v: '2018' },
       { k: 'Role', v: 'Senior Designer' },
-      { k: 'Team', v: '2 Designers & CD' },
+      { k: 'Team', v: '2 Senior Designers, CD, Tech and Product teams' },
     ]}
     results={results}
   />
 
-  <Sec id="challenge" label="Challenge" title="Rebuilding Marriott's entire digital ecosystem, front to back.">
-    <p slot="text">We revitalized the front- and back-end system behind every Marriott hotel chain: reusable component libraries, distinct site designs for its distinct brands, and simpler templates individual hotels could run themselves. Along the way we redesigned the booking flow, the mobile app and nearly every other facet of the ecosystem.</p>
+  <Sec id="challenge" label="Challenge" title="Rethinking Marriott's entire digital ecosystem.">
+    <p slot="text">We revitalized the front- and back-end system behind every Marriott hotel chain, building reusable component libraries onto four main templates while still allowing distinct site designs. A simpler fifth template was built for individual hotels to run themselves. Along the way we redesigned the booking flows, the mobile app and nearly every other facet of the ecosystem.</p>
     <div class="facets" data-stagger>
-      <div class="facet"><div class="shot phones"><img src={m('05-04-1.webp')} alt="" loading="lazy" decoding="async" /><img src={m('02-1-5.webp')} alt="" loading="lazy" decoding="async" /><img src={m('09-08-1.webp')} alt="" loading="lazy" decoding="async" /></div><h3>Mobile app</h3><p>Every brand's visual style, in real time, in one app.</p></div>
-      <div class="facet"><div class="shot"><img src={m('23-1-5-1-room-selection-desktop.webp')} alt="" loading="lazy" decoding="async" /></div><h3>Booking flow</h3><p>Search to reservation, with room for each brand's identity.</p></div>
-      <div class="facet"><div class="shot"><img src={m('27-1-9-2-homepage-brand-desktop.webp')} alt="" loading="lazy" decoding="async" /></div><h3>Hotel templates</h3><p>Four flexible templates, simple enough for any individual hotel to use.</p></div>
-      <div class="facet"><div class="shot contain"><img src={m('32-artboard.webp')} alt="" loading="lazy" decoding="async" /></div><h3>Component library</h3><p>100+ components shared across every surface.</p></div>
+      <div class="facet"><span class="vis-label">Mobile App</span><div class="shot phones"><img src={m('05-04-1.webp')} alt="" loading="lazy" decoding="async" /><img src={m('02-1-5.webp')} alt="" loading="lazy" decoding="async" /><img src={m('09-08-1.webp')} alt="" loading="lazy" decoding="async" /></div></div>
+      <div class="facet"><span class="vis-label">Booking Flow</span><div class="shot"><img src={m('23-1-5-1-room-selection-desktop.webp')} alt="" loading="lazy" decoding="async" /></div></div>
+      <div class="facet"><span class="vis-label">Hotel Templates</span><div class="shot"><img src={m('27-1-9-2-homepage-brand-desktop.webp')} alt="" loading="lazy" decoding="async" /></div></div>
+      <div class="facet"><span class="vis-label">Component Library</span><div class="shot contain"><img src={m('32-artboard.webp')} alt="" loading="lazy" decoding="async" /></div></div>
     </div>
   </Sec>
 
-  <Sec id="app" label="Mobile app" title="Every brand's look, in real time, in one app.">
-    <p slot="text">Beyond the booking journey: how each of the 30 brands brings its own visual style into the app in real time.</p>
-    <div class="grid-6" data-stagger>
+  <Sec id="app" label="Mobile app" title="Structure, with personality." layout="split">
+    <p slot="text">We redesigned the app around a quality user experience and easy, reusable components. On top of that structure, we built simple ways for each of the 30 brands to let its voice and style come through.</p>
+    <div>
+      <span class="vis-label">Brand Styling · Moxy</span>
+      <div class="grid-3" data-stagger>
+        <Media src={m('16-moxy-mobileapp-in-stay-copy-2-1.webp')} w={375} h={850} frame="soft" />
+        <Media src={m('17-moxy-mobileapp-in-stay-copy.webp')} w={375} h={850} frame="soft" />
+        <Media src={m('18-moxy-mobileapp-in-stay.webp')} w={375} h={850} frame="soft" />
+      </div>
+    </div>
+    <div slot="after" class="grid-6" data-stagger>
       {app.map((n) => <Media src={m(`${n}.webp`)} w={750} h={1700} frame="soft" />)}
     </div>
   </Sec>
 
-  <Sec id="testing" label="Testing" title="Dozens of micro A/B tests on brand recognition.">
-    <p slot="text">Small tests, like where a brand's logo sits, tuned brand identification and ease of use. Hundreds of visual solutions were tested across the booking flow and app.</p>
-    <div class="grid-2 ab">
-      <div>
-        <span class="vis-label">A/B Test · Logo Placement</span>
-        <div class="grid-3" data-stagger>
-          <Media src={m('13-1-tlc-mobileapp-reservations.webp')} w={750} h={1700} frame="soft" />
-          <Media src={m('14-1-tlc-mobileapp-reservations-v2.webp')} w={750} h={1700} frame="soft" />
-          <Media src={m('15-1-tlc-mobileapp-reservations-v3-1.webp')} w={750} h={1700} frame="soft" />
-        </div>
-      </div>
-      <div>
-        <span class="vis-label">Brand Styling · Moxy</span>
-        <div class="grid-3" data-stagger>
-          <Media src={m('16-moxy-mobileapp-in-stay-copy-2-1.webp')} w={375} h={850} frame="soft" />
-          <Media src={m('17-moxy-mobileapp-in-stay-copy.webp')} w={375} h={850} frame="soft" />
-          <Media src={m('18-moxy-mobileapp-in-stay.webp')} w={375} h={850} frame="soft" />
-        </div>
+  <Sec id="testing" label="Testing" title="Dozens of micro A/B tests." layout="split">
+    <p slot="text">Small tests, even on precisely where a brand's logo sits, tuned brand identification and ease of use. Hundreds of visual solutions were tested across the booking flow and app.</p>
+    <div>
+      <span class="vis-label">A/B Test · Logo Placement</span>
+      <div class="grid-3" data-stagger>
+        <Media src={m('13-1-tlc-mobileapp-reservations.webp')} w={750} h={1700} frame="soft" />
+        <Media src={m('14-1-tlc-mobileapp-reservations-v2.webp')} w={750} h={1700} frame="soft" />
+        <Media src={m('15-1-tlc-mobileapp-reservations-v3-1.webp')} w={750} h={1700} frame="soft" />
       </div>
     </div>
   </Sec>
 
-  <Sec id="booking" label="Booking flow" title="Brand identity carried through the core booking flow.">
-    <p slot="text">From search to reservation, each step makes room for the brand's identity and offers, without slowing the booking down.</p>
+  <Sec id="booking" label="Booking flow" title="Brand identity, carried through.">
+    <p slot="text">From a user's initial search to their reservation, we redesigned each step for a modern feel and clarity, and to make sure each brand's identity came through at every opportunity.</p>
     <div class="grid-2" data-stagger>
       {booking.map(([n, cap]) => <Media src={m(`${n}.webp`)} w={1400} h={800} caption={cap} />)}
     </div>
   </Sec>
 
   <Sec id="template" label="Hotel template" title="One template, now used by thousands of hotels.">
-    <p slot="text">A fluid, adaptable site template that any brand's individual hotels can use. The same structure, three very different brands.</p>
+    <p slot="text">While we devised four templates that could be uniquely customized for the 30 brands' main websites, we created one additional template for the individual hotel locations within them. A wide range of flexible components lets each brand tell the story it uniquely needs to.</p>
     <div class="grid-3" data-stagger>
       <Media src={m('29-moxy-landing-desktop-1-scaled.webp')} w={512} h={2560} crop={0.5} caption="Moxy Hotels" />
       <Media src={m('30-tlc-landing-desktop-1-scaled.webp')} w={442} h={2560} crop={0.5} caption="The Luxury Collection" />
@@ -94,7 +92,7 @@ const results = [
   </Sec>
 
   <Sec id="fairfield" label="Fairfield" title="Fitting a brand onto the shared system.">
-    <p slot="text">I led Fairfield's visual redesign: aligning its brand visual system to one of the four templates.</p>
+    <p slot="text">One brand site I led was Fairfield's. That meant aligning its visual system to one of our four templates and the components within, while making sure it kept its unique identity.</p>
     <Media src={m('32-artboard.webp')} w={2000} h={854} />
     <div><span class="vis-label">Homepage</span><div class="pair" data-stagger>
       <Media src={m('33-0-0-homepage-desktop.webp')} w={1440} h={4424} crop={1.25} />
@@ -111,24 +109,20 @@ const results = [
     </div>
   </Sec>
 
-  <Sec id="results" label="Results" title="One system, every brand still itself.">
-    <p slot="text">A shared foundation for 30 brands, each still recognizably itself.</p>
+  <Sec id="results" label="Results" title="A complete modernization of Marriott's entire digital ecosystem.">
     <Results items={results} />
   </Sec>
 
 </CaseLayout>
 
 <style>
-  .ab { gap: clamp(1.5rem, 4vw, 3.5rem); }
-  /* What we built: a 2 x 2 of visuals, each uncropped in a soft panel, with plain text below. */
+  /* What we built: a 2 x 2 of labeled visuals, each uncropped in a soft panel. */
   .facets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 4vw, 3.5rem) clamp(1.25rem, 2.5vw, 2rem); }
   .facet .shot { aspect-ratio: 1400 / 800; overflow: hidden; border-radius: var(--cs-radius, 6px); background: #f4f4f2; box-shadow: 0 1.4rem 2.6rem rgba(0, 0, 0, 0.09); }
   .facet .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
   .facet .shot.contain img { object-fit: contain; }
   .facet .shot.phones { display: flex; justify-content: center; align-items: center; gap: 4%; padding: 6% 8%; box-shadow: none; }
   .facet .shot.phones img { width: auto; height: 100%; flex: 0 1 auto; min-width: 0; object-fit: contain; border-radius: 0.6rem; box-shadow: 0 0.8rem 1.6rem rgba(0, 0, 0, 0.12); }
-  .facet h3 { margin: 1.25rem 0 0.4rem; font-size: 1.125rem; line-height: 1.35; font-weight: 600; color: #1c1c1c; }
-  .facet p { margin: 0; font-size: 1rem; line-height: 1.6; color: #55534f; max-width: 30em; }
   @media (max-width: 700px) { .facets { grid-template-columns: 1fr; } }
   @media (max-width: 900px) { .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>
