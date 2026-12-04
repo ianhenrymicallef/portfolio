@@ -179,6 +179,8 @@ const href = `/work/${tile.slug}`;
     transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--s, 1));
     transition: transform 0.9s var(--ease-out), box-shadow 0.9s var(--ease-out);
   }
+  /* Keep the hover scale/tilt easing when the scroll reveal adds its own transitions. */
+  .media.ab-r { transition: transform 0.9s var(--ease-out), box-shadow 0.9s var(--ease-out), opacity 1.3s var(--ease-out) var(--rd, 0ms), translate 1.5s var(--ease-out) var(--rd, 0ms); }
   .frame { position: relative; overflow: hidden; border-radius: var(--radius); }
   .frame video { width: 100%; height: auto; }
   .placeholder { aspect-ratio: 16 / 9; background: var(--color-placeholder); }
