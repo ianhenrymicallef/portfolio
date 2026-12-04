@@ -7,14 +7,14 @@ import Results from '../../components/cs/Results.astro';
 const s = (n: string) => `/cs/samsung/${n}`;
 const cats = [
   ['02-1212-1.webp', 1440, 10569, 'Smartphones'],
-  ['03-11212-3-scaled.webp', 552, 2560, 'Wearables'],
-  ['04-sdfsdfs-2-1-scaled.webp', 401, 2560, 'Tablets'],
+  ['03-11212-3-scaled.webp', 552, 2560, 'Tablets'],
+  ['04-sdfsdfs-2-1-scaled.webp', 401, 2560, 'Wearables'],
   ['05-3-2-scaled.webp', 509, 2560, 'Audio'],
   ['06-2-2-scaled.webp', 723, 2560, 'Home theater'],
   ['07-1-1.webp', 1440, 4245, 'Chromebooks'],
 ] as const;
 const results = [
-  { value: 1, suffix: 'M+', label: 'S10 5G phones sold within the first two months' },
+  { value: 1, suffix: 'M+', label: 'S10 5G phones sold within the first two months (+16% YoY)' },
   { value: 50, suffix: '+', label: 'category pages redesigned in two months' },
   { value: 10.8, prefix: '+', suffix: '%', decimals: 1, label: 'average order value from the new homepage concept' },
 ];
@@ -28,34 +28,18 @@ const results = [
     tldr={[
       { k: 'Objective', v: "Elevate and launch the latest products and campaigns across Samsung's US public site, for both B2C and B2B customers." },
       { k: 'What I did', v: 'Led product design across these two teams, elevating our craft and design language on a dozen campaigns and launches.' },
-      { k: 'Outcomes', v: 'Including the S10 5G selling 1M+ units within two months, and a new homepage concept lifting conversion 20.5%, order value 10.8% and CTR 87%.' },
+      { k: 'Outcome', v: 'Across the B2B and B2C portfolio, upgraded the visual craft of our campaigns and launches while driving year-over-year growth.' },
     ]}
     facts={[
       { k: 'When', v: '2019 – 2021' },
       { k: 'Role', v: 'Senior Art Director, US Public Site' },
-      { k: 'Team', v: 'Managed two teams (B2B and B2C), each with 2–3 UX/UI designers' },
+      { k: 'Team', v: 'Managed two teams (B2B & B2C),\n2–3 UX/UI designers each' },
     ]}
     results={results}
   />
 
-  <Sec id="homepage" label="Homepage" title="Global Homepage: a one-week exercise that kept winning.">
-    <p slot="text">What started as a quick, one-week creative exercise kept performing across KPIs despite tight deadlines. The page was soon fed ~10% of global traffic.</p>
-    <div class="device-pair">
-      <Media src={s('08-hp-redesign-1.mp4')} w={1000} h={600} />
-      <Media src={s('09-hp-redesign-m-1.mp4')} w={300} h={600} />
-    </div>
-  </Sec>
-
-  <Sec id="revamp" label=".com revamp" title="Rethinking 50+ category pages in two months.">
-    <p slot="text">Design lead on the 2020 Samsung.com revamp: rethinking each product family and category page's structure and narrative, plus a full visual redesign to elevate how products are shown.</p>
-    <Media src={s('01-screen-shot-2021-01-05-at-10-59-27-am-copy.webp')} w={2000} h={594} />
-    <div class="grid-6" data-stagger>
-      {cats.map(([f, w, h, label]) => <Media src={s(f)} w={w} h={h} crop={0.36} caption={label} frame="soft" />)}
-    </div>
-  </Sec>
-
   <Sec id="s10" label="Galaxy S10 5G" title="Galaxy S10 5G: taking a flagship page to launch.">
-    <p slot="text">I came in to clean up the design, fix what wasn't working, add animation, optimize for KPIs and performance, and QA the page to launch.</p>
+    <p slot="text">Early in this role, I was quickly hit with a crisis: the page design was behind, and I was tasked with getting it back on track. I aggregated existing feedback, cleaned up the design, adjusted the layout for a more readable narrative, and added animation to elevate and break up the story. After making sure the campaign was properly optimized for SEO, KPIs and performance, I gave the page a final visual QA before launch. The phone went on to sell 1M+ units in its first two months, up 16% from the prior year.</p>
     <div class="device-pair">
       <Media src={s('10-s105g-1.mp4')} w={1000} h={600} />
       <Media src={s('11-s105g-m-1.mp4')} w={300} h={600} />
@@ -66,11 +50,14 @@ const results = [
     </div>
   </Sec>
 
-  <Sec id="star-wars" label="Star Wars" title="Disney × Samsung: a Star Wars bundle that sold out in a week.">
-    <p slot="text">I designed and animated a site for the limited-edition Rise of Skywalker bundle, showcasing the exclusive products, skins and UI.</p>
-    <div class="device-pair">
-      <Media src={s('13-starwars-d-1.mp4')} w={1000} h={600} />
-      <Media src={s('12-star-wars-m-1.mp4')} w={300} h={600} />
+  <Sec id="revamp" label="Product pages" title="Rethinking 50+ category pages in two months.">
+    <p slot="text">The objective was to redesign around 50 product category and family pages on the Samsung US consumer site. These pages often had very disparate feels, design language, components and flows. We unified them and put the product photography front and center to tell a consistent, beautiful story, whether you're shopping for smartphones, audio or tablets.</p>
+    <div class="grid-6" data-stagger>
+      {cats.map(([f, w, h, label]) => <Media src={s(f)} w={w} h={h} crop={0.36} caption={label} frame="soft" />)}
+    </div>
+    <div>
+      <span class="vis-label">And Many More...</span>
+      <Media src={s('01-screen-shot-2021-01-05-at-10-59-27-am-copy.webp')} w={2000} h={594} frame="plain" />
     </div>
   </Sec>
 
@@ -89,6 +76,22 @@ const results = [
         <Media src={s('17-switcher-1.mp4')} w={1000} h={600} />
         <Media src={s('16-switcher-m-1.mp4')} w={300} h={600} />
       </div>
+    </div>
+  </Sec>
+
+  <Sec id="homepage" label="Homepage" title="Global Homepage: a one-week exercise that kept winning.">
+    <p slot="text">What started as a quick, one-week creative exercise kept performing across KPIs despite tight deadlines. The page was soon fed ~10% of global traffic.</p>
+    <div class="device-pair">
+      <Media src={s('08-hp-redesign-1.mp4')} w={1000} h={600} />
+      <Media src={s('09-hp-redesign-m-1.mp4')} w={300} h={600} />
+    </div>
+  </Sec>
+
+  <Sec id="star-wars" label="Star Wars" title="Disney × Samsung: a Star Wars bundle that sold out in a week.">
+    <p slot="text">I designed and animated a site for the limited-edition Rise of Skywalker bundle, showcasing the exclusive products, skins and UI.</p>
+    <div class="device-pair">
+      <Media src={s('13-starwars-d-1.mp4')} w={1000} h={600} />
+      <Media src={s('12-star-wars-m-1.mp4')} w={300} h={600} />
     </div>
   </Sec>
 

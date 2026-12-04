@@ -49,7 +49,7 @@
 .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem clamp(1.5rem, 3vw, 2.5rem); margin: 0; }
 .facts.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(1.5rem, 3vw, 2.5rem); }
 .facts dt { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cs-muted); margin-bottom: 0.45rem; }
-.facts dd { margin: 0; font-size: 1.0625rem; line-height: 1.5; color: #222; }
+.facts dd { margin: 0; font-size: 1.0625rem; line-height: 1.5; color: #222; white-space: pre-line; }
 
 /* Results (count-up) */
 .results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); margin: 0; padding: 0; list-style: none; }
