@@ -5,7 +5,6 @@ import Sec from '../../components/cs/Sec.astro';
 import Media from '../../components/cs/Media.astro';
 import Results from '../../components/cs/Results.astro';
 const s = (n: string) => `/cs/samsung/${n}`;
-const L = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
 const cats = [
   ['02-1212-1.webp', 1440, 10569, 'Smartphones'],
   ['03-11212-3-scaled.webp', 552, 2560, 'Wearables'],
@@ -15,9 +14,9 @@ const cats = [
   ['07-1-1.webp', 1440, 4245, 'Chromebooks'],
 ] as const;
 const results = [
-  { value: 20.5, prefix: '+', suffix: '%', decimals: 1, label: 'conversion rate on the new homepage' },
-  { value: 10.8, prefix: '+', suffix: '%', decimals: 1, label: 'average order value' },
-  { value: 87, prefix: '+', suffix: '%', label: 'click-through rate' },
+  { value: 1, suffix: 'M+', label: 'S10 5G phones sold within the first two months' },
+  { value: 50, suffix: '+', label: 'category pages redesigned in two months' },
+  { value: 10.8, prefix: '+', suffix: '%', decimals: 1, label: 'average order value from the new homepage concept' },
 ];
 ---
 <CaseLayout slug="samsung" title="Samsung">
@@ -27,14 +26,14 @@ const results = [
     lede="Redesigning Samsung.com, from the Global Homepage to the Galaxy S10 5G and Star Wars launches."
     media={{ src: s('00-samsung.webp'), w: 2000, h: 854 }}
     tldr={[
-      { k: 'Problem', v: 'Samsung.com needed pages that converted better, from the Global Homepage to 50+ category pages and flagship launches.' },
-      { k: 'What I did', v: 'Led product design across two cross-disciplinary teams: the homepage redesign, a 50+ page revamp and launch pages from the S10 5G to Star Wars.' },
-      { k: 'Outcome', v: 'The new homepage lifted conversion 20.5%, order value 10.8% and CTR 87%. The S10 5G sold 1M+ units in two months.' },
+      { k: 'Objective', v: "Elevate and launch the latest products and campaigns across Samsung's US public site, for both B2C and B2B customers." },
+      { k: 'What I did', v: 'Led product design across these two teams, elevating our craft and design language on a dozen campaigns and launches.' },
+      { k: 'Outcomes', v: 'Including the S10 5G selling 1M+ units within two months, and a new homepage concept lifting conversion 20.5%, order value 10.8% and CTR 87%.' },
     ]}
     facts={[
       { k: 'When', v: '2019 – 2021' },
-      { k: 'Role', v: 'Senior Art Director, product design lead · Razorfish' },
-      { k: 'Team', v: 'Two cross-disciplinary teams' },
+      { k: 'Role', v: 'Senior Art Director, US Public Site' },
+      { k: 'Team', v: 'Managed two teams (B2B and B2C), each with 2–3 UX/UI designers' },
     ]}
     results={results}
   />
@@ -75,8 +74,8 @@ const results = [
     </div>
   </Sec>
 
-  <Sec id="compare" label="Compare + Switch" title="Comparison and Switch to Galaxy: pages built to convert.">
-    <p slot="text">Comparison pages redesigned to show features side by side, and Switch to Galaxy rebuilt as an approachable listicle, personalized for visitors coming from Apple or Google devices.</p>
+  <Sec id="compare" label="Compare + Switch" title="Spearheading campaigns specifically designed to convert.">
+    <p slot="text">The Comparison pages and Switch to Galaxy campaign directly targeted Galaxy-curious customers coming from Google or Apple. Fun, engaging stories, clearly communicated benefits and interactions that compare features side by side all helped drive that strategy.</p>
     <div>
       <span class="vis-label">Comparison Pages</span>
       <div class="device-pair">
@@ -93,27 +92,11 @@ const results = [
     </div>
   </Sec>
 
-  <Sec id="process" label="Process" title="How the work got made.">
-    <p slot="text">{L}</p>
-    <div class="grid-3" data-stagger>
-      <Media label="Needed: KPI / analytics input" w={4} h={3} frame="soft" />
-      <Media label="Needed: wireframe or page structure" w={4} h={3} frame="soft" />
-      <Media label="Needed: A/B test variants" w={4} h={3} frame="soft" />
-    </div>
-  </Sec>
-
-  <Sec id="results" label="Results" title="A homepage that converted, and launches that sold.">
-    <p slot="text">Initial testing of the redesigned Global Homepage, which went on to take ~10% of global traffic.</p>
+  <Sec id="results" label="Results" title="Elevating visual craft, while effectively converting.">
+    <p slot="text">Across our B2B and B2C projects, we focused on upgrading the existing level of craft, such as turning a static experience into a motion-led, interactive one. At the same time, we built on product strategy to drive real business results and quality customer experiences.</p>
     <Results items={results} />
   </Sec>
 
-  <Sec id="learnings" label="Learnings" title="What I'd carry forward.">
-    <div class="cards t-chip" data-stagger>
-      <div class="card"><h3>Lorem ipsum dolor</h3><p>{L}</p></div>
-      <div class="card"><h3>Consectetur adipiscing</h3><p>{L}</p></div>
-      <div class="card"><h3>Sed do eiusmod</h3><p>{L}</p></div>
-    </div>
-  </Sec>
 </CaseLayout>
 
 <style>
