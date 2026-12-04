@@ -55,7 +55,7 @@ const { face = true, title } = Astro.props;
     Desktop: the line sits exactly where the page "starts", so the page loads
     with the line just above the hero and the gaps above and below it match.
   */
-  .seam { padding-top: 14rem; padding-bottom: 0; }
+  .seam { padding-top: calc(14rem - 10px); padding-bottom: 0; }
   /* A page-break mark: a thin zigzag instead of a straight rule. */
   .seam hr {
     height: 8px; margin: 0; border: 0;
@@ -65,7 +65,7 @@ const { face = true, title } = Astro.props;
     /* Seam sits midway between the last tile's tags and the headshot below. */
     /* Half the earlier spacing: ~78px above and below the line. */
     .work { padding-bottom: 0; }
-    .seam { padding-top: 6.85rem; padding-bottom: 0; margin-bottom: -0.5rem; }
+    .seam { padding-top: calc(6.85rem - 10px); padding-bottom: 0; margin-bottom: -0.5rem; }
   }
 </style>
 
