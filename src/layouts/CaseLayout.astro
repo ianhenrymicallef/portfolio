@@ -55,9 +55,10 @@ const { slug, title, description, noindex = true } = Astro.props;
     list.append(li);
   });
   const links = [...list.querySelectorAll<HTMLAnchorElement>('a')];
-  // Gentle parallax: the phone beside a desktop page drifts down a little as it comes into view.
+  // Parallax drift is switched off: phones stay top-aligned with the desktop page beside them.
+  // (To bring it back, restore the selector below.)
   const wide = window.matchMedia('(min-width: 901px)');
-  const drifts = reduce ? [] : [...root.querySelectorAll<HTMLElement>('.pair:not(.rev) > .m:last-child, .pair.rev > .m:first-child')];
+  const drifts: HTMLElement[] = [];
   drifts.forEach((el) => el.setAttribute('data-drift', ''));
 
   // Scrollspy, reading progress, and panning tall screenshots.

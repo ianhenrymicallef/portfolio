@@ -5,7 +5,6 @@ import Sec from '../../components/cs/Sec.astro';
 import Media from '../../components/cs/Media.astro';
 import Results from '../../components/cs/Results.astro';
 const c = (n: string) => `/cs/verizon/${n}`;
-const L = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
 const results = [
   { value: 11, prefix: '+', suffix: '%', label: 'app engagement (sessions and time in app), year over year' },
   { value: 45, suffix: '%', label: 'account growth in a year, keeping the #1 agency-partner rating' },
@@ -25,8 +24,8 @@ const results = [
     ]}
     facts={[
       { k: 'When', v: '2021 – 2022' },
-      { k: 'Role', v: 'Associate Design Director · AKQA' },
-      { k: 'Team', v: '7 designers, 3 UX/UI teams' },
+      { k: 'Role', v: 'Associate Design Director' },
+      { k: 'Team', v: 'Managed three teams,\n7 UX/UI designers spread across them' },
     ]}
     results={results}
   />
@@ -72,7 +71,6 @@ const results = [
       <Media src={c('13-image8-e1672255222268.webp')} w={750} h={813} frame="soft" />
       <Media src={c('15-image3-e1672255242609.webp')} w={750} h={827} frame="soft" />
     </div>
-    <Media label="Needed: brainstorm board or brief excerpt" w={16} h={6} frame="soft" />
   </Sec>
 
   <Sec id="motion" label="Motion" title="Animation to explain interactions, and to win alignment.">
@@ -100,13 +98,6 @@ const results = [
     <Results items={results} />
   </Sec>
 
-  <Sec id="learnings" label="Learnings" title="What I'd carry forward.">
-    <div class="cards t-chip" data-stagger>
-      <div class="card"><h3>Lorem ipsum dolor</h3><p>{L}</p></div>
-      <div class="card"><h3>Consectetur adipiscing</h3><p>{L}</p></div>
-      <div class="card"><h3>Sed do eiusmod</h3><p>{L}</p></div>
-    </div>
-  </Sec>
 </CaseLayout>
 
 <style>
