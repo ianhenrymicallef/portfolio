@@ -37,6 +37,9 @@
   font-size: clamp(1.85rem, 3.3vw, 3.25rem); line-height: 1.14; font-weight: 400; letter-spacing: -0.03em; color: #1c1c1c; text-wrap: balance;
 }
 .cs-hero-media { margin-top: clamp(2rem, 4vw, 3.5rem); }
+/* A soft white fade on the left edge, for hero art that runs to the edge. */
+.cs-hero-media.fade-l .box { position: relative; }
+.cs-hero-media.fade-l .box::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 60px; background: linear-gradient(90deg, #fff, rgba(255, 255, 255, 0)); pointer-events: none; z-index: 1; }
 
 /* Summary: under the hero visual, organised into three readable rows. */
 .cs-summary { --row: clamp(1.8rem, 3.2vw, 2.4rem); padding-top: clamp(3.5rem, 7vw, 5.5rem); padding-bottom: var(--row); }
