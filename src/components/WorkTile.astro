@@ -8,7 +8,7 @@ const num = String(index + 1).padStart(2, '0');
 const href = `/work/${tile.slug}`;
 ---
 <article class:list={['tile', { flip }]} data-tile>
-  <div class="text">
+  <div class="text ab-r">
     <p class="num" aria-hidden="true">{num}</p>
     <h2 class="title"><a href={href}><span>{tile.title}</span></a></h2>
     <p class="blurb">{tile.blurb}</p>
@@ -28,7 +28,7 @@ const href = `/work/${tile.slug}`;
       <p class="cta-row"><a class="cta" href={href} tabindex="-1">View case study <span class="arrow" aria-hidden="true">→</span></a></p>
     )}
   </div>
-  <a class="media" href={href} tabindex="-1" aria-hidden="true" data-media>
+  <a class="media ab-r" style="--rd:180ms" href={href} tabindex="-1" aria-hidden="true" data-media>
     <div class="frame">
       {tile.image ? (
         <img class="still" src={tile.image} alt="" width="1600" height="900" loading="lazy" decoding="async" />

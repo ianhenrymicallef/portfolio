@@ -86,7 +86,7 @@ const { slug, title, description, noindex = true } = Astro.props;
 
   // Reveal on scroll: [data-reveal] fades up; children of [data-stagger] cascade.
   root.querySelectorAll<HTMLElement>('[data-stagger]').forEach((g) => {
-    [...g.children].forEach((c, i) => { (c as HTMLElement).dataset.reveal = ''; (c as HTMLElement).style.setProperty('--rd', `${i * 90}ms`); });
+    [...g.children].forEach((c, i) => { (c as HTMLElement).dataset.reveal = ''; (c as HTMLElement).style.setProperty('--rd', `${Math.min(i * 130, 1300)}ms`); });
   });
   // The hero (above the Summary) animates in on load, in reading order.
   const heroEls = [...root.querySelectorAll<HTMLElement>('.cs-hero > .cs-wrap > div:not(.cs-summary) [data-reveal], .cs-hero-media [data-reveal]')];
@@ -94,7 +94,7 @@ const { slug, title, description, noindex = true } = Astro.props;
   requestAnimationFrame(() => requestAnimationFrame(() => heroEls.forEach((el) => el.classList.add('in'))));
   const revealIO = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); }
-  }, { rootMargin: '0px 0px -12% 0px' });
+  }, { rootMargin: '0px 0px -18% 0px' });
   root.querySelectorAll('[data-reveal]').forEach((el) => { if (!heroEls.includes(el as HTMLElement)) reduce ? el.classList.add('in') : revealIO.observe(el); });
 
   // Count-up numbers: <span data-count="20.5" data-decimals="1">.

@@ -15,28 +15,28 @@ const sized = about.brands.map((b) => ({ ...b, h: 3.5 * Math.pow(b.a, -0.5) * ((
     <p><span class="pulse" aria-hidden="true"></span>{about.now.pre} <b class="now-co">{about.now.co}</b> {about.now.post}</p>
   </div>
 
-  <div class="intro ab-r">
-    <span class="k">An introduction</span>
-    <p class="lead">{about.bio[0]}</p>
+  <div class="intro">
+    <span class="k ab-r">An introduction</span>
+    <p class="lead ab-r" style="--rd:120ms">{about.bio[0]}</p>
     <div class="notes">
-      {about.bio.slice(1).map((p) => <p>{p}</p>)}
+      {about.bio.slice(1).map((p, i) => <p class="ab-r" style={`--rd:${i * 160}ms`}>{p}</p>)}
     </div>
   </div>
 
-  <div class="brands ab-r">
-    <span class="k">Brands designed for</span>
+  <div class="brands">
+    <span class="k ab-r">Brands designed for</span>
     <ul>
-      {sized.map((b) => (
-        <li><img src={b.src} alt={b.name} title={b.name} loading="lazy" decoding="async" style={`--h:${b.h.toFixed(2)}rem`} /></li>
+      {sized.map((b, i) => (
+        <li class="ab-r" style={`--rd:${(i % 8) * 80 + 120}ms`}><img src={b.src} alt={b.name} title={b.name} loading="lazy" decoding="async" style={`--h:${b.h.toFixed(2)}rem`} /></li>
       ))}
     </ul>
   </div>
 
-  <div class="believe ab-r">
-    <span class="k">What I believe</span>
+  <div class="believe">
+    <span class="k ab-r">What I believe</span>
     <ol>
       {about.principles.map((p, i) => (
-        <li><span class="n">{String(i + 1).padStart(2, '0')}</span><b>{p.t}</b><span class="d">{p.d}</span></li>
+        <li class="ab-r" style={`--rd:${(i % 2) * 220 + 120}ms`}><span class="n">{String(i + 1).padStart(2, '0')}</span><b>{p.t}</b><span class="d">{p.d}</span></li>
       ))}
     </ol>
   </div>
