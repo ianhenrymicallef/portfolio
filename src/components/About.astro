@@ -77,8 +77,11 @@ const sized = about.brands.map((b) => ({ ...b, h: 3.5 * Math.pow(b.a, -0.5) * ((
   .notes p { margin: 0; font-size: 1.0625rem; line-height: 1.65; color: #4b4a47; text-wrap: pretty; }
   .brands { margin-top: clamp(4.5rem, 8vw, 7rem); }
   /* Brand wall: two rows across the full width. */
-  .brands ul { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px solid #e4e3df; border-left: 1px solid #e4e3df; }
-  .brands li { display: grid; place-items: center; aspect-ratio: 1; border-right: 1px solid #e4e3df; border-bottom: 1px solid #e4e3df; transition: background 0.4s, opacity 0.7s var(--ease-out) var(--rd, 0ms), translate 0.9s var(--ease-out) var(--rd, 0ms); }
+  .brands ul { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+  .brands li { display: grid; place-items: center; aspect-ratio: 1;
+    /* Each box draws its own full outline (top/left inside, right/bottom outside, overlapping its neighbors'), so boxes can fade in one at a time. */
+    box-shadow: inset 1px 0 0 #e4e3df, inset 0 1px 0 #e4e3df, 1px 0 0 #e4e3df, 0 1px 0 #e4e3df, 1px 1px 0 #e4e3df;
+    transition: background 0.4s, opacity 0.7s var(--ease-out) var(--rd, 0ms), translate 0.9s var(--ease-out) var(--rd, 0ms); }
   .brands li:hover { background: #f4f4f2; }
   /* Desaturated: every mark a soft grey silhouette, darkening on hover. */
   .brands img { display: block; width: auto; height: calc(var(--h) * 0.66); max-width: 76%; object-fit: contain; filter: brightness(0); opacity: 0.32; transition: opacity 0.4s, transform 0.6s var(--ease-out); }
