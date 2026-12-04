@@ -79,7 +79,7 @@
 }
 .prose p { margin: 0 0 1rem; font-size: 1.125rem; line-height: 1.7; color: #4b4a47; text-wrap: pretty; }
 .prose p:last-child { margin-bottom: 0; }
-.prose strong { color: #1c1c1c; font-weight: 600; }
+.prose strong, .prose b { color: #1c1c1c; font-weight: 600; }
 
 .sec-head { max-width: 46rem; }
 .sec-split .sec-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
