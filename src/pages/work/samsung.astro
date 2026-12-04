@@ -39,7 +39,8 @@ const results = [
   />
 
   <Sec id="s10" label="Galaxy S10 5G" title="Galaxy S10 5G: taking a flagship page to launch.">
-    <p slot="text">In my first week, I was asked to pick up a major page design that was behind schedule. I aggregated feedback, cleaned up the visuals, adjusted the layout for a more readable narrative, and added animation to elevate it and add excitement. After working with partners to make sure the campaign was properly optimized for SEO, KPIs and performance, I gave the page a final visual QA before launch. The phone went on to sell 1M+ units in its first two months, up 16% from the prior year.</p>
+    <p slot="text">In my first week, I was asked to pick up a major page design that was behind schedule. I aggregated feedback, cleaned up the visuals, adjusted the layout for a more readable narrative, and added animation to elevate it and add excitement.</p>
+    <p slot="text">After working with partners to make sure the campaign was properly optimized for SEO, KPIs and performance, I gave the page a final visual QA before launch. The phone went on to sell 1M+ units in its first two months, up 16% from the prior year.</p>
     <div class="device-pair">
       <Media src={s('10-s105g-1.mp4')} w={1000} h={600} />
       <Media src={s('11-s105g-m-1.mp4')} w={300} h={600} />
@@ -99,6 +100,11 @@ const results = [
 </CaseLayout>
 
 <style>
+  /* S10 5G story: two columns of body copy. */
+  :global(#s10 .sec-head) { max-width: none; }
+  :global(#s10 .prose) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
+  :global(#s10 .prose p) { margin: 0; }
+  @media (max-width: 900px) { :global(#s10 .prose) { grid-template-columns: 1fr; gap: 1rem; } }
   .device-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.3fr); gap: clamp(0.6rem, 1.6vw, 1.2rem); align-items: end; }
   @media (max-width: 900px) { .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>
