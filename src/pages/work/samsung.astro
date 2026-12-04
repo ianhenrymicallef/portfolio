@@ -39,8 +39,7 @@ const results = [
   />
 
   <Sec id="s10" label="Galaxy S10 5G" title="Galaxy S10 5G: taking a flagship page to launch.">
-    <p slot="text">In my first week, I was asked to pick up a major page design that was behind schedule. I aggregated feedback, cleaned up the visuals, adjusted the layout for a more readable narrative, and added animation to elevate it and add excitement.</p>
-    <p slot="text">After working with partners to make sure the campaign was properly optimized for SEO, KPIs and performance, I gave the page a final visual QA before launch. The phone went on to sell 1M+ units in its first two months, up 16% from the prior year.</p>
+    <p slot="text">In my first week, I was asked to pick up a major page design that was behind schedule. I aggregated feedback, cleaned up the visuals, adjusted the layout for a more readable narrative, and added animation to elevate it and add excitement. After working with partners to make sure the campaign was properly optimized for SEO, KPIs and performance, I gave the page a final visual QA before launch. The phone went on to sell 1M+ units in its first two months, up 16% from the prior year.</p>
     <div class="device-pair">
       <Media src={s('10-s105g-1.mp4')} w={1000} h={600} />
       <Media src={s('11-s105g-m-1.mp4')} w={300} h={600} />
@@ -53,8 +52,8 @@ const results = [
       {cats.map(([f, w, h, label]) => <Media src={s(f)} w={w} h={h} crop={0.36} caption={label} frame="soft" />)}
     </div>
     <div>
-      <span class="vis-label">And Many More...</span>
-      <Media src={s('01-screen-shot-2021-01-05-at-10-59-27-am-copy.webp')} w={2000} h={594} frame="plain" />
+      <span class="vis-label">And many more...</span>
+      <Media src={s('01-screen-shot-2021-01-05-at-10-59-27-am-copy.webp')} w={2000} h={594} frame="plain" class="no-bg" />
     </div>
   </Sec>
 
@@ -76,16 +75,16 @@ const results = [
     </div>
   </Sec>
 
-  <Sec id="homepage" label="Homepage" title="Global Homepage: a one-week exercise that kept winning.">
-    <p slot="text">What started as a quick, one-week creative exercise kept performing across KPIs despite tight deadlines. The page was soon fed ~10% of global traffic.</p>
+  <Sec id="homepage" label="Homepage" title="A horizontal homepage concept.">
+    <p slot="text">My team was tasked with a one-week sprint to develop unconventional global homepage concepts, experimenting with different form factors. A horizontal scroll tested best, and it kept being refined and performing against KPIs despite tight deadlines. By the time I left the role, the concept was being fed around 10% of global traffic.</p>
     <div class="device-pair">
       <Media src={s('08-hp-redesign-1.mp4')} w={1000} h={600} />
       <Media src={s('09-hp-redesign-m-1.mp4')} w={300} h={600} />
     </div>
   </Sec>
 
-  <Sec id="star-wars" label="Star Wars" title="Disney × Samsung: a Star Wars bundle that sold out in a week.">
-    <p slot="text">I designed and animated a site for the limited-edition Rise of Skywalker bundle, showcasing the exclusive products, skins and UI.</p>
+  <Sec id="star-wars" label="Star Wars" title="Disney meets Samsung.">
+    <p slot="text">I designed and developed animations for the limited-edition Rise of Skywalker bundle, showcasing the exclusive products, skins and UI. The challenge was to maintain the Samsung design language while working with limited assets and tight trademark restrictions. Even so, the bundle sold out within its first week of launch.</p>
     <div class="device-pair">
       <Media src={s('13-starwars-d-1.mp4')} w={1000} h={600} />
       <Media src={s('12-star-wars-m-1.mp4')} w={300} h={600} />
@@ -100,11 +99,7 @@ const results = [
 </CaseLayout>
 
 <style>
-  /* S10 5G story: two columns of body copy. */
-  :global(#s10 .sec-head) { max-width: none; }
-  :global(#s10 .prose) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
-  :global(#s10 .prose p) { margin: 0; }
-  @media (max-width: 900px) { :global(#s10 .prose) { grid-template-columns: 1fr; gap: 1rem; } }
+  :global(.no-bg .box) { background: transparent; }
   .device-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.3fr); gap: clamp(0.6rem, 1.6vw, 1.2rem); align-items: end; }
   @media (max-width: 900px) { .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>
