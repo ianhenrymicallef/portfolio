@@ -4,7 +4,7 @@
 */
 export const about = {
   kicker: 'About Ian',
-  headline: 'I design products millions of people use every day,',
+  headline: 'I design products millions of people use everyday,',
   headlineEm: 'from first sketch to shipped code.',
   now: { pre: 'Currently at', co: 'Wells Fargo', post: 'and based in New York City.' },
   principles: [
