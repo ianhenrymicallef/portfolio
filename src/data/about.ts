@@ -8,10 +8,10 @@ export const about = {
   headlineEm: 'from first sketch to shipped code.',
   now: { pre: 'Currently at', co: 'Wells Fargo', post: 'and based in New York City.' },
   principles: [
-    { t: 'Set a high bar, then build the team to meet it', d: 'Craft is a standard I hold myself to first, and one I mentor designers toward.' },
-    { t: 'Bring clarity to ambiguity', d: 'Frame the problem, make the trade-offs visible and give teams a direction they can act on.' },
-    { t: 'Speak every discipline’s language', d: 'Product, engineering, research and brand all shape the work. I bring them together around one plan.' },
-    { t: 'Prototype in code to close the gap', d: 'AI-built prototypes let teams test real behavior early, so less is lost between concept and launch.' },
+    { t: 'AI is a multiplier, not an OKR', d: 'AI can dramatically speed up and elevate the work, but only with well-tested strategy maintained behind it. Measuring success by value, not how many features ship.' },
+    { t: 'Keep the thread', d: 'The faster we ship, the more it matters that every design traces back to research, data and a clear goal. Great craft, grounded in even greater UX.' },
+    { t: 'Stay curious, but discerning', d: "Product design is evolving more rapidly than ever. The skill now is being able to discern what's genuinely useful and relevant from the noise." },
+    { t: 'Kindness matters more than ever', d: 'AI makes solo work easier than ever. The pace makes it easy to lose ourselves. Be the partner whom teams want back most on their projects.' },
   ],
   // From LinkedIn: the first paragraph split in two, so it reads as a lead plus two short notes.
   bio: [
