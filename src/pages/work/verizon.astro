@@ -43,13 +43,13 @@ const results = [
     <p slot="text">Verizon has a very simple, restricted brand. My focus was on turning that limitation into a strength with clear, clean design, using elegant motion and interaction design principles to add depth to our executions. Breaking down core interactions and atomic design also helped guide team discussions and bring client partners into the work.</p>
     <div class="motion-grid">
       <div class="mcol" data-stagger><Media src={c('16-image2.mp4')} w={750} h={588} frame="plain" /><Media src={c('17-image12.mp4')} w={750} h={588} frame="plain" /></div>
-      <div class="mcol" data-stagger><Media src={c('18-image10-1.mp4')} w={750} h={700} frame="plain" /><Media src={c('19-image14.mp4')} w={750} h={600} frame="plain" /></div>
-      <div class="mcol" data-stagger><Media src={c('20-image15-1.mp4')} w={750} h={1014} frame="plain" /></div>
+      <div class="mcol" data-stagger><Media src={c('18-image10-1.mp4')} w={750} h={700} frame="plain" /></div>
+      <div class="mcol" data-stagger><Media src={c('19-image14.mp4')} w={750} h={600} frame="plain" /><Media src={c('20-image15-1.mp4')} w={750} h={1014} frame="plain" /></div>
     </div>
   </Sec>
 
-  <Sec id="system" label="Systems" title={"Established fundamentals,\nthen guiding well-crafted systems."}>
-    <p slot="text">Pre-aligning on initial fundamentals and interaction approaches helped guide a thoughtful, consistent system of features. One example was our Loyalty program, transforming once-dry, static surveys into rewarded, visually engaging, community-driven polls.</p>
+  <Sec id="system" label="Systems" title="Fundamentals informing well-crafted systems.">
+    <p slot="text">Pre-aligning on initial fundamentals and interaction approaches helped guide a thoughtful, consistent system of features. One example was in our Loyalty program, building from just dry, static surveys into a much more visually engaging, community-driven tool belt of feedback features.</p>
     <div class="grid-3 phones" data-stagger>
       <Media src={c('21-image21.mp4')} w={750} h={1334} frame="soft" />
       <Media src={c('22-ezgif-com-gif-maker-6.mp4')} w={500} h={890} frame="soft" />
@@ -97,14 +97,8 @@ const results = [
   .joined .col > :global(.m .box) { border-radius: 0; }
   .joined .col > :global([data-reveal]) { opacity: 1; translate: none; transition: none; }
   .joined .col > :global(.m:last-child .box img) { object-fit: cover; object-position: top; }
-  /* Fundamentals: three columns of animations, widths weighted so all three end at
-     the same height (the last visual in each column absorbs any few-px difference). */
-  .motion-grid { display: grid; grid-template-columns: 0.638fr 0.577fr 0.74fr; gap: clamp(1rem, 2.2vw, 1.75rem); align-items: stretch; }
-  .mcol { display: flex; flex-direction: column; gap: clamp(1rem, 2.2vw, 1.75rem); }
-  .mcol > :global(.m:last-child) { flex: 1; display: flex; flex-direction: column; }
-  .mcol > :global(.m:last-child .box) { flex: 1; aspect-ratio: auto !important; }
-  @media (max-width: 700px) {
-    .motion-grid { grid-template-columns: 1fr; }
-    .mcol > :global(.m:last-child .box) { aspect-ratio: inherit; }
-  }
+  /* Fundamentals: three equal columns, top-aligned, stacked as in the original layout. */
+  .motion-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); align-items: start; }
+  .mcol { display: flex; flex-direction: column; gap: clamp(1rem, 2vw, 1.5rem); }
+  @media (max-width: 700px) { .motion-grid { grid-template-columns: 1fr; } }
 </style>
