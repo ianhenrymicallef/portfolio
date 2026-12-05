@@ -7,10 +7,10 @@ import { titleCase } from '../../lib/titleCase';
   layout="stack": text, then visuals full width below (default slot).
   slot="text": the section copy. slot="after": a full-width row below a split.
 */
-interface Props { id: string; label: string; kicker?: string; title: string; layout?: 'split' | 'stack'; }
-const { id, label, kicker = label, title, layout = 'stack' } = Astro.props;
+interface Props { id: string; label: string; kicker?: string; title: string; layout?: 'split' | 'stack'; navBreak?: boolean; }
+const { id, label, kicker = label, title, layout = 'stack', navBreak = false } = Astro.props;
 ---
-<section class:list={['sec', `sec-${layout}`]} id={id} data-section data-label={titleCase(label)}>
+<section class:list={['sec', `sec-${layout}`]} id={id} data-section data-label={titleCase(label)} data-nav-break={navBreak ? '' : undefined}>
   <div class="cs-wrap">
     <div class="sec-grid">
       <div class="sec-head" data-stagger>
