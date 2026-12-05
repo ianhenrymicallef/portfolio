@@ -28,7 +28,7 @@ export const tiles: Tile[] = [
     title: 'Sunrun',
     blurb:
       'Directed the next generation of product design and B2B sales app for the largest solar panel company in the country.',
-    tags: ['Design Leadership', 'Concept', 'B2B/B2C'],
+    tags: ['Design Leadership', 'Concepting', 'B2B/B2C'],
     media: { name: 'sunrun', width: 1280, height: 720 },
   },
   {
@@ -44,7 +44,7 @@ export const tiles: Tile[] = [
     title: 'Samsung',
     blurb:
       "Led the redesign of Samsung's Global Homepage, Disney/Star Wars collaboration, Galaxy S10 5G Launch, and many other .COM projects.",
-    tags: ['E-commerce', '.com', 'Mgmt'],
+    tags: ['E-commerce', '.com', 'B2B/B2C'],
     media: { name: 'samsung', width: 1000, height: 600 },
   },
   {
