@@ -5,7 +5,10 @@ import Sec from '../../../components/cs/Sec.astro';
 import Media from '../../../components/cs/Media.astro';
 import Results from '../../../components/cs/Results.astro';
 import Top from '../../../components/srx/Top.astro';
+import SizzleFull from '../../../components/srx/SizzleFull.astro';
+import Features from '../../../components/srx/Features.astro';
 import Bar from '../../../components/srx/Bar.astro';
+import Journeys from '../../../components/srx/Journeys.astro';
 import Areas from '../../../components/srx/Areas.astro';
 import OBChapters from '../../../components/srx/OBChapters.astro';
 import Principles from '../../../components/srx/Principles.astro';
@@ -18,11 +21,12 @@ import '../../../components/srx/srx.css';
   <Sec id="sales-app" label="Sales App" kicker="Track A · Sales App" title="Rebuilding the app reps sell solar with." layout="split">
     <p slot="text">Sunrun's reps sell solar on a tablet, in people's homes. Their app was busy and unclear, more an interactive slide deck than a tool, and hard to move around during a live sale.</p>
     <p slot="text">Over six months, I led three UX designers, three UI designers and a UX writer, hand in hand with our product lead, to rebuild it from the ground up: 12 features, five of them net new, in Sunrun's new brand.</p>
-    <Media src={x('ipad-profile.webp')} w={1300} h={918} frame="plain" />
-    <div slot="after" class="grid-3" data-stagger>
+    <Media src={x('ipad-profile.webp')} w={1332} h={960} frame="plain" />
+    <div slot="after" class="grid-2" data-stagger>
       <Media src={x('old-usage.webp')} w={754} h={411} frame="soft" caption="Before · Usage" />
       <Media src={x('old-peak.webp')} w={794} h={400} frame="soft" caption="Before · Peak rates" />
       <Media src={x('current-state.webp')} w={723} h={390} frame="soft" caption="Before · Current-state audit" />
+      <Media src={x('f-login-old.webp')} w={1133} h={746} frame="soft" caption="Before · Login" />
     </div>
   </Sec>
 
@@ -37,13 +41,16 @@ import '../../../components/srx/srx.css';
     <OBChapters mode="stepper" />
   </Sec>
 
+  <Sec id="features" label="Features" title="Twelve features, one clear system.">
+    <p slot="text">Beyond the Offer Builder, every feature reps touch was rebuilt: login, lead creation with neighborhood proof points, the presentation, tasks and the checkout hub.</p>
+    <Features />
+  </Sec>
+
   <Sec id="handoff" label="Handoff" kicker="Track A · Sales App" title="Documented to the last detail.">
     <p slot="text">Every feature went to engineering with layout, functional, accessibility and product annotations, built on one design system for native and web that I shaped with my fellow creative leads.</p>
-    <div class="grid-2" data-stagger>
-      <Media src={x('checkout-ux.webp')} w={1524} h={815} frame="soft" caption="Checkout · UX flows" />
-      <Media src={x('checkout-annot.webp')} w={1471} h={814} frame="soft" caption="Checkout · Annotated handoff" />
-    </div>
-    <div><span class="vis-label">Annotated handoff · Lead Creation</span><Media src={x('annotated.webp')} w={2400} h={5583} frame="soft" /></div>
+    <Media src={x('checkout-ux.webp')} w={1524} h={815} frame="soft" caption="Checkout · UX flows" />
+    <Media src={x('checkout-annot.webp')} w={1471} h={814} frame="soft" caption="Checkout · Annotated handoff" />
+    <div class="srx-narrow"><span class="vis-label">Annotated Handoff · Lead Creation (Excerpt)</span><Media src={x('annotated-top.webp')} w={2400} h={2250} frame="soft" /></div>
   </Sec>
 
   <Sec id="testing" label="Testing" kicker="Track A · Sales App" title="Tested monthly with the reps who use it.">
@@ -53,18 +60,14 @@ import '../../../components/srx/srx.css';
 
   <Sec id="vision" label="The vision" kicker="Track B · Next generation" title="Meanwhile: what comes next for Sunrun.">
     <p slot="text">In parallel, I was the primary creative on a vision sprint with my Strategy and UX co-leads: eighteen concepts across three journeys for existing customers, homeowners and the wider clean-energy community.</p>
-    <div class="grid-3" data-stagger>
-      <Media src={x('vision-iot.mp4')} w={1600} h={1004} frame="plain" caption="Journey 1 · Home IoT" />
-      <Media src={x('vision-score.mp4')} w={1600} h={996} frame="plain" caption="Journey 2 · SUN Score" />
-      <Media src={x('vision-community.mp4')} w={1600} h={1004} frame="plain" caption="Journey 3 · Community" />
-    </div>
     <Areas />
+    <Journeys cards={false} />
   </Sec>
 
-  <Sec id="sizzle" label="Sizzle" kicker="Track B · Next generation" title="A sizzle to kick off the future." layout="split">
-    <p slot="text">We closed the sprint with a sizzle film for Sunrun's CTO and C-suite: an exciting way to present the vision and start the roadmap.</p>
-    <p slot="text">The two tracks fed each other. The Sales App's smart product recommendations grew into a vision for a green marketplace of partner brands.</p>
-    <Media src="/cs/sunrun/02-sr-nextgen-sizzle-1.mp4" w={1600} h={900} frame="shadow" />
+
+  <Sec id="sizzle" label="Sizzle" title="The full sizzle, sound on." >
+    <p slot="text">We closed the vision sprint with a sizzle film for Sunrun's CTO and C-suite, voiced by a hired voice artist: an exciting way to present the vision and start the roadmap.</p>
+    <SizzleFull />
   </Sec>
 
   <Bar on="b" />

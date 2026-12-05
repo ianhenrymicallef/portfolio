@@ -19,18 +19,18 @@ const { mode = 'stepper' } = Astro.props;
     {chapters.map((c, i) => (
       <div class:list={['srx-step', { rev: i % 2 === 1 }]}>
         <div class="txt" data-reveal><span class="i">{String(i + 1).padStart(2, '0')} · {c.k}</span><h3>{c.t}</h3><p>{c.d}</p></div>
-        <Media src={x(c.f + '.mp4')} w={1300} h={918} frame="plain" />
+        <Media src={x(c.f + '.mp4')} w={1332} h={960} frame="plain" />
       </div>
     ))}
   </div>
 )}
 {mode === 'grid' && (
-  <div class="grid-3" data-stagger>
-    {chapters.slice(0, 6).map((c, i) => <Media src={x(c.f + '.mp4')} w={1300} h={918} frame="plain" caption={`${i + 1}. ${c.k}`} />)}
+  <div class="grid-2 srx-roomy" data-stagger>
+    {chapters.slice(0, 6).map((c, i) => <Media src={x(c.f + '.mp4')} w={1332} h={960} frame="plain" caption={`${i + 1}. ${c.k}`} />)}
   </div>
 )}
 {mode === 'hero' && (
   <div class="grid-2" data-stagger>
-    {[chapters[2], chapters[4]].map((c) => <Media src={x(c.f + '.mp4')} w={1300} h={918} frame="plain" caption={c.k} />)}
+    {[chapters[2], chapters[4]].map((c) => <Media src={x(c.f + '.mp4')} w={1332} h={960} frame="plain" caption={c.k} />)}
   </div>
 )}

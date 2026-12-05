@@ -54,3 +54,10 @@
 }
 .cards.srx-five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 @media (max-width: 900px) { .cards.srx-five { grid-template-columns: 1fr 1fr; } }
+.srx-narrow { max-width: 62%; margin-inline: auto; width: 100%; }
+.srx-roomy { row-gap: clamp(2rem, 4vw, 3rem); }
+.srx-sizzle video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; background: #000; box-shadow: 0 24px 60px -20px rgba(0,0,0,.28); }
+.srx-pr { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: clamp(2rem, 4vw, 3rem); }
+.srx-pr > div { grid-column: span 2; }
+.srx-pr > div:nth-child(4) { grid-column: 2 / span 2; }
+@media (max-width: 900px) { .srx-narrow { max-width: 100%; } .srx-pr { grid-template-columns: 1fr 1fr; } .srx-pr > div, .srx-pr > div:nth-child(4) { grid-column: auto; } }

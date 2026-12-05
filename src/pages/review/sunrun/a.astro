@@ -5,6 +5,8 @@ import Sec from '../../../components/cs/Sec.astro';
 import Media from '../../../components/cs/Media.astro';
 import Results from '../../../components/cs/Results.astro';
 import Top from '../../../components/srx/Top.astro';
+import SizzleFull from '../../../components/srx/SizzleFull.astro';
+import Features from '../../../components/srx/Features.astro';
 import Bar from '../../../components/srx/Bar.astro';
 import Market from '../../../components/srx/Market.astro';
 import Areas from '../../../components/srx/Areas.astro';
@@ -28,19 +30,15 @@ import '../../../components/srx/srx.css';
     <Journeys />
   </Sec>
 
-  <Sec id="sizzle" label="Sizzle" kicker="Part 1 · The vision" title="Kicking off the future with leadership." layout="split">
-    <p slot="text">To close the sprint, we turned the concepts into a sizzle film: an exciting way to present the vision to Sunrun's CTO and C-suite, and the starting point for a roadmap of what to build next.</p>
-    <p slot="text">The ideas also fed straight back into today's product. Smart product recommendations from the Sales App grew into a vision for a green marketplace of partner brands.</p>
-    <Media src="/cs/sunrun/02-sr-nextgen-sizzle-1.mp4" w={1600} h={900} frame="shadow" />
-  </Sec>
 
   <Sec id="starting-point" label="Starting point" kicker="Part 2 · The Sales App" title="An app reps used every day, and struggled with.">
     <p slot="text">At the same time, I led a six-month redesign of the tablet app Sunrun's reps use to sell solar in people's homes. The existing app was busy and unclear, closer to an interactive slide deck than a tool, and hard to move between during a live sale.</p>
     <p slot="text">The task: overhaul it from the ground up for ease, clarity and efficiency, add the features reps had been requesting for years and bring in Sunrun's new brand identity.</p>
-    <div class="grid-3" data-stagger>
+    <div class="grid-2" data-stagger>
       <Media src={x('old-usage.webp')} w={754} h={411} frame="soft" caption="Before · Usage" />
       <Media src={x('old-peak.webp')} w={794} h={400} frame="soft" caption="Before · Peak rates" />
       <Media src={x('current-state.webp')} w={723} h={390} frame="soft" caption="Before · Current-state audit" />
+      <Media src={x('f-login-old.webp')} w={1133} h={746} frame="soft" caption="Before · Login" />
     </div>
     <div>
       <span class="vis-label">The Features We Redesigned</span>
@@ -58,10 +56,10 @@ import '../../../components/srx/srx.css';
       <div class="card"><span class="k">Review</span><p>Weekly presentations to the CTO and stakeholders.</p></div>
       <div class="card"><span class="k">Test</span><p>Monthly sessions with reps on interactive prototypes.</p></div>
     </div>
-    <div class="grid-2" data-stagger>
-      <Media src={x('brief.webp')} w={694} h={375} frame="soft" caption="Creative brief · Customer Profile" />
+    
+      <Media src={x('brief.webp')} w={2400} h={1310} frame="soft" caption="Creative brief · Customer Profile" />
       <Media src={x('journey-map.webp')} w={1467} h={1070} frame="soft" caption="The vision team's journey map, shared with the app team" />
-    </div>
+
   </Sec>
 
   <Sec id="offer-builder" label="Offer Builder" kicker="Part 2 · The Sales App" title="Offer Builder: from first visit to signed contract.">
@@ -69,19 +67,29 @@ import '../../../components/srx/srx.css';
     <OBChapters mode="stepper" />
   </Sec>
 
+  <Sec id="features" label="Features" title="Twelve features, one clear system.">
+    <p slot="text">Beyond the Offer Builder, every feature reps touch was rebuilt: login, lead creation with neighborhood proof points, the presentation, tasks and the checkout hub.</p>
+    <Features />
+  </Sec>
+
   <Sec id="handoff" label="Handoff" kicker="Part 2 · The Sales App" title="Built on one system, documented to the last detail.">
     <p slot="text">Alongside my fellow creative leads, we applied Sunrun's new brand to one design system for both consumer and business products, documented for native and web with Storybook links. Every feature then went to engineering with layout, functional, accessibility and product annotations.</p>
-    <div class="grid-3" data-stagger>
-      <Media src={x('ddl-button.webp')} w={2400} h={1350} frame="soft" caption="Design system · Buttons" />
+    <Media src={x('ddl-button.webp')} w={2400} h={1350} frame="soft" caption="Design system · Buttons" />
+    <div class="grid-2" data-stagger>
       <Media src={x('ddl-select.webp')} w={1377} h={1292} frame="soft" caption="Design system · Select" />
       <Media src={x('ddl-pagination.webp')} w={1092} h={1245} frame="soft" caption="Design system · Pagination" />
     </div>
-    <div><span class="vis-label">Annotated handoff · Lead Creation</span><Media src={x('annotated.webp')} w={2400} h={5583} frame="soft" /></div>
+    <div class="srx-narrow"><span class="vis-label">Annotated Handoff · Lead Creation (Excerpt)</span><Media src={x('annotated-top.webp')} w={2400} h={2250} frame="soft" /></div>
   </Sec>
 
   <Sec id="results" label="Results" title="Tested with the reps who use it every day.">
     <p slot="text">After each feature, we took interactive prototypes to monthly sessions with 80+ sales reps, measuring discoverability, time on assigned tasks and click-through. Reps were excited to finally have the features they'd asked for, and to have been part of the redesign.</p>
     <Results items={results} />
+  </Sec>
+
+  <Sec id="sizzle" label="Sizzle" title="The full sizzle, sound on." >
+    <p slot="text">To close the vision sprint, we turned the concepts into a sizzle film for Sunrun's CTO and C-suite, voiced by a hired voice artist: an exciting way to present the vision and the starting point for a roadmap of what to build next.</p>
+    <SizzleFull />
   </Sec>
 
   <Bar on="a" />

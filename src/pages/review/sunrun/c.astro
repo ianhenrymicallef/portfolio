@@ -5,6 +5,8 @@ import Sec from '../../../components/cs/Sec.astro';
 import Media from '../../../components/cs/Media.astro';
 import Results from '../../../components/cs/Results.astro';
 import Top from '../../../components/srx/Top.astro';
+import SizzleFull from '../../../components/srx/SizzleFull.astro';
+import Features from '../../../components/srx/Features.astro';
 import Bar from '../../../components/srx/Bar.astro';
 import Market from '../../../components/srx/Market.astro';
 import Journeys from '../../../components/srx/Journeys.astro';
@@ -44,10 +46,10 @@ import '../../../components/srx/srx.css';
     <p slot="text">The most common reason I've seen work miss the mark is a problem that was never clearly defined. On the vision track, we sized every audience Sunrun could grow into. On the app track, every feature started with interviews with reps and product managers, a creative brief and landscape research.</p>
     <p slot="text">The tracks traded inputs too. My UX co-lead's journey map from the vision sprint became a key resource for the app designers, showing where reps and customers struggled most.</p>
     <Market />
-    <div class="grid-2" data-stagger>
+    
       <Media src={x('journey-map.webp')} w={1467} h={1070} frame="soft" caption="Journey map" />
-      <Media src={x('brief.webp')} w={694} h={375} frame="soft" caption="Creative brief · Customer Profile" />
-    </div>
+      <Media src={x('brief.webp')} w={2400} h={1310} frame="soft" caption="Creative brief · Customer Profile" />
+
   </Sec>
 
   <Sec id="explore" label="Explore" title="A shared point of view before any screens.">
@@ -67,15 +69,24 @@ import '../../../components/srx/srx.css';
     <div><span class="vis-label">First pass · Lifestyle bundles</span><Media src={x('ob-v1.webp')} w={2383} h={1012} frame="soft" /></div>
   </Sec>
 
+  <Sec id="features" label="Features" title="Twelve features, one clear system.">
+    <p slot="text">Beyond the Offer Builder, every feature reps touch was rebuilt: login, lead creation with neighborhood proof points, the presentation, tasks and the checkout hub.</p>
+    <Features />
+  </Sec>
+
   <Sec id="deliver" label="Deliver" title="A sizzle for leadership, a blueprint for engineering.">
     <p slot="text">Each track ended with the right deliverable for its audience. The vision became a sizzle film to kick off the roadmap with Sunrun's leadership. Every app feature went to engineering with layout, functional, accessibility and product annotations.</p>
-    <Media src="/cs/sunrun/02-sr-nextgen-sizzle-1.mp4" w={1600} h={900} frame="shadow" caption="Vision sizzle" />
-    <div><span class="vis-label">Annotated handoff · Lead Creation</span><Media src={x('annotated.webp')} w={2400} h={5583} frame="soft" /></div>
+    <div class="srx-narrow"><span class="vis-label">Annotated Handoff · Lead Creation (Excerpt)</span><Media src={x('annotated-top.webp')} w={2400} h={2250} frame="soft" /></div>
   </Sec>
 
   <Sec id="results" label="Results" title="Validated with the people it was for.">
     <p slot="text">The vision was presented and roadmapped with Sunrun's executive leadership. The app was tested monthly with 80+ sales reps on interactive prototypes, measuring discoverability, time on task and click-through.</p>
     <Results items={results} />
+  </Sec>
+
+  <Sec id="sizzle" label="Sizzle" title="The full sizzle, sound on." >
+    <p slot="text">The vision track's final deliverable: a sizzle film for Sunrun's CTO and C-suite, voiced by a hired voice artist, to kick off the roadmap.</p>
+    <SizzleFull />
   </Sec>
 
   <Bar on="c" />

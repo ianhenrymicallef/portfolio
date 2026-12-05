@@ -1,0 +1,11 @@
+---
+import Media from '../cs/Media.astro';
+const x = (n: string) => `/cs/sunrun/x/${n}`;
+const f = [
+  ['f-login-new', 'Login'], ['f-lead-splash', 'Lead creation'], ['f-lead-map', 'Lead creation · Neighborhood map'],
+  ['f-pres-intro', 'Presentation'], ['f-tasks-hub', 'Tasks hub'], ['f-checkout-hub', 'Checkout hub'],
+];
+---
+<div class="grid-2 srx-roomy" data-stagger>
+  {f.map(([n, c]) => <Media src={x(n + '.webp')} w={1133} h={746} frame="soft" caption={c} />)}
+</div>
