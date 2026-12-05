@@ -6,8 +6,8 @@ import Media from '../../components/cs/Media.astro';
 import Results from '../../components/cs/Results.astro';
 const c = (n: string) => `/cs/verizon/${n}`;
 const results = [
-  { value: 11, prefix: '+', suffix: '%', label: 'app engagement (sessions and time in app), year over year' },
-  { value: 45, suffix: '%', label: 'account growth in a year, keeping the #1 agency-partner rating' },
+  { value: 11, prefix: '+', suffix: '%', label: 'app engagement YoY\n(sessions and time in app)' },
+  { value: 45, suffix: '%', label: 'account growth in a year, keeping our #1 agency-partner rating' },
   { value: 7, label: 'designers led across three UX/UI teams' },
 ];
 ---
@@ -18,9 +18,9 @@ const results = [
     lede="Loyalty features and a redesigned card dashboard that kept Verizon customers coming back."
     media={{ src: c('00-scsdfreen-recording-2022-12-28-at-12-44-52-pm-1.mp4'), w: 1600, h: 904, frame: 'shadow' }}
     tldr={[
-      { k: 'Problem', v: 'Lorem ipsum: the problem in one line, to write together.' },
-      { k: 'What I did', v: 'Led seven designers through gamified loyalty features and a full redesign of the Visa Card dashboard, validated with user feedback sessions.' },
-      { k: 'Outcome', v: 'App engagement up 11% year over year, and a key driver of the account growing 45%.' },
+      { k: 'Objective', v: 'Tactically develop UX/UI optimizations on established products like Fios, while expanding the scale of the newer Loyalty and Visa programs.' },
+      { k: 'What I did', v: "Guided three concurrent workstreams in executing Verizon's business goals and product strategy, while finding consistent moments to push the envelope." },
+      { k: 'Outcome', v: 'Dozens of feature launches and tactical updates helped increase app engagement 11% YoY and grow our anchor account 45%.' },
     ]}
     facts={[
       { k: 'When', v: '2021 – 2022' },
@@ -30,51 +30,17 @@ const results = [
     results={results}
   />
 
-  <Sec id="challenge" label="Challenge" title="Three programs, one goal: give people a reason to come back.">
-    <p slot="text">Lorem ipsum: the problem in a sentence or two, to write together.</p>
+  <Sec id="challenge" label="Challenge" title="Three programs, one goal.">
+    <p slot="text">No matter which product or workstream, the goal was consistent: keep giving customers a reason to come back. In some cases that was quite literal, through the Loyalty program's perks. In others, it came through established products like Fios or the new Verizon Visa Card.</p>
     <div class="cards t-soft" data-stagger>
-      <div class="card"><span class="k">Loyalty</span><p>Rewards and gamified features in the Verizon app.</p></div>
-      <div class="card"><span class="k">Visa Card</span><p>The card dashboard: activity, rewards, offers and support.</p></div>
-      <div class="card"><span class="k">Fios</span><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+      <div class="card"><span class="k">Loyalty Track</span><p>Expanding Verizon's native loyalty program with far more depth, gamification and engaging interaction design.</p></div>
+      <div class="card"><span class="k">Visa Card Track</span><p>Launching this net-new product with a carefully crafted dashboard hub, helping users easily understand its value while highlighting additional business priorities.</p></div>
+      <div class="card"><span class="k">Fios Track</span><p>Tactical weekly sprints and updates to the native and .com experiences, consistently maximizing ease of use for people managing their home internet.</p></div>
     </div>
   </Sec>
 
-  <Sec id="engagement" label="Engagement" title="Milestones, achievements and an earnings calculator.">
-    <p slot="text">Loyalty and gamification features to drive engagement with the Verizon Visa Card, tested first through qualitative user feedback sessions.</p>
-    <div class="grid-3 phones" data-stagger>
-      <Media src={c('01-coasdfmp-1.mp4')} w={750} h={1340} caption="Milestones" />
-      <Media src={c('02-mobilecalc.mp4')} w={750} h={1340} caption="Earnings calculator" />
-      <Media src={c('03-comp-1.mp4')} w={750} h={1340} caption="Achievements" />
-    </div>
-  </Sec>
-
-  <Sec id="dashboard" label="Dashboard" title="One hub for activity, rewards, offers and support.">
-    <p slot="text">A fully redesigned Credit Card Dashboard in three tabs, each with testing, annotations, prototyping and alternate states.</p>
-    <div><span class="vis-label">Rewards</span><div class="pair"><Media src={c('04-mvod-mycard-nofios-25mo.webp')} w={1440} h={2604} crop={1.25} /><Media src={c('05-mvom-mycard-nofios-25mo-e1672253166573.webp')} w={371} h={1506} crop={0.39} /></div></div>
-    <div><span class="vis-label">Offers</span><div class="pair"><Media src={c('07-mvo-offers-opened.webp')} w={1441} h={1890} crop={1.25} /><Media src={c('06-mvom-offers-opened-e1672253561296.webp')} w={375} h={1094} crop={0.39} /></div></div>
-    <div><span class="vis-label">Support</span><div class="pair"><Media src={c('08-mvod-support-closed.webp')} w={1440} h={3039} crop={1.25} /><Media src={c('09-mvom-support-closed-e1672253772606.webp')} w={375} h={1734} crop={0.39} /></div></div>
-  </Sec>
-
-  <Sec id="process" label="Process" title="Even an onboarding modal went through the full process.">
-    <p slot="text">Requirements gathering, product strategy and UX/UI sprints, with creative briefs, OKR definition, competitive research and FigJam/Miro brainstorms.</p>
-    <div class="cards t-steps" data-stagger>
-      <div class="card"><span class="k">Brief</span><p>Requirements, OKRs and the creative brief.</p></div>
-      <div class="card"><span class="k">Research</span><p>Landscape and competitive analysis.</p></div>
-      <div class="card"><span class="k">Ideate</span><p>FigJam and Miro brainstorms.</p></div>
-      <div class="card"><span class="k">Sprint</span><p>UX/UI sprints to a tested execution.</p></div>
-    </div>
-    <div class="grid-3" data-stagger>
-      <Media src={c('10-image9.mp4')} w={760} h={514} frame="soft" />
-      <Media src={c('12-image10.mp4')} w={760} h={514} frame="soft" />
-      <Media src={c('14-image13.mp4')} w={760} h={514} frame="soft" />
-      <Media src={c('11-image5-e1672255081209.webp')} w={750} h={827} frame="soft" />
-      <Media src={c('13-image8-e1672255222268.webp')} w={750} h={813} frame="soft" />
-      <Media src={c('15-image3-e1672255242609.webp')} w={750} h={827} frame="soft" />
-    </div>
-  </Sec>
-
-  <Sec id="motion" label="Motion" title="Animation to explain interactions, and to win alignment.">
-    <p slot="text">Breaking down core interactions and atomic design for a Survey/Poll Feedback System, and using motion to bring the design team and client partners into the work.</p>
+  <Sec id="motion" label="Fundamentals" title="Starting from quality fundamentals.">
+    <p slot="text">Verizon has a very simple, restricted brand. My focus was on turning that limitation into a strength with clear, clean design, using elegant motion and interaction design principles to add depth to our executions. Breaking down core interactions and atomic design also helped guide team discussions and bring client partners into the work.</p>
     <div class="motion-grid" data-stagger>
       <Media src={c('16-image2.mp4')} w={750} h={588} frame="soft" />
       <Media src={c('17-image12.mp4')} w={750} h={588} frame="soft" />
@@ -84,8 +50,8 @@ const results = [
     </div>
   </Sec>
 
-  <Sec id="system" label="System" title="Fundamentals first, so the system held together.">
-    <p slot="text">Establishing these fundamentals early let the team reach a tighter system design that all parties felt confident and aligned in.</p>
+  <Sec id="system" label="Systems" title={"Established fundamentals,\nthen guiding well-crafted systems."}>
+    <p slot="text">Pre-aligning on initial fundamentals and interaction approaches helped guide a thoughtful, consistent system of features. One example was our Loyalty program, transforming once-dry, static surveys into rewarded, visually engaging, community-driven polls.</p>
     <div class="grid-3 phones" data-stagger>
       <Media src={c('21-image21.mp4')} w={750} h={1334} frame="soft" />
       <Media src={c('22-ezgif-com-gif-maker-6.mp4')} w={500} h={890} frame="soft" />
@@ -93,14 +59,46 @@ const results = [
     </div>
   </Sec>
 
-  <Sec id="results" label="Results" title="More engagement, and a bigger account.">
-    <p slot="text">Engagement lifted year over year, and the work was a key driver in growing the account.</p>
+  <Sec id="process" label="Processes" title="Guiding thoughtful, organized weekly design sprints.">
+    <p slot="text">Whether as the design lead or guiding designers, each sprint consistently followed a formal design process broken into weekly cadences. We'd team up with our client product partners through their requirements gathering and product strategy. Then I'd help scope and size UX/UI sprints with project managers. Finally, we'd develop creative briefs, pull landscape research and coordinate FigJam/Miro brainstorms.</p>
+    <div class="grid-3 joined" data-stagger>
+      <div class="col"><Media src={c('10-image9.mp4')} w={760} h={514} frame="plain" /><Media src={c('11-image5-e1672255081209.webp')} w={750} h={827} frame="plain" /></div>
+      <div class="col"><Media src={c('12-image10.mp4')} w={760} h={514} frame="plain" /><Media src={c('13-image8-e1672255222268.webp')} w={750} h={827} frame="plain" /></div>
+      <div class="col"><Media src={c('14-image13.mp4')} w={760} h={514} frame="plain" /><Media src={c('15-image3-e1672255242609.webp')} w={750} h={827} frame="plain" /></div>
+    </div>
+  </Sec>
+
+  <Sec id="engagement" label="Engagement" title="Milestones, achievements and an earnings calculator.">
+    <p slot="text">We also commonly incorporated gamification to elevate drier parts of the experience into ones users would be more compelled to engage with and complete. Fun motion, rewards and real-time results pushed these experiences and launches even further.</p>
+    <div class="grid-3 phones" data-stagger>
+      <Media src={c('01-coasdfmp-1.mp4')} w={750} h={1340} caption="Milestones" />
+      <Media src={c('02-mobilecalc.mp4')} w={750} h={1340} caption="Earnings calculator" />
+      <Media src={c('03-comp-1.mp4')} w={750} h={1340} caption="Achievements" />
+    </div>
+  </Sec>
+
+  <Sec id="dashboard" label="Dashboard" title="Guiding the team's launch of a brand-new Visa dashboard.">
+    <p slot="text">These features supplemented a fully redesigned Credit Card Dashboard: a single hub housing each user's activity, rewards, offers and support. It was divided into three tabs (Rewards, Offers and Support), carefully balancing a number of business priorities. Each page involved comprehensive testing, annotations, prototyping and alternate states.</p>
+    <div><span class="vis-label">Rewards</span><div class="pair"><Media src={c('04-mvod-mycard-nofios-25mo.webp')} w={1440} h={2604} crop={1.25} /><Media src={c('05-mvom-mycard-nofios-25mo-e1672253166573.webp')} w={371} h={1506} crop={0.39} /></div></div>
+    <div><span class="vis-label">Offers</span><div class="pair"><Media src={c('07-mvo-offers-opened.webp')} w={1441} h={1890} crop={1.25} /><Media src={c('06-mvom-offers-opened-e1672253561296.webp')} w={375} h={1094} crop={0.39} /></div></div>
+    <div><span class="vis-label">Support</span><div class="pair"><Media src={c('08-mvod-support-closed.webp')} w={1440} h={3039} crop={1.25} /><Media src={c('09-mvom-support-closed-e1672253772606.webp')} w={375} h={1734} crop={0.39} /></div></div>
+  </Sec>
+
+  <Sec id="results" label="Results" title="More engagement, bigger account.">
+    <p slot="text">All of this work helped grow Verizon's app engagement by 11% over my time there. Through that, we not only maintained our #1 agency-partner rating with our anchor client but also grew the account 45%.</p>
     <Results items={results} />
   </Sec>
 
 </CaseLayout>
 
 <style>
+  /* Each process column was one tall visual, split into two files: rejoin them
+     seamlessly, with one outline and one reveal for the whole column. */
+  .joined .col { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--cs-radius, 6px); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06); }
+  .joined .col > :global(.m) { margin: 0; }
+  .joined .col > :global(.m .box) { border-radius: 0; }
+  .joined .col > :global([data-reveal]) { opacity: 1; translate: none; transition: none; }
+  .joined .col > :global(.m:last-child .box img) { object-fit: cover; object-position: top; }
   .motion-grid { columns: 3 240px; column-gap: clamp(1rem, 2.2vw, 1.75rem); }
   .motion-grid > :global(*) { break-inside: avoid; margin-bottom: clamp(1rem, 2.2vw, 1.75rem); }
 </style>

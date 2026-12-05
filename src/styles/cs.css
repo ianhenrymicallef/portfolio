@@ -60,7 +60,7 @@
   display: block; font-size: clamp(2.8rem, 5.5vw, 4.8rem); line-height: 1; font-weight: 300;
   letter-spacing: -0.04em; color: #111; font-variant-numeric: tabular-nums; white-space: nowrap;
 }
-.results .lbl { display: block; margin-top: 0.7rem; font-size: 0.95rem; line-height: 1.45; color: var(--cs-muted); max-width: 18rem; text-wrap: balance; }
+.results .lbl { display: block; white-space: pre-line; margin-top: 0.7rem; font-size: 0.95rem; line-height: 1.45; color: var(--cs-muted); max-width: 18rem; text-wrap: balance; }
 
 /* ───────────── Story sections ───────────── */
 .sec { counter-increment: sec; }
@@ -76,7 +76,8 @@
   font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cs-muted);
 }
 .sec-num::before { content: counter(sec, decimal-leading-zero) ' — '; }
-.cs-h2 {
+.cs-h2 { white-space: pre-line;
+  
   margin: 0 0 1.1rem; font-size: clamp(1.6rem, 2.6vw, 2.25rem); line-height: 1.18;
   font-weight: 400; letter-spacing: -0.02em; color: #151515; text-wrap: balance;
 }
@@ -124,7 +125,7 @@
    t-steps: numbered steps joined by a hairline (not tiles). */
 .cards { counter-reset: tile; }
 .cards > * { counter-increment: tile; position: relative; }
-.cards[class*='t-'] .card { background: #f4f4f2; border: 0; border-radius: 16px; box-shadow: none; }
+.cards[class*='t-'] .card { background: #f8f8f8; border: 0; border-radius: 16px; box-shadow: none; }
 .t-chip .card::before { content: counter(tile); display: grid; place-items: center; width: 2rem; height: 2rem; margin-bottom: 1.1rem; border-radius: 50%; background: #fff; color: #1c1c1c; font-size: 0.8125rem; font-weight: 600; }
 
 .cards.t-steps { gap: 0; }
@@ -133,6 +134,7 @@
 .t-steps .card::after { content: ''; position: absolute; top: 1.2rem; left: 2.4rem; right: 0; height: 1px; background: #e0dfdb; }
 .t-steps .card:last-child::after { display: none; }
 .t-steps .card .k { color: #1c1c1c; font-size: 0.8125rem; }
+.t-soft .card .k { color: #434241; margin-bottom: 0.7rem; font-size: 0.9rem; }
 
 .cards.t-thumb .card { padding: 0; overflow: hidden; }
 .t-thumb .card .thumb { display: block; height: clamp(9rem, 13vw, 12rem); overflow: hidden; background: #f4f4f2; }
