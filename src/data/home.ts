@@ -44,7 +44,7 @@ export const tiles: Tile[] = [
     title: 'Samsung',
     blurb:
       "Led the redesign of Samsung's Global Homepage, Disney/Star Wars collaboration, Galaxy S10 5G Launch, and many other .COM projects.",
-    tags: ['E-commerce', '.com', 'B2B/B2C'],
+    tags: ['E-commerce', '.COM', 'B2B/B2C'],
     media: { name: 'samsung', width: 1000, height: 600 },
   },
   {
@@ -63,7 +63,7 @@ export const moreTiles: Tile[] = [
     slug: 'bbh',
     title: 'BBH Global',
     blurb: 'Built a global website and visual design system for the ad agency Bartle Bogle Hegarty.',
-    tags: ['.com', 'Motion', 'Interaction'],
+    tags: ['.COM', 'Motion', 'Interaction'],
     media: null,
     image: '/cs/bbh/00-bbh.webp',
   },
