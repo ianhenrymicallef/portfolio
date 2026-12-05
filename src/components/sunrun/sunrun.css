@@ -1,0 +1,47 @@
+/* Sunrun case study only. */
+.sr-market { display: grid; gap: 0.9rem; }
+.sr-market .row { display: grid; grid-template-columns: 7.5rem 1fr; align-items: center; gap: 1.25rem; }
+.sr-market .n { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 300; letter-spacing: -0.02em; color: #151515; }
+.sr-market .bar { position: relative; height: 3.1rem; border-radius: 10px; background: #f8f8f8; overflow: hidden; }
+.sr-market .bar i { position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: 10px; background: linear-gradient(90deg, #dbe7ff, #fbf1c7); }
+.sr-market .bar span { position: relative; z-index: 1; display: flex; align-items: center; height: 100%; padding-left: 1rem; font-size: 0.9375rem; color: #3a3936; white-space: nowrap; }
+.sr-note { margin-top: 0.9rem; font-size: 0.8rem; color: #989898; }
+
+.sr-steps { display: grid; gap: clamp(3rem, 6vw, 5rem); }
+.sr-step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.sr-step .i { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8a8782; }
+.sr-step h3 { margin: 0.5rem 0 0.6rem; font-size: 1.375rem; font-weight: 500; line-height: 1.3; color: #151515; }
+.sr-step p { margin: 0; font-size: 1rem; line-height: 1.65; color: #55534f; }
+.sr-step.rev { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); }
+.sr-step.rev > .txt { order: 2; }
+
+.sr-pr { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(0.6rem, 1.4vw, 1.1rem); row-gap: clamp(2rem, 4vw, 3rem); }
+.sr-pr > div { grid-column: span 2; }
+.sr-pr > div:nth-child(4) { grid-column: 2 / span 2; }
+.sr-pr h4 { margin: 0.8rem 0 0.25rem; font-size: 1rem; font-weight: 600; color: #151515; }
+.sr-pr p { margin: 0; font-size: 0.875rem; line-height: 1.5; color: #66645f; }
+
+.sr-roomy { row-gap: clamp(2rem, 4vw, 3rem); }
+.sr-group + .sr-group { margin-top: clamp(1rem, 2vw, 1.5rem); }
+
+.sr-sizzle video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--cs-radius, 6px); background: #000; box-shadow: 0 1.4rem 2.6rem rgba(0, 0, 0, 0.09); }
+
+/* Journey map: click to see it larger */
+.sr-zoom { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; text-align: left; font: inherit; }
+.sr-zoom .pill { position: absolute; right: 1rem; bottom: 1rem; z-index: 2; padding: 0.5rem 0.9rem; border-radius: 999px; background: rgba(28, 28, 28, 0.86); color: #fff; font-size: 0.8125rem; letter-spacing: 0.02em; transition: background 0.2s; }
+.sr-zoom:hover .pill { background: #000; }
+.sr-lb { position: fixed; inset: 0; z-index: 200; display: none; background: rgba(18, 18, 18, 0.92); overflow: auto; overscroll-behavior: contain; }
+.sr-lb.open { display: block; }
+.sr-lb img { display: block; width: var(--lbw, 200%); max-width: none; height: auto; margin: clamp(3.5rem, 6vw, 5rem) auto; border-radius: 6px; cursor: zoom-out; }
+.sr-lb .x { position: fixed; top: 1rem; right: 1rem; z-index: 2; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: #fff; color: #111; font-size: 1.4rem; line-height: 1; cursor: pointer; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); }
+html.sr-lock { overflow: hidden; }
+
+@media (max-width: 900px) {
+  .sr-step, .sr-step.rev { grid-template-columns: 1fr; }
+  .sr-step.rev > .txt { order: 0; }
+  .sr-pr { grid-template-columns: 1fr 1fr; }
+  .sr-pr > div, .sr-pr > div:nth-child(4) { grid-column: auto; }
+  .sr-market .row { grid-template-columns: 5.5rem 1fr; }
+}
+.cards.sr-five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 900px) { .cards.sr-five { grid-template-columns: 1fr 1fr; } }

@@ -16,7 +16,7 @@ interface Props {
   caption?: string;  /* label shown ABOVE the visual */
   label?: string;  /* placeholder text */
   crop?: number;
-  frame?: 'plain' | 'shadow' | 'soft';
+  frame?: 'plain' | 'shadow' | 'soft' | 'card';
   class?: string;
 }
 const {
@@ -56,6 +56,7 @@ const poster = kind === 'video' && src ? src.replace(/\.mp4$/, '.jpg') : undefin
   .box { position: relative; overflow: hidden; border-radius: var(--cs-radius, 6px); background: var(--cs-ph, #e8e8e5); }
   .f-shadow .box { box-shadow: 0 1.4rem 2.6rem rgba(0, 0, 0, 0.09); }
   .f-soft .box { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06); }
+  .f-card .box { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 1.4rem 2.6rem rgba(0, 0, 0, 0.09); }
   img, video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
   /* Gentle parallax drift on a few visuals (set by the case-study layout). */
   .m[data-drift] .box { transform: translateY(calc(var(--drift, 0) * 1px)); will-change: transform; }

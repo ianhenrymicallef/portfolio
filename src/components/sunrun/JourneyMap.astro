@@ -1,0 +1,31 @@
+---
+/* Journey map: full width, click to open a larger, scrollable view. */
+import Media from '../cs/Media.astro';
+---
+<div>
+  <button class="sr-zoom" type="button" data-lb-open aria-label="Open the journey map larger">
+    <Media src="/cs/sunrun/x/journey-map.webp" w={1461} h={1045} frame="card" />
+    <span class="pill">Expand ↗</span>
+  </button>
+  <div class="sr-lb" data-lb role="dialog" aria-modal="true" aria-label="Journey map" hidden>
+    <button class="x" type="button" data-lb-close aria-label="Close">×</button>
+    <img src="/cs/sunrun/x/journey-map-2x.webp" alt="Customer and Sunrun journey map, from Discover to Grow" width="2922" height="2090" loading="lazy" data-lb-close />
+  </div>
+</div>
+<script>
+  const open = document.querySelector<HTMLElement>('[data-lb-open]');
+  const lb = document.querySelector<HTMLElement>('[data-lb]');
+  if (open && lb) {
+    const close = () => { lb.classList.remove('open'); lb.hidden = true; document.documentElement.classList.remove('sr-lock'); open.focus(); };
+    open.addEventListener('click', () => {
+      const w = open.getBoundingClientRect().width;
+      lb.style.setProperty('--lbw', Math.min(w * 2, 2922, Math.max(innerWidth * 1.6, 900)) + 'px');
+      lb.hidden = false; lb.classList.add('open'); document.documentElement.classList.add('sr-lock');
+      requestAnimationFrame(() => { lb.scrollLeft = (lb.scrollWidth - lb.clientWidth) / 2; lb.scrollTop = 0; });
+      lb.querySelector<HTMLElement>('.x')?.focus();
+    });
+    lb.querySelectorAll('[data-lb-close]').forEach((el) => el.addEventListener('click', close));
+    lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
+  }
+</script>

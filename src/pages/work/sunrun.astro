@@ -4,8 +4,14 @@ import CaseHero from '../../components/cs/CaseHero.astro';
 import Sec from '../../components/cs/Sec.astro';
 import Media from '../../components/cs/Media.astro';
 import Results from '../../components/cs/Results.astro';
+import Market from '../../components/sunrun/Market.astro';
+import Principles from '../../components/sunrun/Principles.astro';
+import Features from '../../components/sunrun/Features.astro';
+import JourneyMap from '../../components/sunrun/JourneyMap.astro';
+import SizzleFull from '../../components/sunrun/SizzleFull.astro';
+import '../../components/sunrun/sunrun.css';
 const v = (n: string) => `/cs/sunrun/${n}.mp4`;
-const L = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
+const x = (n: string) => `/cs/sunrun/x/${n}`;
 const j1 = ['04-screen-recording-2022-12-30-at-3-28-08-pm', '05-screen-recording-2022-12-30-at-3-47-06-pm', '06-screen-recording-2022-12-30-at-3-45-07-pm', '07-screen-recording-2022-12-30-at-3-46-15-pm', '08-screen-recording-2022-12-30-at-3-44-08-pm', '09-screen-recording-2022-12-30-at-3-48-11-pm'];
 const j2 = ['10-i1', '11-i4', '12-i2', '13-i5', '14-i3', '15-i6'];
 const j3 = ['16-e1', '18-e5', '19-e4', '20-e2', '21-e6'];
@@ -23,7 +29,7 @@ const results = [
     media={{ src: '/cs/sunrun/02-sr-nextgen-sizzle-1.mp4', w: 1600, h: 900, frame: 'shadow' }}
     tldr={[
       { k: 'Objective', v: "Sunrun needed a vision for growing beyond its ~1M core customers, and a better everyday tool for the reps who sell its systems." },
-      { k: 'What I did', v: 'Led creative across both: eighteen 0-to-1 concepts across three journeys, then 12 Sales App features with product and engineering.' },
+      { k: 'What I did', v: 'Led creative across both: 18 0-to-1 concepts across three journeys, then 12 Sales App features with product and engineering.' },
       { k: 'Outcome', v: 'Presented and roadmapped the future vision to executive leadership. The Sales App launched with a 95% good-or-better rating.' },
     ]}
     facts={[
@@ -34,57 +40,102 @@ const results = [
     results={results}
   />
 
-  <Sec id="challenge" label="Challenge" title="Grow from 1M customers toward a 100M-homeowner market.">
-    <p slot="text">Sunrun needed a vision for growth beyond its ~1M core customers. As Creative Lead, I had nine weeks with partnered Strategy and UX Leads to concept what the next generation of Sunrun could look like.</p>
-    <p slot="text">The goal: a future vision that created expanded value, grew the business and connected with customers in new ways.</p>
-    <Media src="/cs/sunrun/03-screen-shot-2022-12-30-at-3-17-04-pm.webp" w={2000} h={1124} caption="The vision sprint" />
+  <Sec id="challenge" label="Challenge" title="A new client, and two very different asks.">
+    <p slot="text">Sunrun was newly signed, and I was brought on to co-lead all of its product work, with a clear goal from agency leadership: grow Sunrun into our second anchor client.</p>
+    <p slot="text">That meant two tracks: first a fast, open-ended vision sprint to show Sunrun's C-suite what the company could become, then a rigorous six-month redesign of the app its reps sell with every day.</p>
   </Sec>
 
-  <Sec id="approach" label="Approach" title="Three journeys, one for each audience we could grow into.">
-    <p slot="text">We split the work into three user journeys, each dedicated to a potential user base: existing customers, the larger homeowner community and the (even larger) clean-energy community.</p>
+  <Sec id="future-vision" label="Future Vision" title="Sizing who Sunrun could grow into.">
+    <p slot="text">With my Strategy and UX co-leads, I had nine weeks to concept the next generation of Sunrun. We started by sizing every audience beyond its 750K customers, then set one objective for every concept: simplicity, control and possibility for anyone connecting with clean energy.</p>
+    <Market />
+  </Sec>
+
+  <Sec id="three-journeys" label="Three Journeys" title="18 concepts across three journeys.">
+    <p slot="text">We organized the work into three journeys, each for a growing audience: existing customers, the larger homeowner community and the even larger clean-energy community. I was the primary creative across all 18 concepts, with two UI designers and a motion designer.</p>
     <div class="cards t-soft" data-stagger>
-      <div class="card"><span class="k">Journey 1 · Customers</span><p>Home IoT, with a single ecosystem and marketplace that rewards a greener lifestyle.</p></div>
-      <div class="card"><span class="k">Journey 2 · Homeowners</span><p>A partner-led SUN Score that ties clean-energy choices to home value.</p></div>
-      <div class="card"><span class="k">Journey 3 · Community</span><p>Shared energy, currency and investment, plus events that engage younger generations.</p></div>
+      <div class="card"><span class="k">Journey 1 · Customers</span><p>Home IoT: one ecosystem and marketplace that rewards a greener lifestyle, from the phone to the fridge.</p></div>
+      <div class="card"><span class="k">Journey 2 · Homeowners</span><p>A partner-led SUN Score, tying clean-energy choices to the value of your home.</p></div>
+      <div class="card"><span class="k">Journey 3 · Community</span><p>Shared energy, currency and investment, plus events that bring in younger generations.</p></div>
     </div>
-    <div class="grid-2" data-stagger>
-      <Media label="Needed: sprint process (workshop board, concept sorting)" w={4} h={3} frame="soft" />
-      <Media label="Needed: early sketches or wireframes" w={4} h={3} frame="soft" />
+    <div class="sr-group"><span class="vis-label">Journey 1 · Home IoT</span>
+      <div class="grid-3 sr-roomy" data-stagger>{j1.map((n) => <Media src={v(n)} w={570} h={516} frame="shadow" />)}</div>
     </div>
-  </Sec>
-
-  <Sec id="home-iot" label="Home IoT" kicker="Journey 1 · Customers" title="An ecosystem that rewards a greener lifestyle.">
-    <p slot="text">Themed around Home IoT: one ecosystem and marketplace across devices, from the phone to the fridge to the smart display.</p>
-    <div class="grid-3" data-stagger>{j1.map((n) => <Media src={v(n)} w={570} h={516} frame="soft" />)}</div>
-  </Sec>
-
-  <Sec id="sun-score" label="SUN Score" kicker="Journey 2 · Homeowners" title="A SUN Score that links clean energy to home value.">
-    <p slot="text">Guiding homeowners by correlating clean-energy choices with their home's value, through a partner-led "Sustainability Utilization Number": a new standard for measuring clean energy.</p>
-    <div class="grid-3" data-stagger>{j2.map((n) => <Media src={v(n)} w={582} h={526} frame="soft" />)}</div>
-  </Sec>
-
-  <Sec id="community" label="Community" kicker="Journey 3 · Community" title="Leading the wider clean-energy community.">
-    <p slot="text">Engaging younger, more active generations through shared energy, currency and investment platforms, plus a communal system of events, experiences and activations.</p>
-    <div class="grid-3" data-stagger>
-      {j3.slice(0, 1).map((n) => <Media src={v(n)} w={582} h={526} frame="soft" />)}
-      <Media src="/cs/sunrun/17-screen-shot-2022-12-30-at-4-30-02-pm.webp" w={582} h={525} frame="soft" />
-      {j3.slice(1).map((n) => <Media src={v(n)} w={582} h={526} frame="soft" />)}
+    <div class="sr-group"><span class="vis-label">Journey 2 · SUN Score</span>
+      <div class="grid-3 sr-roomy" data-stagger>{j2.map((n) => <Media src={v(n)} w={582} h={526} frame="shadow" />)}</div>
+    </div>
+    <div class="sr-group"><span class="vis-label">Journey 3 · Community</span>
+      <div class="grid-3 sr-roomy" data-stagger>
+        {j3.slice(0, 1).map((n) => <Media src={v(n)} w={582} h={526} frame="shadow" />)}
+        <Media src="/cs/sunrun/17-screen-shot-2022-12-30-at-4-30-02-pm.webp" w={582} h={525} frame="shadow" />
+        {j3.slice(1).map((n) => <Media src={v(n)} w={582} h={526} frame="shadow" />)}
+      </div>
     </div>
   </Sec>
 
-  <Sec id="sales-app" label="Sales App" title="Then we shipped: a faster app for the reps who sell solar." layout="split">
-    <p slot="text">Next came a six-month redesign of the app reps use every day. With product and engineering, we took it from requirements gathering to a tested launch: 12 features, five of them net new, tested with 80+ sales reps.</p>
-    <p slot="text">{L}</p>
-    <Media label="Needed: Sales App hero screens" w={4} h={3} />
-    <div slot="after" class="grid-3" data-stagger>
-      <Media label="Needed: rep research / ride-along notes" w={4} h={3} frame="soft" />
-      <Media label="Needed: wireframes" w={4} h={3} frame="soft" />
-      <Media label="Needed: usability test findings" w={4} h={3} frame="soft" />
+  <Sec id="journey-map" label="Journey Map" title="Mapping where the experience breaks down.">
+    <p slot="text">My UX co-lead mapped the full journey for both the customer and Sunrun, from discovering solar to growing with it, with sentiment scored at every step. It showed exactly where people struggled, and where new products and services could help.</p>
+    <JourneyMap />
+  </Sec>
+
+  <Sec id="sizzle" label="Sizzle" title="Kicking off the roadmap with leadership." layout="split">
+    <p slot="text">To close the sprint, we turned the concepts into a sizzle film, voiced by a hired voice artist, to present the vision to Sunrun's CTO and C-suite.</p>
+    <p slot="text">It became the starting point for a roadmap of what to build next.</p>
+    <SizzleFull />
+  </Sec>
+
+  <Sec id="sales-app" label="Sales App" title="The tablet app reps sell solar with, rebuilt.">
+    <p slot="text">Six months, 12 features (five net new) and a team of seven, turning a clunky slide-deck app into a fast, clear tool for selling in people's homes.</p>
+    <div><span class="vis-label">Before</span>
+      <div class="grid-2" data-stagger>
+        <Media src={x('old-usage.webp')} w={754} h={411} frame="card" caption="Usage" />
+        <Media src={x('old-peak.webp')} w={794} h={400} frame="card" caption="Peak rates" />
+      </div>
     </div>
   </Sec>
 
-  <Sec id="results" label="Results" title="A tested launch reps preferred.">
-    <p slot="text">Usability testing with 80+ sales reps before launch.</p>
+  <Sec id="principles" label="Principles" title="Five principles for every sprint.">
+    <p slot="text">Before designing a screen, we defined what a great sales tool should feel like. Each principle came with in- and out-of-category research and how it applied to our work, so 12 feature sprints stayed consistent no matter who was designing.</p>
+    <Principles />
+  </Sec>
+
+  <Sec id="process" label="Process" title="A repeatable sprint for 12 features.">
+    <p slot="text">Every feature started the same way. Our product lead ran interviews with reps and their product managers, and I joined to pull out questions, data and feedback. From those debriefs we wrote creative briefs and gathered landscape research.</p>
+    <p slot="text">I led three UX designers, three UI designers and a UX writer through FigJam brainstorms and one to three rounds of UX, then UI. Each week we presented to Sunrun's CTO, and each month we tested with real reps.</p>
+    <div class="cards t-steps sr-five" data-stagger>
+      <div class="card"><span class="k">Inputs</span><p>Rep and PM interviews, product debriefs, landscape research.</p></div>
+      <div class="card"><span class="k">Brief</span><p>A creative brief and thought starters per feature.</p></div>
+      <div class="card"><span class="k">UX → UI</span><p>FigJam brainstorms, one to three UX rounds, then UI.</p></div>
+      <div class="card"><span class="k">Review</span><p>Weekly presentations to the CTO and stakeholders.</p></div>
+      <div class="card"><span class="k">Test</span><p>Monthly sessions with reps on interactive prototypes.</p></div>
+    </div>
+    <Media src={x('brief.webp')} w={2400} h={1294} frame="card" caption="Creative brief · Customer Profile" />
+    <Media src={x('figjam-plan.webp')} w={1683} h={871} frame="card" caption="Sprint planning across features" />
+  </Sec>
+
+  <Sec id="features" label="Features" title="From first visit to signed contract.">
+    <p slot="text">Our first take grouped products into lifestyle bundles, but reps wanted fewer clicks and the products to be the show. Since we could already predict exactly how many panels and batteries a home needed, we led with that, and carried the idea through every step of the sale.</p>
+    <Features />
+  </Sec>
+
+  <Sec id="essentials" label="Essentials" title="And the everyday essentials.">
+    <p slot="text">The remaining four features reps use every day: signing in, creating leads with neighborhood proof points, a task-based dashboard and support.</p>
+    <div class="grid-2 sr-roomy" data-stagger>
+      <Media src={x('f-login-new.webp')} w={1133} h={746} frame="card" caption="Login" />
+      <Media src={x('f-lead-map.webp')} w={1133} h={752} frame="card" caption="Lead creation" />
+      <Media src={x('f-tasks-hub.webp')} w={1133} h={744} frame="card" caption="Dashboard" />
+      <Media src={x('f-support-new.webp')} w={1133} h={746} frame="card" caption="Support" />
+    </div>
+  </Sec>
+
+  <Sec id="handoff" label="Handoff" title="Built on one system, documented to the last detail.">
+    <p slot="text">Alongside my fellow creative leads, we applied Sunrun's new brand to one design system for both consumer and business products, documented for native and web with Storybook links. Every feature then went to engineering with layout, functional, accessibility and product annotations.</p>
+    <Media src={x('ddl-button.webp')} w={2400} h={1272} frame="card" caption="Design system · Buttons" />
+    <Media src={x('checkout-ux.webp')} w={1524} h={815} frame="shadow" caption="Checkout · UX flows" />
+    <Media src={x('annotated-top.webp')} w={2400} h={1125} frame="card" caption="Annotated handoff · Lead Creation" />
+  </Sec>
+
+  <Sec id="results" label="Results" title="Tested with the reps who use it every day.">
+    <p slot="text">After each feature, we took interactive prototypes to monthly sessions with 80+ sales reps, measuring discoverability, time on assigned tasks and click-through. Reps were excited to finally have the features they'd asked for, and to have been part of the redesign.</p>
     <Results items={results} />
   </Sec>
 
