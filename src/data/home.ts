@@ -20,15 +20,15 @@ export const tiles: Tile[] = [
     title: 'Wells Fargo',
     blurb:
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    tags: ['AI Prototyping', 'Design Systems'],
+    tags: ['AI Prototyping', 'Design Systems', 'Native/.com'],
     media: null,
   },
   {
     slug: 'sunrun',
     title: 'Sunrun',
     blurb:
-      'Directed the next generation of product design for the largest solar panel company in the country.',
-    tags: ['Design Leadership', 'Concepting', 'Motion'],
+      'Directed the next generation of product design and B2B sales app for the largest solar panel company in the country.',
+    tags: ['Design Leadership', 'Concept', 'B2B'],
     media: { name: 'sunrun', width: 1280, height: 720 },
   },
   {
@@ -36,7 +36,7 @@ export const tiles: Tile[] = [
     title: 'Verizon',
     blurb:
       "Drove digital solutions and business growth across Verizon's Loyalty, Visa Card, and Fios programs.",
-    tags: ['Product Design', 'UX', 'Animation'],
+    tags: ['Gamification', 'Loyalty', 'Motion'],
     media: { name: 'verizon', width: 1280, height: 732 },
   },
   {
@@ -44,7 +44,7 @@ export const tiles: Tile[] = [
     title: 'Samsung',
     blurb:
       "Led the redesign of Samsung's Global Homepage, Disney/Star Wars collaboration, Galaxy S10 5G Launch, and many other .COM projects.",
-    tags: ['Product Design', 'Motion', 'Web'],
+    tags: ['E-commerce', '.com', 'Management'],
     media: { name: 'samsung', width: 1000, height: 600 },
   },
   {
@@ -52,7 +52,7 @@ export const tiles: Tile[] = [
     title: 'Marriott',
     blurb:
       'Built a comprehensive digital ecosystem to support 30 Marriott brands along with booking flows, third-party sites, a mobile application, and more.',
-    tags: ['Mobile App', 'User Interface', 'Branding'],
+    tags: ['Design System', 'Component Library', 'Brand'],
     media: { name: 'marriott', width: 1280, height: 712 },
   },
 ];
@@ -63,7 +63,7 @@ export const moreTiles: Tile[] = [
     slug: 'bbh',
     title: 'BBH Global',
     blurb: 'Built a global website and visual design system for the ad agency Bartle Bogle Hegarty.',
-    tags: ['Web', 'Design Systems', 'Motion'],
+    tags: ['.com', 'Motion', 'Interaction'],
     media: null,
     image: '/cs/bbh/00-bbh.webp',
   },
@@ -71,7 +71,7 @@ export const moreTiles: Tile[] = [
     slug: 'trestique',
     title: 'TrèStiQue',
     blurb: "A comprehensive redesign of a beauty brand's online platform and visual branding.",
-    tags: ['E-commerce', 'Visual Design'],
+    tags: ['E-commerce', 'Marketplace', 'UX/UI'],
     media: null,
     image: '/cs/trestique/00-artboardtres.webp',
   },
