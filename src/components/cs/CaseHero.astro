@@ -38,7 +38,7 @@ const { brand, logo, lede, media, tldr, facts, results } = Astro.props;
         {facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
       </dl>
       {tldr && <ul class="tldr" data-stagger>{tldr.map((t) => <li><b>{t.k}</b><span>{t.v}</span></li>)}</ul>}
-      {results && <Results items={results} />}
+      {results && <div class="nn-wrap"><b class="nn" data-reveal>Notable numbers</b><Results items={results} /></div>}
     </div>
   </div>
 </header>
