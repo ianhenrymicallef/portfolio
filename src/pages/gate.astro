@@ -1,0 +1,48 @@
+---
+/*
+  The password page for gated case studies. The middleware serves this page's HTML
+  in place of a locked URL (so the address stays the case study's), and swaps in
+  the error line after a wrong password. Never linked or indexed.
+*/
+import Base from '../layouts/Base.astro';
+---
+<Base title="Password protected" noindex>
+  <main class="gate">
+    <h1>Password protected</h1>
+    <p>Enter the password from my resume, or head back to the <a href="/">homepage</a>.</p>
+    <form method="POST" class="gate-form" novalidate>
+      <span class="g-wrap">
+        <input class="g-pw" type="password" name="password" placeholder="Enter password..." aria-label="Password" autocomplete="current-password" autofocus />
+        <button class="g-go" type="submit" disabled aria-label="Unlock"><span aria-hidden="true">→</span></button>
+      </span>
+      <p class="g-err" data-gate-err hidden>That password didn’t work. Try again.</p>
+    </form>
+  </main>
+</Base>
+
+<style>
+  .gate { min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 1.1rem; padding: 7rem 1.5rem 5rem; text-align: center; }
+  h1 { margin: 0; font-size: clamp(2.2rem, 4.2vw, 3.25rem); font-weight: 300; letter-spacing: -0.03em; color: #151515; }
+  p { margin: 0; max-width: 40rem; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.55; color: #6b6964; }
+  p a { color: #1c1c1c; text-decoration: underline; text-decoration-color: rgba(0, 0, 0, 0.2); text-underline-offset: 0.25em; }
+  p a:hover { text-decoration-color: rgba(0, 0, 0, 0.6); }
+  .gate-form { display: grid; justify-items: center; gap: 0.9rem; margin-top: 1.4rem; }
+  .g-wrap { position: relative; display: inline-flex; align-items: center; width: min(24rem, 86vw); height: 3.4rem; border: 1px solid #d6d5d1; border-radius: 999px; background: #fff; transition: border-color 0.3s; }
+  .g-wrap:focus-within { border-color: #1c1c1c; }
+  .g-pw { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0 3.8rem 0 1.5rem; border: 0; border-radius: 999px; background: transparent; box-shadow: none; outline: none; font: inherit; font-size: 1.0625rem; color: #1c1c1c; }
+  .g-pw::placeholder { color: #b3b1ac; opacity: 1; }
+  .g-go { -webkit-appearance: none; appearance: none; position: absolute; right: 0.4rem; top: 50%; width: 2.6rem; height: 2.6rem; margin: -1.3rem 0 0; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #2c2b2a; color: #fff; font-size: 1.05rem; cursor: pointer; transition: background 0.25s, color 0.25s; }
+  .g-go:disabled { background: #f4f4f4; color: #cdcbc7; cursor: default; }
+  .g-go:not(:disabled):hover { background: #000; }
+  .g-err { font-size: 0.9375rem; color: #b00020; }
+  .gate-form.shake .g-wrap { animation: g-shake 0.4s; }
+  @keyframes g-shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
+</style>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('.g-pw')!;
+  const go = document.querySelector<HTMLButtonElement>('.g-go')!;
+  input.addEventListener('input', () => { go.disabled = !input.value; });
+  const err = document.querySelector<HTMLElement>('[data-gate-err]');
+  if (err && !err.hidden) document.querySelector('.gate-form')?.classList.add('shake');
+</script>

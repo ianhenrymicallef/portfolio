@@ -72,12 +72,13 @@ const href = `/work/${tile.slug}`;
     font: inherit; font-size: 0.875rem; color: var(--color-ink); transition: opacity 0.25s;
   }
   .pw:focus, .pw:focus-visible { outline: none; }
+  .pw::placeholder { color: #b3b1ac; opacity: 1; }
   .pw-go {
     -webkit-appearance: none; appearance: none; position: absolute; right: 0.3rem; top: 50%; width: 1.8rem; height: 1.8rem; margin: -0.9rem 0 0;
     display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
     background: #2c2b2a; color: #fff; font-size: 0.8125rem; cursor: pointer; transition: background 0.25s, color 0.25s, opacity 0.25s, transform 0.35s var(--ease-out);
   }
-  .pw-go:disabled { background: #eceae6; color: #a3a19c; cursor: default; }
+  .pw-go:disabled { background: #f4f4f4; color: #cdcbc7; cursor: default; }
   .pw-go:not(:disabled):hover { background: #000; }
   .pw-go:focus-visible { outline: 2px solid var(--color-link); outline-offset: 2px; }
   .pw-check { position: absolute; right: 0.3rem; top: 50%; width: 1.8rem; height: 1.8rem; margin-top: -0.9rem; pointer-events: none; opacity: 0; transform: scale(0.5); transition: opacity 0.25s, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }

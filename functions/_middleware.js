@@ -6,7 +6,7 @@
   Setup in Cloudflare: Workers & Pages → this project → Settings → Variables and Secrets
   → add a Secret named PORTFOLIO_PASSWORD. Changing it logs everyone out.
 
-  Visitors get a simple password form. A correct password sets a signed cookie
+  Visitors get the site's password page (src/pages/gate.astro). A correct password sets a signed cookie
   that lasts 30 days. Nothing else on the site is affected.
 */
 
@@ -46,39 +46,16 @@ function setCookies(token) {
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-function form(error = false) {
-  const html = `<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Password protected · Ian Micallef</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>
-  body{font-family:'Work Sans',system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;background:#fff;color:#1c1c1c}
-  form{display:grid;gap:.9rem;width:min(360px,90vw)}
-  h1{margin:0;font-size:1.75rem;font-weight:400;letter-spacing:-.02em}
-  p{margin:0;color:#6b6964;line-height:1.5}
-  .row{display:flex;gap:.6rem;margin-top:.6rem}
-  input{flex:1;min-width:0;font:inherit;padding:.8rem 1.1rem;border-radius:999px;border:1px solid #d6d5d1;outline:none}
-  input:focus{border-color:#1c1c1c}
-  button{font:inherit;font-weight:600;padding:.8rem 1.3rem;border-radius:999px;border:0;background:#2c2b2a;color:#fff;cursor:pointer}
-  button:disabled{background:#e4e3df;color:#9b9994;cursor:default}
-  .err{color:#b00020;font-size:.9rem}
-  a{color:inherit}
-</style></head>
-<body><form method="POST">
-  <h1>This case study is password protected.</h1>
-  <p>Enter the password from my resume, or <a href="/">head back to the homepage</a>.</p>
-  <div class="row">
-    <input type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" autofocus required>
-    <button type="submit" disabled>View</button>
-  </div>
-  ${error ? '<p class="err">That password didn’t work.</p>' : ''}
-</form>
-<script>
-  const i=document.querySelector('input'),b=document.querySelector('button');
-  i.addEventListener('input',()=>{b.disabled=!i.value});
-</script></body></html>`;
+/* The password page is a built page of the site (/gate/), so it keeps the real header. */
+async function form(context, error = false) {
+  const { env, request } = context;
+  let html = '';
+  try {
+    const res = await env.ASSETS.fetch(new URL('/gate/', request.url));
+    html = await res.text();
+  } catch { /* fall through */ }
+  if (!html) html = '<!doctype html><title>Password protected</title><form method="POST"><input type="password" name="password"><button>Go</button></form>';
+  if (error) html = html.replace('data-gate-err hidden', 'data-gate-err');
   return new Response(html, {
     status: error ? 401 : 200,
     headers: {
@@ -118,7 +95,7 @@ export async function onRequest(context) {
   if (request.method === 'POST') {
     const data = await request.formData();
     const attempt = String(data.get('password') || '');
-    if (!safeEqual(attempt, secret)) { await wait(600); return form(true); }
+    if (!safeEqual(attempt, secret)) { await wait(600); return form(context, true); }
     const headers = new Headers({ Location: url.pathname });
     for (const c of setCookies(token)) headers.append('Set-Cookie', c);
     return new Response(null, { status: 303, headers });
@@ -127,5 +104,5 @@ export async function onRequest(context) {
   const cookie = readCookie(request, COOKIE);
   if (cookie && safeEqual(cookie, token)) return next();
 
-  return form(false);
+  return form(context, false);
 }
