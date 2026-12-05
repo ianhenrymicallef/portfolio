@@ -1,0 +1,56 @@
+/* Review-only styles for the Sunrun case study options. */
+.srx-bar { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 60; display: flex; gap: 0.35rem; padding: 0.35rem; border-radius: 999px; background: rgba(28, 28, 28, 0.92); box-shadow: 0 10px 30px rgba(0,0,0,0.2); font-size: 0.8125rem; }
+.srx-bar a { color: #cfcdc8; text-decoration: none; padding: 0.45rem 0.85rem; border-radius: 999px; }
+.srx-bar a.on { background: #fff; color: #111; font-weight: 600; }
+.srx-bar a:hover:not(.on) { color: #fff; }
+.srx-part { display: inline-block; margin-bottom: 0.9rem; padding: 0.3rem 0.7rem; border-radius: 999px; background: #f2f1ee; color: #55534f; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Market sizing bars */
+.srx-market { display: grid; gap: 0.9rem; }
+.srx-market .row { display: grid; grid-template-columns: 7.5rem 1fr; align-items: center; gap: 1.25rem; }
+.srx-market .n { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 300; letter-spacing: -0.02em; color: #151515; }
+.srx-market .bar { position: relative; height: 3.1rem; border-radius: 10px; background: #f8f8f8; overflow: hidden; }
+.srx-market .bar i { position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: 10px; background: linear-gradient(90deg, #dbe7ff, #fbf1c7); }
+.srx-market .bar span { position: relative; z-index: 1; display: flex; align-items: center; height: 100%; padding-left: 1rem; font-size: 0.9375rem; color: #3a3936; white-space: nowrap; }
+.srx-note { margin-top: 0.9rem; font-size: 0.8rem; color: #989898; }
+
+/* Chips (product areas, feature lists) */
+.srx-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.srx-chips li { padding: 0.55rem 0.95rem; border-radius: 999px; background: #f8f8f8; color: #3a3936; font-size: 0.9375rem; }
+.srx-chips li.hi { background: #1c1c1c; color: #fff; }
+
+/* Quote / statement */
+.srx-quote { margin: 0; padding: clamp(2rem, 4vw, 3.5rem); border-radius: 16px; background: #f8f8f8; font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 300; line-height: 1.3; letter-spacing: -0.015em; color: #151515; }
+.srx-quote small { display: block; margin-top: 1.2rem; font-size: 0.8rem; letter-spacing: 0.03em; color: #989898; font-weight: 400; }
+
+/* Two-track comparison */
+.srx-tracks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
+.srx-tracks .t { padding: clamp(1.5rem, 2.5vw, 2.2rem); border-radius: 16px; background: #f8f8f8; }
+.srx-tracks .t h3 { margin: 0 0 0.3rem; font-size: 1.25rem; font-weight: 500; color: #151515; }
+.srx-tracks .t .sub { margin: 0 0 1.2rem; font-size: 0.875rem; color: #77756f; }
+.srx-tracks dl { margin: 0; display: grid; gap: 0.9rem; }
+.srx-tracks dt { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8a8782; }
+.srx-tracks dd { margin: 0.2rem 0 0; font-size: 1rem; line-height: 1.55; color: #3a3936; }
+
+/* Offer Builder chapter stepper */
+.srx-steps { display: grid; gap: clamp(3rem, 6vw, 5rem); }
+.srx-step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.srx-step .i { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8a8782; }
+.srx-step h3 { margin: 0.5rem 0 0.6rem; font-size: 1.375rem; font-weight: 500; line-height: 1.3; color: #151515; }
+.srx-step p { margin: 0; font-size: 1rem; line-height: 1.65; color: #55534f; }
+.srx-step.rev { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); }
+.srx-step.rev > .txt { order: 2; }
+
+/* Principles row */
+.srx-pr { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(0.6rem, 1.4vw, 1.1rem); }
+.srx-pr h4 { margin: 0.8rem 0 0.25rem; font-size: 1rem; font-weight: 600; color: #151515; }
+.srx-pr p { margin: 0; font-size: 0.875rem; line-height: 1.5; color: #66645f; }
+
+@media (max-width: 900px) {
+  .srx-tracks, .srx-step, .srx-step.rev { grid-template-columns: 1fr; }
+  .srx-step.rev > .txt { order: 0; }
+  .srx-pr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .srx-market .row { grid-template-columns: 5.5rem 1fr; }
+}
+.cards.srx-five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 900px) { .cards.srx-five { grid-template-columns: 1fr 1fr; } }

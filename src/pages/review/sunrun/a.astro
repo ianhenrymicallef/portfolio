@@ -1,0 +1,88 @@
+---
+/* Option A: two halves, told in order. Part 1 the vision, Part 2 the Sales App. */
+import CaseLayout from '../../../layouts/CaseLayout.astro';
+import Sec from '../../../components/cs/Sec.astro';
+import Media from '../../../components/cs/Media.astro';
+import Results from '../../../components/cs/Results.astro';
+import Top from '../../../components/srx/Top.astro';
+import Bar from '../../../components/srx/Bar.astro';
+import Market from '../../../components/srx/Market.astro';
+import Areas from '../../../components/srx/Areas.astro';
+import Journeys from '../../../components/srx/Journeys.astro';
+import OBChapters from '../../../components/srx/OBChapters.astro';
+import { results, x } from '../../../components/srx/data';
+import '../../../components/srx/srx.css';
+---
+<CaseLayout slug="sunrun" title="Sunrun · Option A">
+  <Top />
+
+  <Sec id="opportunity" label="Opportunity" kicker="Part 1 · The vision" title="Sizing who Sunrun could grow into.">
+    <p slot="text">With my Strategy and UX co-leads, we started by sizing the audiences beyond Sunrun's 750K customers: homes that already had solar, then green-conscious homeowners, then everyone curious about clean energy.</p>
+    <p slot="text">From there, we set one objective for every concept: put simplicity, control and possibility in the hands of every person as they connect with the cleanest energy on earth.</p>
+    <Market />
+    <Areas />
+  </Sec>
+
+  <Sec id="journeys" label="Three journeys" kicker="Part 1 · The vision" title="Eighteen concepts across three journeys.">
+    <p slot="text">We organized the work into three user journeys, each dedicated to a potential user base: existing customers, the larger homeowner community and the even larger clean-energy community. I was the primary creative across all eighteen concepts, with two UI designers and a motion designer.</p>
+    <Journeys />
+  </Sec>
+
+  <Sec id="sizzle" label="Sizzle" kicker="Part 1 · The vision" title="Kicking off the future with leadership." layout="split">
+    <p slot="text">To close the sprint, we turned the concepts into a sizzle film: an exciting way to present the vision to Sunrun's CTO and C-suite, and the starting point for a roadmap of what to build next.</p>
+    <p slot="text">The ideas also fed straight back into today's product. Smart product recommendations from the Sales App grew into a vision for a green marketplace of partner brands.</p>
+    <Media src="/cs/sunrun/02-sr-nextgen-sizzle-1.mp4" w={1600} h={900} frame="shadow" />
+  </Sec>
+
+  <Sec id="starting-point" label="Starting point" kicker="Part 2 · The Sales App" title="An app reps used every day, and struggled with.">
+    <p slot="text">At the same time, I led a six-month redesign of the tablet app Sunrun's reps use to sell solar in people's homes. The existing app was busy and unclear, closer to an interactive slide deck than a tool, and hard to move between during a live sale.</p>
+    <p slot="text">The task: overhaul it from the ground up for ease, clarity and efficiency, add the features reps had been requesting for years and bring in Sunrun's new brand identity.</p>
+    <div class="grid-3" data-stagger>
+      <Media src={x('old-usage.webp')} w={754} h={411} frame="soft" caption="Before · Usage" />
+      <Media src={x('old-peak.webp')} w={794} h={400} frame="soft" caption="Before · Peak rates" />
+      <Media src={x('current-state.webp')} w={723} h={390} frame="soft" caption="Before · Current-state audit" />
+    </div>
+    <div>
+      <span class="vis-label">The Features We Redesigned</span>
+      <ul class="srx-chips"><li>Login</li><li>Dashboard</li><li>Lead Creation</li><li>Customer Profiles</li><li class="hi">Offer Builder</li><li>Proposals</li><li>Virtual Site Surveys</li><li>Utility &amp; Usage</li><li>Checkout</li><li>Support</li></ul>
+    </div>
+  </Sec>
+
+  <Sec id="process" label="Process" kicker="Part 2 · The Sales App" title="A repeatable sprint for twelve features.">
+    <p slot="text">Every feature started the same way. Our product lead ran interviews with the sales team and their product managers, and I joined to pull out questions, data and feedback. From those debriefs we wrote creative briefs and gathered landscape research.</p>
+    <p slot="text">I led three UX designers, three UI designers and a UX writer through FigJam brainstorms, one to three rounds of UX and then UI. Each week we presented to Sunrun's CTO, and each month we tested with real reps.</p>
+    <div class="cards t-steps srx-five" data-stagger>
+      <div class="card"><span class="k">Inputs</span><p>Rep and PM interviews, product debriefs, landscape research.</p></div>
+      <div class="card"><span class="k">Brief</span><p>A creative brief and thought starters per feature.</p></div>
+      <div class="card"><span class="k">UX → UI</span><p>FigJam brainstorms, 1–3 UX rounds, then UI.</p></div>
+      <div class="card"><span class="k">Review</span><p>Weekly presentations to the CTO and stakeholders.</p></div>
+      <div class="card"><span class="k">Test</span><p>Monthly sessions with reps on interactive prototypes.</p></div>
+    </div>
+    <div class="grid-2" data-stagger>
+      <Media src={x('brief.webp')} w={694} h={375} frame="soft" caption="Creative brief · Customer Profile" />
+      <Media src={x('journey-map.webp')} w={1467} h={1070} frame="soft" caption="The vision team's journey map, shared with the app team" />
+    </div>
+  </Sec>
+
+  <Sec id="offer-builder" label="Offer Builder" kicker="Part 2 · The Sales App" title="Offer Builder: from first visit to signed contract.">
+    <p slot="text">One of the biggest features, and the heart of the sale. Our first take grouped products into lifestyle bundles, but reps and the client wanted fewer clicks and the products themselves to be the show. So we went back to the drawing board: since we could already predict exactly how many panels and batteries a home needed, and even preferences like panel color, we led with that.</p>
+    <OBChapters mode="stepper" />
+  </Sec>
+
+  <Sec id="handoff" label="Handoff" kicker="Part 2 · The Sales App" title="Built on one system, documented to the last detail.">
+    <p slot="text">Alongside my fellow creative leads, we applied Sunrun's new brand to one design system for both consumer and business products, documented for native and web with Storybook links. Every feature then went to engineering with layout, functional, accessibility and product annotations.</p>
+    <div class="grid-3" data-stagger>
+      <Media src={x('ddl-button.webp')} w={2400} h={1350} frame="soft" caption="Design system · Buttons" />
+      <Media src={x('ddl-select.webp')} w={1377} h={1292} frame="soft" caption="Design system · Select" />
+      <Media src={x('ddl-pagination.webp')} w={1092} h={1245} frame="soft" caption="Design system · Pagination" />
+    </div>
+    <div><span class="vis-label">Annotated handoff · Lead Creation</span><Media src={x('annotated.webp')} w={2400} h={5583} frame="soft" /></div>
+  </Sec>
+
+  <Sec id="results" label="Results" title="Tested with the reps who use it every day.">
+    <p slot="text">After each feature, we took interactive prototypes to monthly sessions with 80+ sales reps, measuring discoverability, time on assigned tasks and click-through. Reps were excited to finally have the features they'd asked for, and to have been part of the redesign.</p>
+    <Results items={results} />
+  </Sec>
+
+  <Bar on="a" />
+</CaseLayout>

@@ -1,0 +1,34 @@
+---
+/* Hero, summary and challenge: unchanged from the live Sunrun page. */
+import CaseHero from '../cs/CaseHero.astro';
+import Sec from '../cs/Sec.astro';
+import Media from '../cs/Media.astro';
+const results = [
+  { value: 30, suffix: '%', label: 'faster task completion for the sales reps in testing' },
+  { value: 81, suffix: '%', label: 'of reps rated the redesigned app excellent' },
+  { value: 95, suffix: '%', label: 'rated it good or better, across 80+ reps tested' },
+];
+---
+<CaseHero
+  brand="Sunrun"
+  logo={{ src: '/logos/sunrun-classic.svg', h: 'clamp(1.6rem, 2.3vw, 2.2rem)' }}
+  lede="Directed the next generation of product design for the largest solar panel company in the country."
+  media={{ src: '/cs/sunrun/02-sr-nextgen-sizzle-1.mp4', w: 1600, h: 900, frame: 'shadow' }}
+  tldr={[
+    { k: 'Objective', v: "Sunrun needed a vision for growing beyond its ~1M core customers, and a better everyday tool for the reps who sell its systems." },
+    { k: 'What I did', v: 'Led creative across both: eighteen 0-to-1 concepts across three journeys, then 12 Sales App features with product and engineering.' },
+    { k: 'Outcome', v: 'Presented and roadmapped the future vision to executive leadership. The Sales App launched with a 95% good-or-better rating.' },
+  ]}
+  facts={[
+    { k: 'When', v: '2022 – 2023' },
+    { k: 'Role', v: 'Creative Director, XD' },
+    { k: 'Team', v: 'Managed 7–9 designers on concurrent sprints,\npartnering with cross-disciplinary leads' },
+  ]}
+  results={results}
+/>
+
+<Sec id="challenge" label="Challenge" title="Grow from 1M customers toward a 100M-homeowner market.">
+  <p slot="text">Sunrun needed a vision for growth beyond its ~1M core customers. As Creative Lead, I had nine weeks with partnered Strategy and UX Leads to concept what the next generation of Sunrun could look like.</p>
+  <p slot="text">The goal: a future vision that created expanded value, grew the business and connected with customers in new ways.</p>
+  <Media src="/cs/sunrun/03-screen-shot-2022-12-30-at-3-17-04-pm.webp" w={2000} h={1124} caption="The vision sprint" />
+</Sec>

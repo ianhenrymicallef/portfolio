@@ -1,0 +1,8 @@
+---
+interface Props { on: string }
+const { on } = Astro.props;
+const opts = [['index', 'All options'], ['a', 'A'], ['b', 'B'], ['c', 'C'], ['d', 'D']];
+---
+<nav class="srx-bar" aria-label="Review options">
+  {opts.map(([k, t]) => <a href={k === 'index' ? '/review/sunrun/' : `/review/sunrun/${k}/`} class:list={{ on: on === k }}>{t}</a>)}
+</nav>

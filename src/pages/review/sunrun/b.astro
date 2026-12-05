@@ -1,0 +1,71 @@
+---
+/* Option B: Sales App first (the deeper, product half), then the vision as the bigger picture. */
+import CaseLayout from '../../../layouts/CaseLayout.astro';
+import Sec from '../../../components/cs/Sec.astro';
+import Media from '../../../components/cs/Media.astro';
+import Results from '../../../components/cs/Results.astro';
+import Top from '../../../components/srx/Top.astro';
+import Bar from '../../../components/srx/Bar.astro';
+import Areas from '../../../components/srx/Areas.astro';
+import OBChapters from '../../../components/srx/OBChapters.astro';
+import Principles from '../../../components/srx/Principles.astro';
+import { results, x } from '../../../components/srx/data';
+import '../../../components/srx/srx.css';
+---
+<CaseLayout slug="sunrun" title="Sunrun · Option B">
+  <Top />
+
+  <Sec id="sales-app" label="Sales App" kicker="Track A · Sales App" title="Rebuilding the app reps sell solar with." layout="split">
+    <p slot="text">Sunrun's reps sell solar on a tablet, in people's homes. Their app was busy and unclear, more an interactive slide deck than a tool, and hard to move around during a live sale.</p>
+    <p slot="text">Over six months, I led three UX designers, three UI designers and a UX writer, hand in hand with our product lead, to rebuild it from the ground up: 12 features, five of them net new, in Sunrun's new brand.</p>
+    <Media src={x('ipad-profile.webp')} w={1300} h={918} frame="plain" />
+    <div slot="after" class="grid-3" data-stagger>
+      <Media src={x('old-usage.webp')} w={754} h={411} frame="soft" caption="Before · Usage" />
+      <Media src={x('old-peak.webp')} w={794} h={400} frame="soft" caption="Before · Peak rates" />
+      <Media src={x('current-state.webp')} w={723} h={390} frame="soft" caption="Before · Current-state audit" />
+    </div>
+  </Sec>
+
+  <Sec id="principles" label="Principles" kicker="Track A · Sales App" title="Five principles for every sprint.">
+    <p slot="text">Before designing a screen, we defined what a great sales tool should feel like. Each principle came with in- and out-of-category research and how it applied to our work, so twelve feature sprints stayed consistent no matter who was designing.</p>
+    <Principles />
+  </Sec>
+
+  <Sec id="offer-builder" label="Offer Builder" kicker="Track A · Sales App" title="Offer Builder: from first visit to signed contract.">
+    <p slot="text">The heart of the sale. Our first pass grouped products into lifestyle bundles, but reps and the client wanted fewer clicks and the products to be the show. So we led with what we already knew: exactly how many panels and batteries a home needed, and even preferences like panel color.</p>
+    <div><span class="vis-label">First pass · Lifestyle bundles</span><Media src={x('ob-v1.webp')} w={2383} h={1012} frame="soft" /></div>
+    <OBChapters mode="stepper" />
+  </Sec>
+
+  <Sec id="handoff" label="Handoff" kicker="Track A · Sales App" title="Documented to the last detail.">
+    <p slot="text">Every feature went to engineering with layout, functional, accessibility and product annotations, built on one design system for native and web that I shaped with my fellow creative leads.</p>
+    <div class="grid-2" data-stagger>
+      <Media src={x('checkout-ux.webp')} w={1524} h={815} frame="soft" caption="Checkout · UX flows" />
+      <Media src={x('checkout-annot.webp')} w={1471} h={814} frame="soft" caption="Checkout · Annotated handoff" />
+    </div>
+    <div><span class="vis-label">Annotated handoff · Lead Creation</span><Media src={x('annotated.webp')} w={2400} h={5583} frame="soft" /></div>
+  </Sec>
+
+  <Sec id="testing" label="Testing" kicker="Track A · Sales App" title="Tested monthly with the reps who use it.">
+    <p slot="text">After each feature, we took interactive prototypes to organized sessions with 80+ reps, measuring discoverability, time on assigned tasks and click-through. Reps were excited to finally have the features they'd asked for, and to have been part of the redesign.</p>
+    <Results items={results} />
+  </Sec>
+
+  <Sec id="vision" label="The vision" kicker="Track B · Next generation" title="Meanwhile: what comes next for Sunrun.">
+    <p slot="text">In parallel, I was the primary creative on a vision sprint with my Strategy and UX co-leads: eighteen concepts across three journeys for existing customers, homeowners and the wider clean-energy community.</p>
+    <div class="grid-3" data-stagger>
+      <Media src={x('vision-iot.mp4')} w={1600} h={1004} frame="plain" caption="Journey 1 · Home IoT" />
+      <Media src={x('vision-score.mp4')} w={1600} h={996} frame="plain" caption="Journey 2 · SUN Score" />
+      <Media src={x('vision-community.mp4')} w={1600} h={1004} frame="plain" caption="Journey 3 · Community" />
+    </div>
+    <Areas />
+  </Sec>
+
+  <Sec id="sizzle" label="Sizzle" kicker="Track B · Next generation" title="A sizzle to kick off the future." layout="split">
+    <p slot="text">We closed the sprint with a sizzle film for Sunrun's CTO and C-suite: an exciting way to present the vision and start the roadmap.</p>
+    <p slot="text">The two tracks fed each other. The Sales App's smart product recommendations grew into a vision for a green marketplace of partner brands.</p>
+    <Media src="/cs/sunrun/02-sr-nextgen-sizzle-1.mp4" w={1600} h={900} frame="shadow" />
+  </Sec>
+
+  <Bar on="b" />
+</CaseLayout>

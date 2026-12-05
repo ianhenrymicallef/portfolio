@@ -1,0 +1,17 @@
+---
+import Media from '../cs/Media.astro';
+const x = (n: string) => `/cs/sunrun/x/${n}`;
+const pr = [
+  ['pr-flexible', 'Flexible', 'Every sale is different, so flows bend to the rep and the home.'],
+  ['pr-simple', 'Simple', 'One clear action at a time, even in a complex sale.'],
+  ['pr-motivating', 'Motivating', 'Progress and payoff the rep and customer can feel.'],
+  ['pr-enabling', 'Enabling', 'Put the right information in the rep’s hands at the right moment.'],
+  ['pr-consistent', 'Consistent', 'The same patterns across every feature, sprint after sprint.'],
+];
+---
+<div>
+  <span class="vis-label">Sales-Specific Principles · each backed by landscape research</span>
+  <div class="srx-pr" data-stagger>
+    {pr.map(([f, t, d]) => <div><Media src={x(f + '.webp')} w={421} h={454} frame="soft" /><h4>{t}</h4><p>{d}</p></div>)}
+  </div>
+</div>

@@ -1,0 +1,51 @@
+---
+/* Option D: lean and visual. Fewer words, bigger work, seven sections. */
+import CaseLayout from '../../../layouts/CaseLayout.astro';
+import Sec from '../../../components/cs/Sec.astro';
+import Media from '../../../components/cs/Media.astro';
+import Results from '../../../components/cs/Results.astro';
+import Top from '../../../components/srx/Top.astro';
+import Bar from '../../../components/srx/Bar.astro';
+import Journeys from '../../../components/srx/Journeys.astro';
+import OBChapters from '../../../components/srx/OBChapters.astro';
+import { results, x } from '../../../components/srx/data';
+import '../../../components/srx/srx.css';
+---
+<CaseLayout slug="sunrun" title="Sunrun · Option D">
+  <Top />
+
+  <Sec id="vision" label="The vision" kicker="Vision sprint" title="Three journeys to grow beyond solar panels.">
+    <p slot="text">With Strategy and UX co-leads, I led creative on eighteen concepts for existing customers, homeowners and the wider clean-energy community.</p>
+    <Journeys cards={false} />
+  </Sec>
+
+  <Sec id="sizzle" label="Sizzle" kicker="Vision sprint" title="A sizzle to kick off the roadmap." layout="split">
+    <p slot="text">Our final deliverable: a sizzle film that brought the vision to Sunrun's CTO and C-suite.</p>
+    <Media src="/cs/sunrun/02-sr-nextgen-sizzle-1.mp4" w={1600} h={900} frame="shadow" />
+  </Sec>
+
+  <Sec id="sales-app" label="Sales App" kicker="Sales App" title="The tablet app reps sell solar with, rebuilt." layout="split">
+    <p slot="text">Six months, 12 features (five net new) and a team of seven, turning a clunky slide-deck app into a fast, clear tool for selling in people's homes.</p>
+    <Media src={x('ipad-profile.webp')} w={1300} h={918} frame="plain" />
+    <div slot="after"><span class="vis-label">Responsive screens across features</span><Media src={x('responsive.webp')} w={1501} h={966} frame="soft" /></div>
+  </Sec>
+
+  <Sec id="offer-builder" label="Offer Builder" kicker="Sales App" title="Offer Builder, end to end.">
+    <p slot="text">From the customer's profile to a signed contract: build a package, design it on the roof, price it, present it and check out.</p>
+    <OBChapters mode="hero" />
+    <OBChapters mode="grid" />
+  </Sec>
+
+  <Sec id="handoff" label="Handoff" kicker="Sales App" title="Every detail, documented.">
+    <p slot="text">One design system for native and web, and annotations for layout, function, accessibility and product on every screen.</p>
+    <div><span class="vis-label">Design system · README and library</span><Media src={x('ddl-readme.webp')} w={2400} h={464} frame="soft" /></div>
+    <div><span class="vis-label">Annotated handoff · Lead Creation</span><Media src={x('annotated.webp')} w={2400} h={5583} frame="soft" /></div>
+  </Sec>
+
+  <Sec id="results" label="Results" title="Reps preferred it, and moved faster.">
+    <p slot="text">Tested monthly with 80+ sales reps on interactive prototypes.</p>
+    <Results items={results} />
+  </Sec>
+
+  <Bar on="d" />
+</CaseLayout>

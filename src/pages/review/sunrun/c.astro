@@ -1,0 +1,82 @@
+---
+/* Option C: one way of working, two tracks. Told by phase (define, explore, design, deliver), with both tracks in each. */
+import CaseLayout from '../../../layouts/CaseLayout.astro';
+import Sec from '../../../components/cs/Sec.astro';
+import Media from '../../../components/cs/Media.astro';
+import Results from '../../../components/cs/Results.astro';
+import Top from '../../../components/srx/Top.astro';
+import Bar from '../../../components/srx/Bar.astro';
+import Market from '../../../components/srx/Market.astro';
+import Journeys from '../../../components/srx/Journeys.astro';
+import OBChapters from '../../../components/srx/OBChapters.astro';
+import Principles from '../../../components/srx/Principles.astro';
+import { results, x } from '../../../components/srx/data';
+import '../../../components/srx/srx.css';
+---
+<CaseLayout slug="sunrun" title="Sunrun · Option C">
+  <Top />
+
+  <Sec id="tracks" label="Two tracks" title="Two tracks, led at the same time.">
+    <p slot="text">Sunrun was a newly signed client, and I was brought on to co-lead all of its product work. That meant two very different tracks at once: a long, rigorous product redesign and a fast, open-ended vision sprint.</p>
+    <div class="srx-tracks" data-stagger>
+      <div class="t">
+        <h3>Track A · Sales App redesign</h3><p class="sub">Six months · 12 features</p>
+        <dl>
+          <div><dt>Goal</dt><dd>Overhaul the reps' clunky sales app for ease, clarity and efficiency, add long-requested features and bring in the new brand.</dd></div>
+          <div><dt>My team</dt><dd>3 UX designers, 3 UI designers and a UX writer.</dd></div>
+          <div><dt>Partners</dt><dd>Product Manager, Strategy Lead, account and project managers.</dd></div>
+          <div><dt>Stakeholders</dt><dd>Sunrun's CTO and product managers, plus the sales teams.</dd></div>
+        </dl>
+      </div>
+      <div class="t">
+        <h3>Track B · Next-gen vision</h3><p class="sub">Vision sprint · 18 concepts</p>
+        <dl>
+          <div><dt>Goal</dt><dd>Expand Sunrun beyond energy production into an ecosystem of clean-energy products, services and experiences.</dd></div>
+          <div><dt>My team</dt><dd>2 UI designers and a motion designer.</dd></div>
+          <div><dt>Partners</dt><dd>Strategy and UX co-leads, account and project directors.</dd></div>
+          <div><dt>Stakeholders</dt><dd>Sunrun's CTO and C-suite.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </Sec>
+
+  <Sec id="define" label="Define" title="Starting from a clear problem.">
+    <p slot="text">The most common reason I've seen work miss the mark is a problem that was never clearly defined. On the vision track, we sized every audience Sunrun could grow into. On the app track, every feature started with interviews with reps and product managers, a creative brief and landscape research.</p>
+    <p slot="text">The tracks traded inputs too. My UX co-lead's journey map from the vision sprint became a key resource for the app designers, showing where reps and customers struggled most.</p>
+    <Market />
+    <div class="grid-2" data-stagger>
+      <Media src={x('journey-map.webp')} w={1467} h={1070} frame="soft" caption="Journey map" />
+      <Media src={x('brief.webp')} w={694} h={375} frame="soft" caption="Creative brief · Customer Profile" />
+    </div>
+  </Sec>
+
+  <Sec id="explore" label="Explore" title="A shared point of view before any screens.">
+    <p slot="text">For the app, we defined five sales-specific principles so twelve feature sprints stayed consistent. Then each feature moved through FigJam brainstorms and one to three rounds of UX before UI, with weekly reviews with Sunrun's CTO.</p>
+    <Principles />
+    <div><span class="vis-label">Sprint planning across features</span><Media src={x('figjam-plan.webp')} w={2400} h={871} frame="soft" /></div>
+  </Sec>
+
+  <Sec id="vision" label="Vision" kicker="Design · Track B" title="Eighteen concepts across three journeys.">
+    <p slot="text">For the vision, we organized concepts into three journeys, each dedicated to a potential user base: existing customers, the larger homeowner community and the even larger clean-energy community.</p>
+    <Journeys />
+  </Sec>
+
+  <Sec id="offer-builder" label="Offer Builder" kicker="Design · Track A" title="Offer Builder: from first visit to signed contract.">
+    <p slot="text">For the app, one of the biggest features was the Offer Builder. Our first pass grouped products into lifestyle bundles, but reps wanted fewer clicks and the products to be the show. So we led with what we already knew: exactly how many panels and batteries the home needed.</p>
+    <OBChapters mode="grid" />
+    <div><span class="vis-label">First pass · Lifestyle bundles</span><Media src={x('ob-v1.webp')} w={2383} h={1012} frame="soft" /></div>
+  </Sec>
+
+  <Sec id="deliver" label="Deliver" title="A sizzle for leadership, a blueprint for engineering.">
+    <p slot="text">Each track ended with the right deliverable for its audience. The vision became a sizzle film to kick off the roadmap with Sunrun's leadership. Every app feature went to engineering with layout, functional, accessibility and product annotations.</p>
+    <Media src="/cs/sunrun/02-sr-nextgen-sizzle-1.mp4" w={1600} h={900} frame="shadow" caption="Vision sizzle" />
+    <div><span class="vis-label">Annotated handoff · Lead Creation</span><Media src={x('annotated.webp')} w={2400} h={5583} frame="soft" /></div>
+  </Sec>
+
+  <Sec id="results" label="Results" title="Validated with the people it was for.">
+    <p slot="text">The vision was presented and roadmapped with Sunrun's executive leadership. The app was tested monthly with 80+ sales reps on interactive prototypes, measuring discoverability, time on task and click-through.</p>
+    <Results items={results} />
+  </Sec>
+
+  <Bar on="c" />
+</CaseLayout>

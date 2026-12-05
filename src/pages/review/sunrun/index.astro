@@ -1,0 +1,71 @@
+---
+/* Review hub for the Sunrun case study options. Not linked from the site, not indexed. */
+import Base from '../../../layouts/Base.astro';
+import Bar from '../../../components/srx/Bar.astro';
+import '../../../components/srx/srx.css';
+const x = (n: string) => `/cs/sunrun/x/${n}`;
+const options = [
+  { k: 'a', name: 'A · Two halves, in order', why: 'Part 1 the vision, then Part 2 the Sales App, clearly labeled. The most balanced, and the most complete telling.', secs: ['Challenge', 'Opportunity (market sizing + 12 product areas)', 'Three journeys', 'Sizzle', 'Sales App starting point (before screens + feature list)', 'Process (5-step sprint, brief, journey map)', 'Offer Builder (7-chapter walkthrough)', 'Handoff (design system + annotations)', 'Results'] },
+  { k: 'b', name: 'B · Sales App first', why: 'Leads with the product half (the deeper story), then zooms out to the vision and ends on the sizzle.', secs: ['Challenge', 'Sales App (iPad hero + before screens)', 'Five principles', 'Offer Builder (first pass + 7 chapters)', 'Handoff (checkout flows + annotations)', 'Testing + stats', 'The vision (3 journeys + 12 areas)', 'Sizzle'] },
+  { k: 'c', name: 'C · One way of working, two tracks', why: 'Told by phase (define, explore, design, deliver), with both tracks in each. Strongest on how you lead and connect work.', secs: ['Challenge', 'Two tracks (side-by-side team, partners, stakeholders)', 'Define (market sizing, journey map, brief)', 'Explore (principles, sprint planning)', 'Vision (3 journeys)', 'Offer Builder (chapter grid + first pass)', 'Deliver (sizzle + annotations)', 'Results'] },
+  { k: 'd', name: 'D · Lean and visual', why: 'Fewest words, biggest work, seven sections. Easiest to skim for a recruiter.', secs: ['Challenge', 'The vision (3 journeys, no cards)', 'Sizzle', 'Sales App (iPad hero + responsive screens)', 'Offer Builder (2 big + 6 chapters)', 'Handoff (design system + annotations)', 'Results'] },
+];
+---
+<Base title="Sunrun options" noindex>
+  <main class="rv">
+    <h1>Sunrun case study · four options</h1>
+    <p class="lead">Hero, summary and challenge are unchanged in all four. Leadership and Learnings are gone. Each option splits the story between the vision sprint and the Sales App differently. Use the bar at the bottom of any page to flip between them.</p>
+
+    <div class="opts">
+      {options.map((o) => (
+        <a class="opt" href={`/review/sunrun/${o.k}/`}>
+          <h2>{o.name}</h2><p>{o.why}</p>
+          <ol>{o.secs.map((s) => <li>{s}</li>)}</ol>
+          <span class="go">Open option →</span>
+        </a>
+      ))}
+    </div>
+
+    <h2 class="h">What's in your Sunrun folder</h2>
+    <p class="lead">Screenshots of what I opened, so you don't have to.</p>
+
+    <div class="files">
+      <div class="f"><h3>OfferBuilder+Checkout_Prototype_4.20.22.mp4 · 3 min 23 s</h3><p>The full iPad prototype: customer profile → build a bundle → design on the roof → pricing → proposal story → checkout → next steps. I cut it into seven chapter clips (used in every option). One frame every 4 seconds:</p><img src={x('folder-offerbuilder.webp')} alt="" loading="lazy" /></div>
+      <div class="f"><h3>Yahoo_Presentation.key · 37 slides</h3><p>Your interview walkthrough. The richest source: two-track roles and team, business goals, market sizing (750K → 7M+ → 100M → 240M), the 12 product areas, the 5 sales principles, the Offer Builder iteration story, monthly testing (−30% time, 81% excellent, 14% good), design system collaboration and annotations. Also has the three journey concept videos (now in the options) and before/after app screens. Slide thumbnails, not in deck order:</p><img src={x('folder-deck.webp')} alt="" loading="lazy" /></div>
+      <div class="f"><h3>DDL/ (7 screenshots) and Offer Builder/ (6 images)</h3><p>DDL is the design system documentation: buttons, contact block, select, pagination, text area, the README tutorial strip and a FigJam sprint-planning board. Offer Builder holds the prototype flow wiring (two near-identical versions), the first-pass "lifestyle bundles" screens, the Sales App presentation intro and a blank background.</p><img src={x('folder-ddl.webp')} alt="" loading="lazy" /></div>
+      <div class="f"><h3>AnnotatedXD.png (you attached)</h3><p>The Lead Creation annotation sheet, used as the handoff visual. I didn't open Annotations.fig, since this covers it.</p></div>
+      <div class="f"><h3>SR_NextGen_Sizzle.mp4 · 62 s</h3><p>Same film as your current hero, so I reused the site's copy rather than adding a second file.</p></div>
+      <div class="f"><h3>Not opened</h3><p><b>SalesApp.fig (631 MB)</b> is over the 400 MB per-file limit for bringing files from your Mac. If the original lives in your Figma account, send me the link and I can pull screens straight from it. Otherwise, a handful of exported PNGs of each feature's hero screen would fill the gap. <b>BrandFilm.fig</b>, <b>Sunrun Journey Map.fig</b> and <b>SR_NextGen_02.pptx</b> skipped, per your note (the journey map also appears in the Yahoo deck, so I used that image).</p></div>
+    </div>
+
+    <h2 class="h">Things to check</h2>
+    <ul class="chk">
+      <li><b>Sprint length.</b> The site and resume say the vision sprint was nine weeks; the Yahoo deck calls it a 4-month pitch.</li>
+      <li><b>“Launched.”</b> Your deck notes say you left before much of development kicked off, but the summary says the Sales App launched. You may want “tested” or “handed off” instead.</li>
+      <li><b>Hero and sizzle.</b> The hero is already the sizzle, so options showing it again in a Sizzle section repeat it. If you like that section, the hero could become the Offer Builder or the iPad profile.</li>
+      <li><b>Draft copy.</b> The Offer Builder chapter captions and principle one-liners are my reading of the prototype and deck, so check the details (for example, whether the pricing table shows the rep's commission).</li>
+    </ul>
+  </main>
+  <Bar on="index" />
+</Base>
+
+<style>
+  .rv { max-width: 72rem; margin: 0 auto; padding: 8rem 1.5rem 8rem; }
+  h1 { margin: 0 0 1rem; font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; letter-spacing: -0.03em; }
+  .lead { max-width: 44rem; margin: 0 0 2.5rem; font-size: 1.0625rem; line-height: 1.65; color: #55534f; }
+  .h { margin: 5rem 0 0.75rem; font-size: 1.75rem; font-weight: 400; letter-spacing: -0.02em; }
+  .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  .opt { display: block; padding: 1.75rem; border-radius: 16px; background: #f8f8f8; color: inherit; text-decoration: none; transition: background 0.3s; }
+  .opt:hover { background: #f1f0ed; }
+  .opt h2 { margin: 0 0 0.5rem; font-size: 1.25rem; font-weight: 500; }
+  .opt p { margin: 0 0 1rem; color: #55534f; line-height: 1.55; }
+  .opt ol { margin: 0 0 1.2rem; padding-left: 1.2rem; color: #3a3936; font-size: 0.9375rem; line-height: 1.6; }
+  .go { font-size: 0.875rem; font-weight: 600; }
+  .files { display: grid; gap: 2.5rem; }
+  .f h3 { margin: 0 0 0.4rem; font-size: 1.0625rem; font-weight: 600; }
+  .f p { margin: 0 0 1rem; max-width: 48rem; color: #55534f; line-height: 1.6; }
+  .f img { width: 100%; height: auto; border-radius: 10px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); }
+  .chk { max-width: 48rem; padding-left: 1.2rem; color: #3a3936; line-height: 1.65; }
+  .chk li { margin-bottom: 0.6rem; }
+  @media (max-width: 800px) { .opts { grid-template-columns: 1fr; } }
+</style>

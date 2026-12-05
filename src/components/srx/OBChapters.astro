@@ -1,0 +1,36 @@
+---
+/* The Offer Builder + Checkout prototype, cut into its seven chapters. */
+import Media from '../cs/Media.astro';
+const x = (n: string) => `/cs/sunrun/x/${n}`;
+const chapters = [
+  { f: 'ob-1-profile', k: 'Customer profile', t: 'Everything about the customer, in one place.', d: 'Reps land on a profile showing account progress at a glance, with every task needed before an offer one tap away.' },
+  { f: 'ob-2-bundle', k: 'Build a bundle', t: 'Packages that put the products first.', d: 'Instead of abstract lifestyle bundles, reps start from real packages. We already know how many panels and batteries the home needs, so the right one is recommended up front.' },
+  { f: 'ob-3-design', k: 'Design', t: 'A system designed right on the roof.', d: 'Satellite imagery and site data load into an interactive design, with financing eligibility and guidance on fixes checked along the way.' },
+  { f: 'ob-4-pricing', k: 'Pricing', t: 'Payment options, compared side by side.', d: 'Loan, lease and purchase options with rates, monthly costs and the rep’s commission, in one clear table.' },
+  { f: 'ob-5-proposal', k: 'Proposal', t: 'A proposal that sells the life, not just the panels.', d: 'Production, savings, peak rates and environmental impact told as a story the customer can follow on the rep’s tablet.' },
+  { f: 'ob-6-checkout', k: 'Checkout', t: 'Signing, with every step accounted for.', d: 'A checklist checkout covering credit, utility, design and payment, so nothing is missed before the customer signs.' },
+  { f: 'ob-7-next-steps', k: 'Next steps', t: 'What happens after “yes.”', d: 'The seven steps of going solar, scheduled site survey and helpful links, so customers know exactly what comes next.' },
+];
+interface Props { mode?: 'stepper' | 'grid' | 'hero' }
+const { mode = 'stepper' } = Astro.props;
+---
+{mode === 'stepper' && (
+  <div class="srx-steps">
+    {chapters.map((c, i) => (
+      <div class:list={['srx-step', { rev: i % 2 === 1 }]}>
+        <div class="txt" data-reveal><span class="i">{String(i + 1).padStart(2, '0')} · {c.k}</span><h3>{c.t}</h3><p>{c.d}</p></div>
+        <Media src={x(c.f + '.mp4')} w={1300} h={918} frame="plain" />
+      </div>
+    ))}
+  </div>
+)}
+{mode === 'grid' && (
+  <div class="grid-3" data-stagger>
+    {chapters.slice(0, 6).map((c, i) => <Media src={x(c.f + '.mp4')} w={1300} h={918} frame="plain" caption={`${i + 1}. ${c.k}`} />)}
+  </div>
+)}
+{mode === 'hero' && (
+  <div class="grid-2" data-stagger>
+    {[chapters[2], chapters[4]].map((c) => <Media src={x(c.f + '.mp4')} w={1300} h={918} frame="plain" caption={c.k} />)}
+  </div>
+)}

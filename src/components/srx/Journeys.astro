@@ -1,0 +1,16 @@
+---
+import Media from '../cs/Media.astro';
+const x = (n: string) => `/cs/sunrun/x/${n}`;
+interface Props { cards?: boolean }
+const { cards = true } = Astro.props;
+---
+{cards && (
+  <div class="cards t-soft" data-stagger>
+    <div class="card"><span class="k">Journey 1 · Customers</span><p>Home IoT: one ecosystem and marketplace that rewards a greener lifestyle, from the phone to the fridge.</p></div>
+    <div class="card"><span class="k">Journey 2 · Homeowners</span><p>A partner-led SUN Score, tying clean-energy choices to the value of your home.</p></div>
+    <div class="card"><span class="k">Journey 3 · Community</span><p>Shared energy, currency and investment, plus events that bring in younger generations.</p></div>
+  </div>
+)}
+<div><span class="vis-label">Journey 1 · Home IoT</span><Media src={x('vision-iot.mp4')} w={1600} h={1004} frame="plain" /></div>
+<div><span class="vis-label">Journey 2 · SUN Score</span><Media src={x('vision-score.mp4')} w={1600} h={996} frame="plain" /></div>
+<div><span class="vis-label">Journey 3 · Community</span><Media src={x('vision-community.mp4')} w={1600} h={1004} frame="plain" /></div>
