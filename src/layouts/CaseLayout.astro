@@ -38,6 +38,10 @@ const { slug, title, description, noindex = true } = Astro.props;
   const bar = nav.querySelector<HTMLElement>('[data-progress]')!;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  let forced: number | null = null;
+  const release = () => { forced = null; };
+  ['wheel', 'touchstart', 'keydown'].forEach((ev) => window.addEventListener(ev, release, { passive: true }));
+
   // Build the section list. The hero is 00, so numbers match the headings.
   const sections = [...root.querySelectorAll<HTMLElement>('[data-section]')];
   sections.forEach((s, i) => {
@@ -48,8 +52,14 @@ const { slug, title, description, noindex = true } = Astro.props;
     a.innerHTML = `<span class="n">${String(i).padStart(2, '0')}</span><span class="t">${s.dataset.label}</span>`;
     a.addEventListener('click', (e) => {
       e.preventDefault();
-      const top = i === 0 ? 0 : s.getBoundingClientRect().top + window.scrollY - 40;
+      // Short sections are centered in the window; taller ones land near the top.
+      const r = s.getBoundingClientRect(), vh = window.innerHeight;
+      const top = i === 0 ? 0
+        : r.height < vh - 120 ? r.top + window.scrollY - (vh - r.height) / 2
+        : r.top + window.scrollY - 40;
+      forced = i;   // keep the clicked section highlighted until the reader scrolls again
       window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+      update();
     });
     li.append(a);
     list.append(li);
@@ -76,10 +86,12 @@ const { slug, title, description, noindex = true } = Astro.props;
     });
     if (window.scrollY < 4) idx = 0;
     if (max - window.scrollY < 4) idx = sections.length - 1;
+    if (forced !== null) idx = forced;
     links.forEach((a, i) => { a.classList.toggle('active', i === idx); });
     // The rail's black line ends at the vertical center of the active section's number.
     const n = links[idx]?.querySelector<HTMLElement>('.n');
-    if (n) {
+    if (idx === sections.length - 1) nav.style.setProperty('--p', '1');   // last section: fill the whole line
+    else if (n) {
       const lr = list.getBoundingClientRect(), nr = n.getBoundingClientRect();
       nav.style.setProperty('--p', String(Math.min(1, Math.max(0, (nr.top + nr.height / 2 - lr.top - 4) / (lr.height - 8)))));
     }
