@@ -66,9 +66,64 @@ async function form(context, error = false) {
   });
 }
 
+/* Cloudflare Pages ignores Range requests on static files, which breaks video
+   seeking (and Safari is strict about it). Videos under /cs/ route through here
+   so we can answer Range requests with a 206, streaming only the bytes asked for. */
+async function video(context) {
+  const { request, env } = context;
+  const range = request.headers.get('Range');
+  const res = await env.ASSETS.fetch(new Request(request.url, { method: 'GET' }));
+  const headers = new Headers(res.headers);
+  headers.set('Accept-Ranges', 'bytes');
+  const m = range && /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+  if (res.status !== 200 || !m || !res.body) return new Response(res.body, { status: res.status, headers });
+  let size = Number(res.headers.get('Content-Length'));
+  if (!size) {
+    // No length up front (e.g. local dev): buffer once to find it.
+    const buf = await res.arrayBuffer();
+    size = buf.byteLength;
+    const a = m[1] === '' ? Math.max(0, size - Number(m[2])) : Number(m[1]);
+    const b = m[1] === '' || m[2] === '' ? size - 1 : Math.min(Number(m[2]), size - 1);
+    if (a >= size || a > b) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}`, 'Accept-Ranges': 'bytes' } });
+    headers.set('Content-Range', `bytes ${a}-${b}/${size}`);
+    headers.set('Content-Length', String(b - a + 1));
+    return new Response(buf.slice(a, b + 1), { status: 206, headers });
+  }
+  let start; let end;
+  if (m[1] === '') { start = Math.max(0, size - Number(m[2])); end = size - 1; }
+  else { start = Number(m[1]); end = m[2] === '' ? size - 1 : Math.min(Number(m[2]), size - 1); }
+  if (start >= size || start > end) {
+    res.body.cancel();
+    return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}`, 'Accept-Ranges': 'bytes' } });
+  }
+  const len = end - start + 1;
+  let pos = 0; let sent = 0;
+  const reader = res.body.getReader();
+  const body = new ReadableStream({
+    async pull(ctrl) {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) { ctrl.close(); return; }
+        const s = pos; pos += value.byteLength;
+        if (pos <= start) continue;
+        const a = Math.max(0, start - s);
+        const b = Math.min(value.byteLength, a + (len - sent));
+        ctrl.enqueue(value.subarray(a, b)); sent += b - a;
+        if (sent >= len) { reader.cancel(); ctrl.close(); }
+        return;
+      }
+    },
+    cancel() { reader.cancel(); },
+  });
+  headers.set('Content-Range', `bytes ${start}-${end}/${size}`);
+  headers.set('Content-Length', String(len));
+  return new Response(body, { status: 206, headers });
+}
+
 export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
+  if (url.pathname.endsWith('.mp4') && request.method === 'GET') return video(context);
 
   const unlockApi = url.pathname === '/api/unlock';
   if (!unlockApi && !isGated(url.pathname)) return next();

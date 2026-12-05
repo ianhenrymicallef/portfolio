@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/api/*", "/private/*", "/work/wells-fargo", "/work/wells-fargo/*"],
+  "include": ["/api/*", "/private/*", "/work/wells-fargo", "/work/wells-fargo/*", "/cs/*", "/media/*"],
   "exclude": []
 }
