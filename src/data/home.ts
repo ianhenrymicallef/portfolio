@@ -37,7 +37,7 @@ export const tiles: Tile[] = [
     blurb:
       "Drove digital solutions and business growth across Verizon's Loyalty, Visa Card, and Fios programs.",
     tags: ['Gamification', 'Loyalty', 'Motion'],
-    media: { name: 'verizon', width: 1280, height: 732 },
+    media: { name: 'verizon', width: 2400, height: 1356 },
   },
   {
     slug: 'samsung',
